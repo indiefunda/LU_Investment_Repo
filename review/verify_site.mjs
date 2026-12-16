@@ -84,6 +84,9 @@ approx(base.years[0].niOwners, 1000, 2, "Base 2027E owner net income (post CPN W
 assert.ok(base.years[0].niOwners > 0, "Base 2027E must be modestly owner-profitable after the CPN withholding tax");
 assert.equal(base.years[0].grossDivRmb, 0, "Base 2027E gross dividend must be $0 despite positive owner profit");
 assert.equal(base.years[0].netDivUsd, 0, "Base 2027E net dividend must be $0 despite positive owner profit");
+const fallbackBase = solveScenario({ ...LU.presets.base, sboLosses: undefined });
+approx(fallbackBase.tvUsd, base.tvUsd, 1e-9, "Fallback sboLosses path must match the Round 6.6 Base when omitted");
+approx(fallbackBase.years[0].sboNi, base.years[0].sboNi, 1e-9, "Fallback sboLosses path must reproduce Base 2027E SBO NI");
 assert.ok(base.years.every(y => y.pacfImpliedCar >= 12.99), "Base PACF CAR must stay >= 13.0% every year");
 assert.ok(base.years[4].pacfDiv100 > 900, "Base PACF must actively upstream surplus dividends with 30% NCI leakage");
 
@@ -302,7 +305,7 @@ assert.ok(html.indexOf("2031 normalized value / ADS &bull; unweighted") < html.i
 assert.ok(!dossier.includes("PACF funds at analyst-est. ~2.05%"), "Dossier Part 4 CFC Arts. 15–16 row must be synchronized to the debt-cost basis");
 assert.ok(html.includes("not independent valuation models") && html.includes("DTA write-down sensitivity") && dossier.includes("not independent confirmation"), "Full-DTA lens must be framed as a linked sensitivity, not independent triangulation");
 assert.ok(!html.includes("separately derived from the flow statement") && !dossier.includes("two lenses converge"), "Old independent-triangulation wording must be removed");
-assert.ok(html.includes("app.js?v=6.6") && html.includes("data.js?v=6.6"), "Scripts must be cache-busted for Round 6.6");
+assert.ok(html.includes("app.js?v=6.6.1") && html.includes("data.js?v=6.6.1"), "Scripts must be cache-busted for the Round 6.6 copy-edit build");
 assert.ok(!dossier.includes("Rounds 5–6.2") && dossier.includes("Rounds 5–6.6"), "Dossier QA-log reference must be synced to Round 6.6");
 assert.ok(dossier.includes("Unweighted Normalized Credit-Cycle & DTA Sensitivity (Round 6.3–6.6)"), "Dossier Executive Snapshot row must carry the current round range");
 assert.ok(dossier.includes("Round 6.2 Downside replacement, and the Round 6.3–6.6 normalized-check corrections and earlier-profitability reset"), "Dossier QA-log sentence must read grammatically");
@@ -433,9 +436,18 @@ for (const [name, text] of [["index.html", html], ["dossier.md", dossier]]) {
 }
 assert.ok(html.includes("Q4 2026 transition/cleanup loss") && html.includes("Q1–Q2 2027 quarterly operating breakeven") && html.includes("modest full-year 2027 owner GAAP profit"), "Website must state the Q4 2026 cleanup-loss → Q1-Q2 2027 breakeven → 2027 owner-profit sequence");
 assert.ok(html.includes("2027E dividends are $0 even with positive owner profit") && dossier.includes("2027E dividends remain") && dossier.includes("Oct 8, 2027 US$508M PAOH CPN redemption"), "Both files must explain why 2027E dividends stay zero despite positive owner profit");
-assert.ok(html.includes("RMB80.0B 9M 2026 gross attrition identity") && dossier.includes("RMB80.0B 9M 2026 gross attrition identity"), "SBO runoff narrative must be anchored to the RMB80.0B 9M gross attrition identity");
+assert.ok(html.includes("RMB 80.0B 9M 2026 gross attrition identity") && dossier.includes("RMB 80.0B 9M 2026 gross attrition identity"), "SBO runoff narrative must be anchored to the RMB 80.0B 9M gross attrition identity");
 assert.ok(!html.includes("H1 2028") && !dossier.includes("H1 2028"), "Superseded H1 2028 vintage-runoff assumption must be removed");
 assert.ok(!/late\s*2026\s*breakeven/i.test(html) && !html.includes("2027E remains loss-making") && !html.includes("loss-making in 2027"), "Timeline must not suggest a late-2026 breakeven or a 2027 loss year");
+assert.ok(html.includes("Q1–Q2 2027 — Operating Breakeven &amp; Credit-Cost Step-Down") && !html.includes("H2 2027 — SBO Vintage Runoff Inflection"), "Part 7 catalyst must use the Q1–Q2 2027 operating-breakeven timeline");
+assert.equal((html.match(/¥378–426M\/yr/g) || []).length, 2, "Both treasury-yield mentions must show the Round 6.6 ¥378–426M range");
+assert.ok(!html.includes("¥378–404M/yr"), "Stale treasury-yield range must be removed");
+assert.ok(html.includes("unrounded −$0.0846") && dossier.includes("unrounded −$0.0846"), "Rounded normalized price difference must carry the unrounded clarification in HTML and dossier");
+for (const [name, text] of [["index.html", html], ["dossier.md", dossier], ["QA log", qaLog]]) {
+  for (const droppedSpace of ["from11.2%", "by22–23%", "total99.9", "at1.0%", "resumes2028E", "with2028E7.5%", "RMB70–75B+", "RMB50B", "NI¥3,322M", "or0.07×", "the70–75B", "an80B", "P/E6.7x", "ROE6.0%"]) {
+    assert.ok(!text.includes(droppedSpace), `${name} still contains dropped-space typo: ${droppedSpace}`);
+  }
+}
 for (const [name, text] of [["index.html", html], ["dossier.md", dossier], ["README.md", readme]]) {
   for (const superseded of ["$45.77", "+47.7%", "$90.82", "+72.2%", "$8.88", "+1.4%", "$17.83", "2.29x", "5.34x", "$53,414"]) {
     assert.ok(!text.includes(superseded), `${name} still contains superseded Round 6.5 value: ${superseded}`);

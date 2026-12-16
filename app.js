@@ -245,8 +245,8 @@ function solveScenario(params) {
   const sboLosses = (params.sboLosses && params.sboLosses.length === 5)
     ? params.sboLosses
     : [
-        Math.min(0.140, sboLossEnd + 0.048),
-        Math.min(0.120, sboLossEnd + 0.016),
+        Math.min(0.140, sboLossEnd + 0.026),
+        Math.min(0.120, sboLossEnd + 0.011),
         sboLossEnd + 0.003,
         sboLossEnd,
         sboLossEnd
