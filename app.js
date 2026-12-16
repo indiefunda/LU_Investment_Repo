@@ -859,6 +859,13 @@ function initValuationSandbox() {
         : `Custom Scenario (anchored to ${ref.label} SBO balance & corporate drag path) — returning sliders to preset values restores exact preset paths.`;
     }
 
+    const shiftedPacfRoas = ref && ref.pacfRoas
+      ? ref.pacfRoas.map(v => Math.max(0.0080, v + (pacfRoaVal - ref.pacfRoa) / 100))
+      : null;
+    const shiftedSboLosses = ref && ref.sboLosses
+      ? ref.sboLosses.map(v => Math.min(0.160, Math.max(0.025, v + (sboLossVal - ref.sboLoss) / 100)))
+      : null;
+
     const params = {
       pacfCagr: pacfCagrVal,
       pacfRoa: pacfRoaVal,
@@ -868,8 +875,8 @@ function initValuationSandbox() {
       exitPtbv: multVal,
       catProb: catVal,
       pacfGs: usePacfGs ? ref.pacfGs : null,
-      pacfRoas: usePacfRoas ? ref.pacfRoas : null,
-      sboLosses: useSboLosses ? ref.sboLosses : null,
+      pacfRoas: usePacfRoas ? ref.pacfRoas : shiftedPacfRoas,
+      sboLosses: useSboLosses ? ref.sboLosses : shiftedSboLosses,
       sboGs: ref ? ref.sboGs : null,
       sboTakes: ref ? ref.sboTakes : null,
       sboOpexs: ref ? ref.sboOpexs : null,

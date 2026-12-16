@@ -225,11 +225,57 @@ assert.ok(html.includes('id="fundingDivergenceChart"') && html.includes('id="tak
 assert.ok(html.includes("impossible to maintain a 3% take rate") && html.includes("4x LPR"), "HTML must include verbatim QFIN 3% abandonment & 4x LPR quotes");
 assert.ok(dossier.includes("impossible to maintain a 3% take rate") && dossier.includes("4-Column Normalized 2029E–2030E Unit Economics Waterfall"), "Dossier must sync Q3 liquidity & 4-column take-rate sections");
 
-console.log("ALL LUFAX ROUND 4 VERIFICATION CHECKS PASSED:");
+// 9. Round 5 Institutional Audit Regression Assertions
+const auditLog = fs.readFileSync(path.join(ROOT, "review/institutional_audit_r5.md"), "utf8");
+assert.ok(auditLog.length > 1000, "Round 5 institutional audit log must exist and be populated");
+
+// Stale error strings must be 100% eradicated across HTML & dossier
+for (const [name, text] of [["index.html", html], ["dossier.md", dossier]]) {
+  assert.ok(!text.includes("3.3% interbank funding"), `${name} must not retain stale 3.3% PACF funding`);
+  assert.ok(!text.includes("10+ consecutive quarters"), `${name} must not claim 10+ consecutive quarters`);
+  assert.ok(!text.includes("30%–40% dividend"), `${name} must use official 20%–40% Board dividend policy`);
+  assert.ok(!text.includes("30–40%"), `${name} must use official 20%–40% Board dividend policy`);
+  assert.ok(!text.includes("former GM"), `${name} must state Xiaodi Wang concurrently serves at Ping An AM`);
+  assert.ok(!text.includes("includes RMB 1.37B already 100%-impaired"), `${name} must not conflate net Q3 AC debt with H1 Stage 3 gross AC debt`);
+  assert.ok(!text.includes("$113.62"), `${name} must use exact $113.61/ADS YE26E pro-forma TBV`);
+  assert.ok(!text.includes("$66,282"), `${name} must use exact $66,276 survival MOIC proceeds`);
+  assert.ok(!text.includes("17 straight months"), `${name} must cite 18 consecutive monthly PBOC LPR fixings`);
+  assert.ok(!text.includes("was the ONLY"), `${name} must scope peer comparison to major listed peers (LU/QFIN/FINV)`);
+}
+
+// Required institutional facts & Q3 APR / on-BS microloan footnote must be present
+for (const [name, text] of [["index.html", html], ["dossier.md", dossier]]) {
+  for (const needle of [
+    "1.89%", "¥9.79B", "20%–40%", "RMB 32.63B", "RMB 6.60B",
+    "18 consecutive monthly fixings", "19.0%", "¥56.5B", "¥12.1B"
+  ]) {
+    assert.ok(text.includes(needle), `${name} must include verified Round 5 fact: ${needle}`);
+  }
+}
+assert.ok(html.includes("91.64%") && html.includes("61.98%") && html.includes("80.42%"), "HTML IFRS 9 table must use 2-decimal YE24 coverage");
+
+// Verify Bear/Bull 1-tick slider continuity (no sudden cliff when nudging 1 tick from preset!)
+const bearTick = solveScenario({
+  ...LU.presets.bear,
+  pacfRoa: LU.presets.bear.pacfRoa + 0.05,
+  pacfRoas: LU.presets.bear.pacfRoas.map(v => Math.max(0.001, v + 0.0005)),
+  sboLosses: LU.presets.bear.sboLosses
+});
+assert.ok(bearTick.tvUsd > bear.tvUsd && (bearTick.tvUsd - bear.tvUsd) < 1.0, `Bear +5 bps PACF ROA tick must move smoothly (got ${bear.tvUsd.toFixed(2)} -> ${bearTick.tvUsd.toFixed(2)})`);
+
+const bullTick = solveScenario({
+  ...LU.presets.bull,
+  sboLoss: LU.presets.bull.sboLoss + 0.1,
+  pacfRoas: LU.presets.bull.pacfRoas,
+  sboLosses: LU.presets.bull.sboLosses.map(v => Math.max(0.01, v + 0.001))
+});
+assert.ok(bullTick.tvUsd < bull.tvUsd && (bull.tvUsd - bullTick.tvUsd) < 2.0, `Bull +10 bps SBO loss tick must move smoothly downward (got ${bull.tvUsd.toFixed(2)} -> ${bullTick.tvUsd.toFixed(2)})`);
+
+console.log("ALL LUFAX ROUND 5 INSTITUTIONAL VERIFICATION CHECKS PASSED:");
 console.log(`  Bear: $${bear.tvUsd.toFixed(2)} (+${(bear.irr * 100).toFixed(1)}% IRR, ${bear.moic.toFixed(2)}x, 2031E TBV $${bear.y5TbvUsd.toFixed(2)}, CAR ${bear.y5PacfCar.toFixed(1)}%)`);
 console.log(`  Base: $${base.tvUsd.toFixed(2)} (+${(base.irr * 100).toFixed(1)}% IRR, ${base.moic.toFixed(2)}x, 2031E TBV $${base.y5TbvUsd.toFixed(2)}, ${base.impliedPe.toFixed(1)}x P/E, CAR ${base.y5PacfCar.toFixed(1)}%)`);
 console.log(`  Bull: $${bull.tvUsd.toFixed(2)} (+${(bull.irr * 100).toFixed(1)}% IRR, ${bull.moic.toFixed(2)}x, 2031E TBV $${bull.y5TbvUsd.toFixed(2)}, CAR ${bull.y5PacfCar.toFixed(1)}%)`);
 console.log(`  4-State: +${wtdCfIrr.toFixed(1)}% Wtd-CF IRR | ${expMoic.toFixed(2)}x Exp MOIC (+${annExpMoic.toFixed(1)}% 5Y ann) | +${avgScenIrr.toFixed(1)}% Avg Scen IRR`);
 console.log(`  4-Col Norm. Net Take Rate (2030E): LU SBO +${ueSbo.coreNetTake.toFixed(2)}% (+${ueSbo.allInNetTake.toFixed(2)}% all-in) | LU PACF +${uePacf.coreNetTake.toFixed(2)}% (+${uePacf.allInNetTake.toFixed(2)}% own) | QFIN +${ueQfin.coreNetTake.toFixed(2)}% | FINV +${ueFinv.coreNetTake.toFixed(2)}%`);
 console.log(`  Q3 Funding Divergence vs 3.00% LPR: PACF ${fdPacf.q3Pct.toFixed(2)}% | LU SBO ${fdSbo.q3Pct.toFixed(2)}% (${fdSbo.qoqBps} bps) | QFIN ${fdQfin.q3Pct.toFixed(2)}% (+${fdQfin.qoqBps} bps) | FINV ${fdFinv.q3Pct.toFixed(2)}% (+${fdFinv.qoqBps} bps)`);
-console.log(`  20,000 Monte-Carlo slider samples: 100% finite | 32 regulatory entries + 7 charts + dedicated CF token verified.`);
+console.log(`  20,000 Monte-Carlo samples + Bear/Bull slider continuity + 32 regulatory entries + Round 5 institutional regression guards verified.`);

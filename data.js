@@ -33,7 +33,7 @@ window.LU_DATA = {
     // Pro-forma YE2026E Baseline (Q3 2026 Standard TBV ¥67,468.02M minus est. Q4 2026 loss to owners of ¥1,450M
     // incl. US$29.38M / ¥197M PAOH CPN extension fee, Q4 SBO impairments & residual WHT/DTA adj.)
     estQ4OwnerLossRmb: 1450.0,
-    ye26TbvOwnersRmb: 66018.018, // $113.62/ADS
+    ye26TbvOwnersRmb: 66018.018, // $113.61/ADS (66,018.018 / 6.7045 / 86.6694019 = $113.6136)
     ye26PacfLoansRmb: 74000.0,   // RMB 74.0B (up from RMB 70.5B Sep 30, 2026)
     ye26SboLoansRmb: 91500.0,    // RMB 91.5B (down from RMB 96.6B Sep 30, 2026)
     ye26PacfEquityRmb: 8350.0,   // 100% PACF equity (up from ~RMB 8,180M Sep 30, 2026)
@@ -86,10 +86,10 @@ window.LU_DATA = {
 
   /* Quarterly P&L Comparison (Q1 25 - Q3 26, RMB Millions; Q1 25 & Q4 25 derived from H1/9M/FY) */
   quarterlySeries: [
-    { q: "Q1 25", inc: 6718.9, nii: 3205.9, opex: 2865.0, imp: 3579.2, niOwn: -55.7,   nci: 130.9 },
+    { q: "Q1 25", inc: 6718.9, nii: 3205.9, opex: 2864.8, imp: 3579.2, niOwn: -55.7,   nci: 130.9 },
     { q: "Q2 25", inc: 7365.4, nii: 3198.8, opex: 2724.0, imp: 4279.0, niOwn: -711.5,  nci: 117.3 },
     { q: "Q3 25", inc: 6479.0, nii: 3333.6, opex: 2612.9, imp: 4089.0, niOwn: -425.4,  nci: 45.9  },
-    { q: "Q4 25", inc: 6564.4, nii: 3456.1, opex: 2584.3, imp: 4611.2, niOwn: -905.0,  nci: 91.9  },
+    { q: "Q4 25", inc: 6564.4, nii: 3456.1, opex: 2584.5, imp: 4611.2, niOwn: -905.0,  nci: 91.9  },
     { q: "Q1 26", inc: 6261.8, nii: 3471.3, opex: 2456.3, imp: 4513.5, niOwn: -695.4,  nci: 82.8  },
     { q: "Q2 26", inc: 6227.4, nii: 3467.5, opex: 1973.8, imp: 4140.7, niOwn: -200.5,  nci: 118.9 },
     { q: "Q3 26", inc: 6179.7, nii: 3676.5, opex: 2262.3, imp: 4511.5, niOwn: -1535.4, nci: 41.4  }
@@ -111,16 +111,16 @@ window.LU_DATA = {
     labels: ["YE 2023", "YE 2024", "YE 2025\n(1+ DPD SICR)", "Jun 30, 2026"],
     onBsBlended: [5.31, 7.12, 9.96, 10.51],
     offBsGuar:   [7.62, 6.20, 8.37, 9.24],
-    stage2OnBs:  [40.9, 62.0, 74.31, 80.11],
-    stage3OnBs:  [94.5, 80.4, 80.86, 82.24]
+    stage2OnBs:  [40.94, 61.98, 74.31, 80.11],
+    stage3OnBs:  [94.46, 80.42, 80.86, 82.24]
   },
 
   /* Q3 2026 Liquidity / Cost of Funds Divergence (Verified from LU, QFIN & FINV Q3 2026 Transcripts + 20-F p. 155) */
   fundingDivergence: {
-    chinaLpr1Y: 3.00, // PBOC 1-Yr LPR held at 3.00% for 17 straight months (7-day reverse repo 1.40%)
+    chinaLpr1Y: 3.00, // PBOC 1-Yr LPR held at 3.00% for 18 consecutive monthly fixings since May 2025 (7-day reverse repo 1.40%)
     entries: [
-      { label: "Lufax PACF\n(Licensed CFC)", q2Pct: 2.10, q3Pct: 2.05, qoqBps: -5,  yoyNote: "Audited FI int exp 1.95% (20-F p.155); interbank & ABS (1.80% Sr A)", color: "#047857" },
-      { label: "Lufax SBO\n(Ex-CF Book)",    q2Pct: 3.80, q3Pct: 3.60, qoqBps: -20, yoyNote: "ONLY falling funding cost: -20 bps QoQ, -80 bps YoY (Q3 Call)", color: "#1D4ED8" },
+      { label: "Lufax PACF\n(Licensed CFC)", q2Pct: 2.10, q3Pct: 2.05, qoqBps: -5,  yoyNote: "Audited FY25 FI int exp 1.89% on ¥65.96B avg loans (20-F p.155/Note 22); interbank & ABS (1.80% Sr A)", color: "#047857" },
+      { label: "Lufax SBO\n(Ex-CF Book)",    q2Pct: 3.80, q3Pct: 3.60, qoqBps: -20, yoyNote: "Only major listed peer (LU/QFIN/FINV) cutting funding cost: -20 bps QoQ, -80 bps YoY (Q3 Call)", color: "#1D4ED8" },
       { label: "Qfin (QFIN)\n(Facilitator)", q2Pct: 3.85, q3Pct: 4.00, qoqBps: +15, yoyNote: "+15 bps QoQ overall, +9 bps ABS; guided higher in Q4 (Nov 24 Call)", color: "#D97706" },
       { label: "FinVolution\n(FINV China)",  q2Pct: 3.70, q3Pct: 4.30, qoqBps: +60, yoyNote: "+60 bps QoQ jump (3.7%->4.3%); guided slightly higher Q4 (Nov 25 Call)", color: "#B91C1C" }
     ]
@@ -228,26 +228,26 @@ window.LU_DATA = {
     /* === LAYER 1: NFRA ORDER [2024] NO. 4 — CONSUMER FINANCE COMPANY MANAGEMENT MEASURES (10 Entries) === */
     {
       id: "CFC Art. 6–8", layer: "cfc2024", layerName: "NFRA Order [2024] No. 4 (CFC Measures)", status: "Enacted Law (Eff. Apr 18, 2024)",
-      impact: "pos", impactLabel: "Gold-Standard Moat",
+      impact: "pos", impactLabel: "High Entry Barrier",
       rule: "RMB 1.0 Billion Minimum Registered Capital & 50% Major Shareholder Threshold",
       summary: "Raised minimum paid-in registered capital for licensed Consumer Finance Companies (CFCs) from RMB 300M to RMB 1.0B, and raised the major shareholder minimum equity stake from 30% to 50% (requiring proven financial/risk-management capability and ≥RMB 500B assets for financial-institution sponsors).",
-      luDetail: "Ping An Consumer Finance (PACF) was established in April 2020 with RMB 5.0B paid-in capital (5x the statutory minimum) and is owned 70% by Lufax and 30% by Ping An Group—clearing both thresholds cleanly while making new CFC license approvals virtually impossible for non-bank fintech rivals (only 31 national CFC licenses exist in China).",
-      players: ["Lufax / PACF (Massive Moat)", "Ant CF / Zhaolian / Mashang (Compliant)", "QFIN / FINV / LX / XYF (No CFC License)"]
+      luDetail: "Ping An Consumer Finance (PACF) was established in April 2020 with RMB 5.0B paid-in capital (5x the statutory minimum) and is owned 70% by Lufax (held across three PRC subsidiaries at 28%/27%/15%, 20-F Item 3 fn 6) and 30% by Ping An Group—clearing both thresholds cleanly while making new CFC license approvals virtually impossible for non-bank fintech rivals (only 31 national CFC licenses exist in China).",
+      players: ["Lufax / PACF (Licensed National CFC)", "Ant CF / Zhaolian / Mashang (Compliant)", "QFIN / FINV / LX / XYF (No CFC License)"]
     },
     {
       id: "CFC Art. 15–16", layer: "cfc2024", layerName: "NFRA Order [2024] No. 4 (CFC Measures)", status: "Enacted Law (Eff. Apr 18, 2024)",
-      impact: "pos", impactLabel: "Funding Cost Superpower",
+      impact: "pos", impactLabel: "Interbank Funding Edge",
       rule: "Direct Access to Interbank Borrowing, Financial Bonds, ABS & Shareholder Deposits",
       summary: "Authorizes licensed CFCs to take deposits from domestic shareholder group subsidiaries, borrow directly in China's national interbank market, issue non-capital financial bonds, and securitize loans via interbank ABS—funding channels completely barred to unlicensed loan-facilitation platforms.",
-      luDetail: "In Q3 2026, while FinVolution's China funding cost jumped +60 bps QoQ to 4.3% due to bank whitelist tightening, Lufax's funding cost ex-CF fell -80 bps YoY to 3.6%—and CEO Xiang Ji confirmed PACF's interbank funding cost was even lower than 3.6%. Lufax also places up to RMB 10B in shareholder deposits at PACF under the Nov 2026 CCT cap.",
-      players: ["Lufax / PACF (<3.6% Interbank)", "QFIN / FINV / LX (Bank-Dependent)", "Small Regional Banks (Pulling Back)"]
+      luDetail: "In Q3 2026, while FinVolution's China funding cost jumped +60 bps QoQ to 4.3% and QFIN rose +15 bps due to bank whitelist tightening, Lufax's funding cost ex-CF fell -80 bps YoY to 3.6%—and CEO Xiang Ji confirmed PACF's interbank funding cost was lower still (~2.05% of avg loans, corroborated by 20-F p. 155 & Note 22 audited FI interest expense of 1.89% on ¥65.96B avg FI loans; 1.64% ann. in H1 26). Lufax also places up to RMB 10B in shareholder deposits at PACF under the Nov 2026 CCT cap.",
+      players: ["Lufax / PACF (~2.05% Interbank/ABS)", "QFIN / FINV / LX (Bank-Dependent)", "Small Regional Banks (Pulling Back)"]
     },
     {
       id: "CFC Art. 41", layer: "cfc2024", layerName: "NFRA Order [2024] No. 4 (CFC Measures)", status: "Enacted Law (Eff. Apr 18, 2024)",
       impact: "mix", impactLabel: "Guardrail (Manageable)",
       rule: "50% Ceiling on Guarantee / Credit-Enhanced Loan Balance Ratio",
       summary: "Caps a CFC's loans backed by external financing guarantees or credit-enhancement insurance at ≤50% of total outstanding loan balance, forcing CFCs to build genuine independent risk underwriting rather than acting as passive funding conduits for third-party facilitators.",
-      luDetail: "Per the Nov 6, 2026 CCT filing, Lufax's guarantee subsidiary guaranteed a peak monthly average of RMB 12.8B of PACF loans in H1 2026 (~19.6% of PACF's RMB 65.4B balance; 45.6% utilization of the 2026 cap). Under the 50% statutory cap, the 2028 proposed RMB 36.4B guarantee cap sets a RMB 72.8B statutory floor—and implies a RMB 100B+ PACF book if maintaining its ~20%–35% guarantee mix (noting HKEX caps include headroom buffers).",
+      luDetail: "Per the Nov 6, 2026 CCT filing, Lufax's guarantee subsidiary guaranteed a peak monthly average of RMB 12.81B of PACF loans in H1 2026 (~19.6% of PACF's RMB 65.4B balance; 45.6% utilization of the 2026 cap). Under the 50% statutory cap, the 2028 proposed RMB 36.37B guarantee cap sets a RMB 72.75B statutory floor—and implies a RMB 100B+ PACF book if maintaining its ~20%–35% guarantee mix (noting HKEX caps include headroom buffers).",
       players: ["Lufax / PACF (~20% vs 50% Cap)", "Mid-Tier Bank-CFCs (Forced to Cut Conduit Volume)"]
     },
     {
@@ -255,7 +255,7 @@ window.LU_DATA = {
       impact: "mix", impactLabel: "Capital Anchor",
       rule: "Prudential Capital Adequacy (CAR ≥10.5%), Leverage & Liquidity Ratios",
       summary: "Subjects licensed CFCs to commercial-bank-grade Basel III capital adequacy (min 10.5% CAR), interbank borrowing ≤100% of net capital, and liquidity ratio ≥50%.",
-      luDetail: "PACF reported 14.1% CAR as of June 30, 2026 (360 bps cushion above 10.5%) on RMB 8.04B equity (RMB 7.33B YE25; 17.8% FY25 ROE). Retained earnings keep PACF self-funded at ≥13.0% CAR through RMB 149B–192B loan scale by 2031E while cleanly upstreaming surplus dividends to both Lufax (70%) and Ping An (30% NCI).",
+      luDetail: "PACF reported 14.1% CAR as of June 30, 2026 (360 bps cushion above 10.5%) on implied ~RMB 8.04B equity (consolidated NCI ÷ 30%; audited YE25 equity RMB 7.33B; 17.8% FY25 ROE). Retained earnings keep PACF self-funded at ≥13.0% CAR through RMB 149B–192B loan scale by 2031E while cleanly upstreaming surplus dividends to both Lufax (70%) and Ping An (30% NCI).",
       players: ["Lufax / PACF (14.1% CAR)", "Under-Capitalized Tail CFCs (Growth Capped)"]
     },
     {
@@ -263,7 +263,7 @@ window.LU_DATA = {
       impact: "neu", impactLabel: "Product Scope",
       rule: "Single-Borrower Consumer Loan Cap of RMB 200,000 (Excluding Mortgages)",
       summary: "Limits individual consumer finance loans to RMB 200,000 per borrower, strictly excluding residential mortgages and auto loans (unless separately permitted), anchoring CFCs to granular small-ticket consumption credit.",
-      luDetail: "PACF's average single drawdown was just RMB 8,888 in FY2025 (16.3-month revolver / 35.6-month installment), making PACF's book ultra-granular with 1.2%–1.3% NPL ratio—far safer than Lufax's legacy RMB 200k–445k SBO loans.",
+      luDetail: "PACF's average single drawdown was just RMB 8,888 in FY2025 (16.3-month revolver / 35.6-month installment), making PACF's book ultra-granular with 1.2%–1.3% NPL ratio—far safer than Lufax's legacy RMB 198k–445k SBO loans.",
       players: ["Lufax / PACF (RMB 8.9k Avg Ticket)", "All 31 Licensed CFCs (Uniform)"]
     },
     {
@@ -275,14 +275,14 @@ window.LU_DATA = {
       players: ["Lufax / PACF (Self-Operated + Ecosystem)", "Traffic-Dependent CFCs (Margin Squeeze)"]
     },
     {
-      id: "CFC Rating 2024", layer: "cfc2024", layerName: "NFRA Regulatory Rating Measures (Dec 2024)", status: "Enacted Law (Dec 20, 2024)",
+      id: "CFC Rating 2024", layer: "cfc2024", layerName: "NFRA Regulatory Rating Measures (Dec 2024)", status: "Enacted Law (Dec 9, 2024; pub. Dec 20)",
       sourceType: "Official NFRA Decree",
       sourceLabel: "NFRA Rating Measures (nfra.gov.cn)",
       sourceUrl: "https://www.nfra.gov.cn/cn/view/pages/governmentDetail.html?docId=1191147&itemId=861&generaltype=1",
       impact: "pos", impactLabel: "Consolidation Driver",
-      rule: "5-Tier Supervisory Rating Framework Restricting Weak CFCs to Basic Operations",
-      summary: "Scores all 31 CFCs across Corporate Governance, Capital Management, Risk Management, Partner Management, and Consumer Protection; Tier-4/5 CFCs face balance-sheet growth caps and restrictions on bond issuance or ABS.",
-      luDetail: "Favors top-tier, well-capitalized, low-NPL CFCs (PACF: 14.1% CAR, 1.3% NPL, RMB 5B capital) while squeezing weaker tail CFCs into consolidation or forced shrinkage—accelerating share transfer to top-5 players.",
+      rule: "5-Tier Supervisory Rating Framework Across 7 Elements Restricting Weak CFCs",
+      summary: "Scores all 31 CFCs across seven rating elements (Corporate Governance, Capital Management, Risk Management, Partner Management, Professional Service Quality, IT Management, and Consumer Protection, 20-F p. 118); Tier-4/5 CFCs face balance-sheet growth caps and restrictions on bond issuance or ABS.",
+      luDetail: "Favors top-tier, well-capitalized, low-NPL CFCs (PACF: 14.1% CAR, 1.3% NPL, RMB 5B capital; note routine RMB 1.0M Shanghai NFRA administrative fine on Dec 10, 2026 = 0.08% of FY25 profit) while squeezing weaker tail CFCs into consolidation or forced shrinkage.",
       players: ["Top-Tier CFCs (Ant, Zhaolian, Mashang, PACF)", "Bottom-Quartile CFCs (Constrained)"]
     },
     {
@@ -290,8 +290,8 @@ window.LU_DATA = {
       impact: "neu", impactLabel: "Consumer Protection",
       rule: "Mandatory Transparent APR Disclosure, Cooling-Off & Ban on Bundled Fees",
       summary: "Requires CFCs to prominently disclose annualized interest rates (APR) using IRR methodology, ban forced insurance/membership bundling, and maintain dedicated consumer-complaint resolution units.",
-      luDetail: "PACF's average loan APR declined steadily from 19.7% (2023) -> 17.6% (2024) -> 17.2% (2025) -> 16.4% (Q3 2026)—comfortably below the 24% judicial ceiling with zero reliance on 36% 'benefit-package' grey fees.",
-      players: ["Lufax / PACF (16.4% Avg APR)", "High-APR Platforms (Severe Compression)"]
+      luDetail: "PACF's average loan APR tracked 19.7% (FY23) -> 17.6% (FY24) -> 17.2% (FY25) -> 19.0% (Q2 26) -> 16.4% (Q3 26)—comfortably below the 24% judicial ceiling with zero reliance on 36% 'benefit-package' grey fees.",
+      players: ["Lufax / PACF (16.4% Q3 Avg APR)", "High-APR Platforms (Severe Compression)"]
     },
     {
       id: "CFC Art. 61", layer: "cfc2024", layerName: "NFRA Order [2024] No. 4 (CFC Measures)", status: "Enacted Law (Eff. Apr 18, 2024)",
@@ -319,8 +319,8 @@ window.LU_DATA = {
       impact: "pos", impactLabel: "Major Share Tailwind",
       rule: "Commercial Bank Headquarters Whitelist & Public Website Disclosure Mandate",
       summary: "Mandates that commercial bank headquarters centrally approve and publicly disclose whitelists of all cooperative loan-facilitation platforms and credit-enhancement providers; banks are strictly barred from cooperating with any unlisted entity after Oct 1, 2025.",
-      luDetail: "Triggered a massive bank retreat from mid-tier and unlicensed facilitators in 2026 (QFIN vol -40.6%, FINV China vol -66.8%, LX -76.2%, XYF -87.1%). Lufax's 87 partner institutions (80 banks + 7 trusts) maintained stable credit quotas and cut Lufax's funding cost by 80 bps YoY to 3.6%.",
-      players: ["Lufax (87 Stable Partners)", "QFIN / FINV / LX / XYF (Severe Whitelist Squeeze)", "Tail Platforms (Eliminated)"]
+      luDetail: "Triggered a massive bank retreat from mid-tier and unlicensed facilitators in 2026 (QFIN vol -40.6%, FINV China vol -66.8%, LX -76.2%, XYF -87.1%). Lufax's 87 partner institutions (80 banks + 7 trusts at YE25) maintained stable credit quotas and cut Lufax's funding cost by 80 bps YoY to 3.6%.",
+      players: ["Lufax (87 Partners at YE25)", "QFIN / FINV / LX / XYF (Severe Whitelist Squeeze)", "Tail Platforms (Eliminated)"]
     },
     {
       id: "Doc 9 — Art. 6", layer: "doc9", layerName: "NFRA 金规〔2025〕9号 (Loan Facilitation Rules)", status: "Enacted Law (Eff. Oct 1, 2025)",
@@ -343,8 +343,8 @@ window.LU_DATA = {
       impact: "pos", impactLabel: "Capital-Strength Win",
       rule: "Unified Bank Credit Line & Quarterly Solvency Audits of Financing Guarantee Providers",
       summary: "Requires banks to fold guarantee partners into unified credit limits, evaluate their claim-paying capacity at least quarterly, and verify statutory registered capital and leverage multiples under Decree No. 683 (especially for cross-province guarantees).",
-      luDetail: "Ping An Rongyi (Jiangsu) Financing Guarantee holds RMB 29.5B net assets (US$3.11B registered capital), licensed across 29 provinces, at just 3.2x leverage (Jun 2026) vs the 10x–15x statutory cap—effortlessly clearing bank quarterly solvency audits that crush thinly capitalized guarantee companies.",
-      players: ["Lufax Guarantee Sub (3.2x Lev / RMB 29.5B Net Assets)", "Small Guarantee Cos (Cut Off by Banks)"]
+      luDetail: "Ping An Rongyi (Jiangsu) Financing Guarantee held RMB 29.5B net assets at YE25 (US$3.11B registered capital; licensed across 29 provinces; 3.6x leverage at YE25, down to 3.2x at Jun 30, 2026 vs. the 10x–15x statutory cap)—comfortably clearing bank quarterly solvency audits that squeeze thinly capitalized guarantee companies.",
+      players: ["Lufax Guarantee Sub (3.2x Jun 26 Lev / ¥29.5B YE25 Net Assets)", "Small Guarantee Cos (Cut Off by Banks)"]
     },
     {
       id: "Doc 9 — Art. 9(a)", layer: "doc9", layerName: "NFRA 金规〔2025〕9号 (Loan Facilitation Rules)", status: "Enacted Law (Eff. Oct 1, 2025)",
@@ -400,26 +400,26 @@ window.LU_DATA = {
 
     /* === LAYER 3: MICROLOAN & FINANCING GUARANTEE RULES (6 Entries) === */
     {
-      id: "Micro Art. 15–17", layer: "micro", layerName: "NFRA 金规〔2024〕26号 (Microloan Measures)", status: "Enacted Law (Jan 17, 2025)",
+      id: "Micro Art. 15–17", layer: "micro", layerName: "NFRA 金规〔2024〕26号 (Microloan Measures)", status: "Enacted Law (Eff. Dec 31, 2024; pub. Jan 17, 2025)",
       impact: "neg", impactLabel: "Caps Microloan Leverage",
       rule: "5x Total External Leverage Ceiling (1x Bank/Shareholder + 4x Standardized Bonds/ABS)",
-      summary: "Caps online microloan companies' non-standard external borrowing (bank & shareholder loans) at ≤1x prior-year net assets and standardized debt (bonds/ABS) at ≤4x prior-year net assets (total 5x external debt max), with a 2-year transition period.",
+      summary: "Caps online microloan companies' non-standard external borrowing (bank & shareholder loans) at ≤1x prior-year net assets and standardized debt (bonds/ABS) at ≤4x prior-year net assets (total 5x external debt max), with a 2-year transition period (20-F pp. 36, 120).",
       luDetail: "Lufax injected RMB 10.0B registered capital into Heilongjiang Microfinance (acquired July 2024; originated RMB 10.6B in FY25). While 5x leverage theoretically allows RMB 50B+ capacity, microloan funding is structurally inferior to PACF's ~10x CFC interbank leverage.",
       players: ["Lufax Heilongjiang Micro (RMB 10B Capital)", "Microloan-Only Fintechs (Severely Capped)"]
     },
     {
       id: "Micro 4x LPR Guide", layer: "micro", layerName: "PBOC / NFRA Microloan Guidance (Dec 2025)", status: "Active Regulatory Guidance",
       sourceType: "FY2025 Form 20-F Disclosure",
-      sourceLabel: "Lufax FY2025 20-F Item 3 p. 34 (SEC)",
+      sourceLabel: "Lufax FY2025 20-F Item 3 p. 35 (SEC)",
       sourceUrl: "https://www.sec.gov/Archives/edgar/data/1816007/000119312526194102/d88899d20f.htm",
       impact: "neg", impactLabel: "Key Microloan Watch",
       rule: "Guidance Steering Microloan New-Loan Pricing Gradually Toward ≤4x 1-Year LPR (~12.0%)",
-      summary: "Per Lufax's FY2025 Form 20-F (Item 3, p. 34), PBOC & NFRA's Dec 19, 2025 guidelines instruct microloan companies to gradually reduce comprehensive financing costs on new loans toward ≤4x 1-year LPR (~12.0% at 3.0% LPR)—and Lufax impaired its RMB 28.3M Heilongjiang microloan license intangible in FY2025.",
-      luDetail: "Explains why a microloan license is NOT a substitute for a CFC license! While microloans face 12% pricing gravity (and RMB 10B capital sits somewhat under-earning inside Heilongjiang Microfinance), PACF as a licensed financial institution enjoys the 24% judicial ceiling and prices profitably at 16.4%.",
-      players: ["Lufax Microloan Sub (Pricing Drag)", "Lufax PACF (Exempt — 24% Financial Inst. Regime)", "Microloan-Reliant Peers (Severe Squeeze)"]
+      summary: "Per Lufax's FY2025 Form 20-F (Item 3, p. 35), PBOC & NFRA's Dec 19, 2025 guidelines instruct microloan companies to gradually reduce comprehensive financing costs on new loans toward ≤4x 1-year LPR (~12.0% at 3.0% LPR)—and Lufax impaired its RMB 28.3M Heilongjiang microloan license intangible in FY2025 (20-F p. 163).",
+      luDetail: "Explains why a microloan license is NOT a substitute for a CFC license! While microloans face 12% pricing gravity (hitting QFIN's ~38% on-BS book hardest by end-2027), PACF as a licensed financial institution enjoys the 24% judicial ceiling and prices profitably at 16.4%.",
+      players: ["Lufax Microloan Sub (Pricing Drag)", "Lufax PACF (Exempt — 24% Financial Inst. Regime)", "QFIN / Microloan-Reliant Peers (Severe Squeeze)"]
     },
     {
-      id: "Micro Art. 20–24", layer: "micro", layerName: "NFRA 金规〔2024〕26号 (Microloan Measures)", status: "Enacted Law (Jan 17, 2025)",
+      id: "Micro Art. 20–24", layer: "micro", layerName: "NFRA 金规〔2024〕26号 (Microloan Measures)", status: "Enacted Law (Eff. Dec 31, 2024; pub. Jan 17, 2025)",
       impact: "pos", impactLabel: "Kills Shell Rentals",
       rule: "Ban on 'Channel-Renting' (出借牌照), Unlicensed Cross-Province Lending & Fee Stacking",
       summary: "Strictly prohibits microloan companies from renting out their licenses as pass-through shells to unlicensed fintech platforms or charging hidden 'information/consulting' fees on top of loan interest.",
@@ -431,11 +431,11 @@ window.LU_DATA = {
       sourceType: "Official State Council Decree",
       sourceLabel: "Decree No. 683 (nfra.gov.cn)",
       sourceUrl: "https://www.nfra.gov.cn/cn/view/pages/ItemDetail.html?docId=879941&itemId=927&generaltype=0",
-      impact: "pos", impactLabel: "Massive Leverage Headroom",
+      impact: "pos", impactLabel: "Leverage Headroom",
       rule: "10x Statutory Guarantee Leverage Cap (15x for SME/Rural Focus)",
       summary: "Caps financing guarantee liabilities at 10x net assets (raisable to 15x for entities primarily serving small/micro businesses and agriculture), requiring strict risk-weighting and reserve appropriations.",
-      luDetail: "Ping An Rongyi (Jiangsu) Financing Guarantee holds RMB 29.5B net assets at just 3.2x leverage (Jun 2026) vs the 15x SME cap—giving Lufax massive solvency headroom and multi-year capacity to release excess capital as legacy SBO balances shrink.",
-      players: ["Lufax Guarantee Sub (3.2x vs 15x Cap)", "Thinly Capitalized Guarantors (Capped)"]
+      luDetail: "Ping An Rongyi (Jiangsu) Financing Guarantee held RMB 29.5B net assets at YE25 (3.6x leverage at YE25, declining to 3.2x at Jun 30, 2026 vs. the 15x SME cap)—giving Lufax substantial solvency headroom and multi-year capacity to release excess capital as legacy SBO balances shrink.",
+      players: ["Lufax Guarantee Sub (3.2x Jun 26 vs 15x Cap)", "Thinly Capitalized Guarantors (Capped)"]
     },
     {
       id: "Guar Asset Ratio", layer: "micro", layerName: "Guarantee Asset Proportion Measures", status: "Active Regulatory Floor",
@@ -450,13 +450,13 @@ window.LU_DATA = {
     },
     {
       id: "PRC Statutory Res.", layer: "micro", layerName: "PRC Company Law & FX Repatriation Rules", status: "Enacted Law",
-      sourceType: "PRC Statutory Law / 20-F Note 41",
-      sourceLabel: "Lufax FY2025 20-F Note 41 & H1 2026 Note 11(e) (SEC)",
+      sourceType: "PRC Statutory Law / 20-F Notes 40 & 41",
+      sourceLabel: "Lufax FY2025 20-F Notes 40 & 41 & H1 2026 Note 11(e) (SEC)",
       sourceUrl: "https://www.sec.gov/Archives/edgar/data/1816007/000119312526194102/d88899d20f.htm",
       impact: "neg", impactLabel: "10% Dividend WHT Friction",
       rule: "10% Statutory Profit Reserve Appropriation + 5%–10% Cross-Border Dividend WHT",
-      summary: "PRC subsidiaries must set aside 10% of after-tax profits into non-distributable statutory reserves (until reaching 50% of registered capital; Lufax general reserve = RMB 4.44B) and pay 5%–10% PRC withholding tax when repatriating dividends to Cayman/HK.",
-      luDetail: "Lufax paid RMB 1.05B WHT in 2024, RMB 633M WHT in H1 2025, and accrued fresh WHT in Q3 2026 to fund the Oct 2026 An Ke CPN cash redemption. Our 2031 model explicitly charges 10% corporate WHT on BOTH the Oct 2027 PAOH CPN cash redemption (RMB 341M) and all 2028–2031 dividends.",
+      summary: "PRC subsidiaries must set aside 10% of after-tax profits into non-distributable statutory reserves (until reaching 50% of registered capital; Lufax general reserve = RMB 4.44B, Note 40; statutory reserve rule, Note 41) and pay 5%–10% PRC withholding tax when repatriating dividends to Cayman/HK.",
+      luDetail: "Lufax recognized RMB 1.05B WHT tax expense in FY2024 and RMB 633M in FY2025 (of which RMB 330M remained unpaid in deferred tax liabilities at Dec 31, 2025, Note 23(c)), and accrued fresh WHT in Q3 2026 to fund the Oct 2026 An Ke CPN cash redemption. Our 2031 model explicitly charges 10% corporate WHT on BOTH the Oct 2027 PAOH CPN cash redemption (RMB 340.6M) and all 2028–2031 dividends.",
       players: ["Lufax Holding (Cayman Parent)", "All China ADRs (Uniform Friction)"]
     },
 
