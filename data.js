@@ -46,10 +46,12 @@ window.LU_DATA = {
     corpDivWht: 0.10,            // Ordinary statutory PRC dividend WHT (deducted from gross dividend cash flow; TBV falls by gross dividend)
     adrFee: 0.05,
     paohCpnUsd: 507.988,
-    paohCpnWhtRmb: 340.6,        // Stylized 10% WHT on $508M CPN upstreaming in 2027E (~RMB 378.4M if 100% grossed-up from onshore profits)
-    catRecoveryUsd: 2.50,
-    catYear: 3
+    paohCpnWhtRmb: 340.6        // Stylized 10% WHT on $508M CPN upstreaming in 2027E (~RMB 378.4M if 100% grossed-up from onshore profits)
   },
+
+  /* Explicit, judgmental state weights (not empirical probabilities). Round 6.2 replaces
+     the unsupported fixed-$2.50 tail payoff with a solver-derived Distressed Lowball. */
+  stateWeights: { downside: 0.20, bear: 0.25, base: 0.40, bull: 0.15 },
 
   layerSources: {
     cfc2024: {
@@ -165,8 +167,27 @@ window.LU_DATA = {
     ]
   },
 
-  /* 2031 Dual-Engine Presets (Round 6 — $8.28 Dec 15 Close, Ordinary Statutory WHT, CAR-Constrained PACF Upstreaming) */
+  /* 2031 Dual-Engine Presets (Round 6.2 — $8.28 Dec 15 Close, Ordinary Statutory WHT,
+     CAR-Constrained PACF Upstreaming, Solver-Derived Distressed Lowball) */
   presets: {
+    downside: {
+      label: "Distressed Lowball (DTA Reset, Rising Credit Losses, 0.15x Exit)",
+      pacfCagr: 0.0,
+      pacfRoa: 1.0,
+      sboLoss: 12.0,
+      tbvHaircutB: 18.0,
+      payout: 0,
+      exitPtbv: 0.15,
+      downsideProb: 20,
+      pacfGs: [0.00, 0.00, 0.00, 0.00, 0.00],
+      sboGs: [-0.18, -0.14, -0.08, -0.04, 0.00],
+      sboTakes: [0.136, 0.133, 0.130, 0.128, 0.128],
+      sboOpexs: [0.045, 0.043, 0.041, 0.040, 0.040],
+      sboLosses: [0.120, 0.130, 0.140, 0.150, 0.160],
+      pacfRoas: [0.010, 0.010, 0.010, 0.010, 0.010],
+      corpDrags: [-409.4, -350.0, -250.0, -200.0, -150.0],
+      note: "Distressed Lowball (20% stress weight): RMB 18.0B additional Day-1 TBV write-down (full remaining DTA, residual L3 FVTPL, added credit/equity-reset reserve; goodwill/intangibles already removed). PACF loans flat at 1.0% RoAL; SBO credit losses rise 12.0%→16.0% through 2031E; payout 0%; exit at 0.15x 2031E Stressed TBV."
+    },
     bear: {
       label: "Bear (Prolonged SBO Drag & Heavy Haircut)",
       pacfCagr: 8.0,
@@ -175,7 +196,7 @@ window.LU_DATA = {
       tbvHaircutB: 15.0,
       payout: 20,
       exitPtbv: 0.20,
-      catProb: 20,
+      downsideProb: 20,
       pacfGs: [0.08, 0.08, 0.08, 0.08, 0.08],
       sboGs: [-0.18, -0.14, -0.08, -0.04, 0.00],
       sboTakes: [0.136, 0.133, 0.130, 0.128, 0.128],
@@ -193,7 +214,7 @@ window.LU_DATA = {
       tbvHaircutB: 7.3,
       payout: 35,
       exitPtbv: 0.40,
-      catProb: 20,
+      downsideProb: 20,
       pacfGs: [0.16, 0.16, 0.15, 0.14, 0.14],
       sboGs: [-0.15, -0.09, -0.02, 0.02, 0.03],
       sboTakes: [0.136, 0.133, 0.130, 0.128, 0.128],
@@ -211,7 +232,7 @@ window.LU_DATA = {
       tbvHaircutB: 3.5,
       payout: 45,
       exitPtbv: 0.70,
-      catProb: 20,
+      downsideProb: 20,
       pacfGs: [0.22, 0.22, 0.21, 0.20, 0.20],
       sboGs: [-0.12, -0.05, 0.03, 0.05, 0.06],
       sboTakes: [0.136, 0.133, 0.130, 0.128, 0.128],

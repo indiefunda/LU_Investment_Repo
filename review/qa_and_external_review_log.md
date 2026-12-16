@@ -1,8 +1,8 @@
-# Internal QA & Independent External Review Merge Log (Rounds 5–6.1)
+# Internal QA & Independent External Review Merge Log (Rounds 5–6.2)
 
 **Date:** December 16, 2026  
 **Repository:** `indiefunda/LU_Investment_Repo`  
-**Scope Note:** Rounds 1–5 were internal author-controlled QA and filing-reconciliation passes. **Round 6 / 6.1** addresses the high- and medium-severity findings (`H1–H6`, `M1–M11`, plus follow-up residual items) from the **December 16, 2026 Independent External Review** of commits `a571d65` and `df72e1e`. The automated script [`review/verify_site.mjs`](./verify_site.mjs) is an **internal model-consistency and regression QA suite** (it validates deterministic solver math, WHT accounting, recurring cash dividend gating, citation guards, and cross-file synchronization; it is not an external audit).
+**Scope Note:** Rounds 1–5 were internal author-controlled QA and filing-reconciliation passes. **Round 6 / 6.1** addresses the high- and medium-severity findings (`H1–H6`, `M1–M11`, plus follow-up residual items) from the **December 16, 2026 Independent External Review** of commits `a571d65` and `df72e1e`. **Round 6.2** removes the unsupported fixed-$2.50 Year-3 tail payoff and replaces it with a solver-derived Distressed Lowball, and completes the Chart F cost-of-debt wording synchronization. The automated script [`review/verify_site.mjs`](./verify_site.mjs) is an **internal model-consistency and regression QA suite** (it validates deterministic solver math, WHT accounting, recurring cash dividend gating, citation guards, and cross-file synchronization; it is not an external audit).
 
 ---
 
@@ -47,3 +47,20 @@
 - Corrected Q3 net amortized-cost debt (`RMB 2.10B` performing Stage 1; H1 Note 17 `RMB 1.37B` Stage 3 already 100%-impaired to `RMB 0` net) & Q3 repo collateral range (`~RMB 32.8B–34.3B` unencumbered liquid investments).
 - Separated H1 IFRS 9 remeasurements (`¥9.79B` Stage 2/3 + `¥1.42B` Stage 1 = `¥11.21B` total) and included 20-F Item 11 p. 207 SICR caveat.
 - Fixed Xiaodi Wang concurrent Ping An AM role (`20-F p. 172`), 3 of 5 INEDs' historical/affiliate Ping An ties, official Board `20%–40%` dividend policy (`20-F Item 8.A p. 184`), exact 7 consecutive reported loss quarters (Q1 25–Q3 26), Lexin exact Q3 6-K numbers (`¥12.1B` / `¥56.5B` / `-¥596.4M` / `4.9%` 90+ DPD), PBOC 18 consecutive monthly LPR fixings, and Bear/Bull 1-tick slider continuity in `app.js`.
+
+---
+
+## 4. Round 6.2 — Distressed Lowball Replaces the Unsupported Fixed Catastrophe
+
+- **Removed the fixed `$2.50 / Year-3 / 20%` Catastrophe.** That payoff implied ~$217m equity value — about 1.9% of reported book, 2.5% of Base starting TBV and only ~7% of cash at bank — without a loss mechanism. It also lumped a credit collapse, a delisting and a lowball squeeze-out into one static payoff. This was not defensible as a stress case.
+- **New solver-derived Distressed Lowball (20% judgmental stress weight; not an empirical probability):**
+  - RMB 18.0B additional Day-1 TBV write-down: full remaining DTA, residual Level 3 FVTPL and an added credit/equity-reset reserve; goodwill and intangibles are already removed.
+  - PACF loan book flat (0% CAGR), 1.0% standalone RoAL throughout.
+  - SBO credit losses rise 12.0% → 13.0% → 14.0% → 15.0% → 16.0% (replacing the prior catastrophe plug with an explicit deteriorating-credit path).
+  - Zero dividends; exit at 0.15× the resulting 2031E stressed TBV.
+  - Outputs: **$8.99/ADS, +1.7% 5-yr IRR, 1.09× MOIC, $0 dividends, $59.95 2031E TBV/ADS, -RMB 3,372M 2031E NI**. It is five years of dead money — not a total-wipeout assumption.
+- **New 4-state weights:** Distressed Lowball 20% / Bear 25% / Base 40% / Bull 15%. All four modeled states now finish above the $8.28 entry price; no modeled capital-loss state remains. Removed the now-undefined asymmetry ratio and the cherry-picked zero-recovery statistic.
+- **Revised probability-weighted outputs:** Average Scenario IRR **+34.8%**, Expected-CF IRR **+41.4%**, Expected MOIC **5.25x** (+39.3% annualized). Downside-probability sensitivity: Downside 10% / Base 50% → 44.4% Exp-CF IRR; Downside 30% / Base 30% → 38.2%.
+- **App mechanics:** `catRecoveryUsd`, `catYear`, `catProb`, the Year-3 `$2.50` cash-flow vector and the fixed `$2.50` chart bar are removed. `downsideProb` now blends each active scenario with `solveScenario(presets.downside)`; the Chart E bar and the 7th sandbox slider now show the modeled Distressed Lowball. `stateWeights` in `data.js` is the single source of probability weights.
+- **Completed Chart F wording sync:** The website introduction, peer table, section heading, README and dossier now use the **estimated ~2.40% cost-of-debt** basis for Chart F (~60 bps below 3.00% LPR, ~160–190 bps below peers), while retaining ~2.05% of average loans only in the P&L waterfall after ~13–14% equity funding.
+- **Verification:** `node review/verify_site.mjs` passes — including the new Distressed Lowball assertions, four-state arithmetic, downside-probability sensitivities, common five-year horizon, and stale-term guards.

@@ -220,7 +220,8 @@ function solveScenario(params) {
   const haircutRmb = params.tbvHaircutB * 1000;
   const payout = params.payout / 100;
   const exitPtbv = params.exitPtbv;
-  const catProb = params.catProb / 100;
+  // Probability that the active survival path is replaced by the modeled Distressed Lowball state.
+  const downsideProb = (params.downsideProb || 0) / 100;
 
   let tbv = m.ye26TbvOwnersRmb - haircutRmb;
   let pacfBal = m.ye26PacfLoansRmb;
@@ -361,15 +362,20 @@ function solveScenario(params) {
   const totProc = cfs.slice(1).reduce((a, b) => a + b, 0);
   const moic = totProc / m.priceUsd;
 
-  // Live 2-State Tail-Risk Blend (Active Survival Scenario + Year 3 Catastrophe @ catProb)
-  const catCfs = [-m.priceUsd, 0, 0, m.catRecoveryUsd, 0, 0];
-  const catMoic = m.catRecoveryUsd / m.priceUsd;
-  const expCfs = [-m.priceUsd];
-  for (let t = 1; t <= 5; t++) {
-    expCfs.push(catProb * catCfs[t] + (1 - catProb) * cfs[t]);
+  // Live 2-State Downside Blend (active path + the solver-derived Distressed Lowball preset).
+  // This replaces the prior unsupported fixed-$2.50, Year-3 tail payoff.
+  let expIrr = irr;
+  let expMoic = moic;
+  const downsidePreset = window.LU_DATA.presets && window.LU_DATA.presets.downside;
+  if (downsideProb > 0 && downsidePreset) {
+    const pDown = solveScenario({ ...downsidePreset, downsideProb: 0 });
+    const expCfs = [-m.priceUsd];
+    for (let t = 1; t <= 5; t++) {
+      expCfs.push(downsideProb * pDown.cfs[t] + (1 - downsideProb) * cfs[t]);
+    }
+    expIrr = computeIrr(expCfs);
+    expMoic = downsideProb * pDown.moic + (1 - downsideProb) * moic;
   }
-  const expIrr = computeIrr(expCfs);
-  const expMoic = catProb * catMoic + (1 - catProb) * moic;
   const covs = years.map(y => y.divCashCoverage).filter(v => v !== null);
   const minDivCashCoverage = covs.length ? Math.min(...covs) : null;
 
@@ -638,11 +644,12 @@ function initCharts() {
     const pBear = solveScenario(window.LU_DATA.presets.bear);
     const pBase = solveScenario(window.LU_DATA.presets.base);
     const pBull = solveScenario(window.LU_DATA.presets.bull);
-    const catMoic = m.catRecoveryUsd / m.priceUsd;
-    const expMoic4 = 0.20 * catMoic + 0.25 * pBear.moic + 0.40 * pBase.moic + 0.15 * pBull.moic;
+    const pDown = solveScenario(window.LU_DATA.presets.downside);
+    const w = window.LU_DATA.stateWeights;
+    const expMoic4 = w.downside * pDown.moic + w.bear * pBear.moic + w.base * pBase.moic + w.bull * pBull.moic;
 
     const vals = [
-      Math.round(catMoic * 10000),
+      Math.round(pDown.moic * 10000),
       Math.round(pBear.moic * 10000),
       Math.round(expMoic4 * 10000),
       Math.round(pBase.moic * 10000),
@@ -653,7 +660,7 @@ function initCharts() {
       type: "bar",
       data: {
         labels: [
-          ["Catastrophe", "(Yr 3, 20%)"],
+          ["Distressed Lowball", "(Yr 5, 20%)"],
           ["Bear", "(Yr 5, 25%)"],
           ["Expected MOIC", "(4-State Wtd)"],
           ["Base", "(Yr 5, 40%)"],
@@ -822,7 +829,7 @@ function initValuationSandbox() {
     tbvHaircutB: document.getElementById("slHaircut"),
     payout: document.getElementById("slPayout"),
     exitPtbv: document.getElementById("slMult"),
-    catProb: document.getElementById("slCat")
+    downsideProb: document.getElementById("slDownside")
   };
   if (!sl.pacfCagr || !window.LU_DATA) return;
 
@@ -845,7 +852,7 @@ function initValuationSandbox() {
     sl.tbvHaircutB.value = p.tbvHaircutB;
     sl.payout.value = p.payout;
     sl.exitPtbv.value = p.exitPtbv;
-    sl.catProb.value = p.catProb;
+    sl.downsideProb.value = p.downsideProb;
     if (noteEl) noteEl.textContent = `${p.label}: ${p.note}`;
     scenCards.forEach(c => c.classList.toggle("selected", c.dataset.preset === key));
     recalc();
@@ -858,7 +865,7 @@ function initValuationSandbox() {
     const haircutVal = parseFloat(sl.tbvHaircutB.value);
     const payoutVal = parseFloat(sl.payout.value);
     const multVal = parseFloat(sl.exitPtbv.value);
-    const catVal = parseFloat(sl.catProb.value);
+    const downVal = parseFloat(sl.downsideProb.value);
 
     const ref = window.LU_DATA.presets[currentPresetKey];
     const usePacfGs = ref && closeEq(pacfCagrVal, ref.pacfCagr);
@@ -866,7 +873,7 @@ function initValuationSandbox() {
     const useSboLosses = ref && closeEq(sboLossVal, ref.sboLoss);
     const exactPresetMatch = ref && usePacfGs && usePacfRoas && useSboLosses &&
       closeEq(haircutVal, ref.tbvHaircutB) && closeEq(payoutVal, ref.payout) &&
-      closeEq(multVal, ref.exitPtbv) && closeEq(catVal, ref.catProb);
+      closeEq(multVal, ref.exitPtbv) && closeEq(downVal, ref.downsideProb);
 
     scenCards.forEach(c => c.classList.toggle("selected", exactPresetMatch && c.dataset.preset === currentPresetKey));
     if (noteEl && ref) {
@@ -892,7 +899,7 @@ function initValuationSandbox() {
       tbvHaircutB: haircutVal,
       payout: payoutVal,
       exitPtbv: multVal,
-      catProb: catVal,
+      downsideProb: downVal,
       pacfGs: usePacfGs ? ref.pacfGs : shiftedPacfGs,
       pacfRoas: usePacfRoas ? ref.pacfRoas : shiftedPacfRoas,
       sboLosses: useSboLosses ? ref.sboLosses : shiftedSboLosses,
@@ -908,7 +915,7 @@ function initValuationSandbox() {
     document.getElementById("valHaircut").textContent = `¥${params.tbvHaircutB.toFixed(1)}B`;
     document.getElementById("valPayout").textContent = `${params.payout.toFixed(0)}%`;
     document.getElementById("valMult").textContent = `${params.exitPtbv.toFixed(2)}x`;
-    document.getElementById("valCat").textContent = `${params.catProb.toFixed(0)}%`;
+    document.getElementById("valDownside").textContent = `${params.downsideProb.toFixed(0)}%`;
 
     const res = solveScenario(params);
     document.getElementById("outPrice").textContent = `$${res.tvUsd.toFixed(2)}`;

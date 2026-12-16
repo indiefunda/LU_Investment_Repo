@@ -103,29 +103,44 @@ approx(bull.y5NiRmb, 6588, 2, "Bull 2031E NI (RMB M)");
 approx(bull.y5PacfCar, 13.0, 0.1, "Bull 2031E PACF CAR");
 assert.ok(bull.years.every(y => y.pacfImpliedCar >= 12.99), "Bull PACF CAR must stay >= 13.0% every year");
 
-// 3. Verify 4-State Probability-Weighted Returns (20% Cat / 25% Bear / 40% Base / 15% Bull)
-const catCfs = [-m.priceUsd, 0, 0, m.catRecoveryUsd, 0, 0];
-const catMoic = m.catRecoveryUsd / m.priceUsd;
-const catIrr = computeIrr([-m.priceUsd, 0, 0, m.catRecoveryUsd]);
-approx(catMoic, 0.30, 0.01, "Catastrophe MOIC");
-approx(catIrr * 100, -32.9, 0.1, "Catastrophe 3Y IRR");
+// 3. Verify the solver-derived Distressed Lowball and 4-State Probability-Weighted Returns
+const downside = solveScenario({ ...LU.presets.downside });
+approx(downside.tvUsd, 8.99, 0.02, "Distressed Lowball TV");
+approx(downside.moic, 1.09, 0.01, "Distressed Lowball MOIC");
+approx(downside.irr * 100, 1.66, 0.1, "Distressed Lowball 5Y IRR");
+approx(downside.cumDivsUsd, 0.00, 0.001, "Distressed Lowball cumulative dividends");
+approx(downside.y5TbvUsd, 59.95, 0.02, "Distressed Lowball 2031E TBV/ADS");
+approx(downside.y5NiRmb, -3372, 2, "Distressed Lowball 2031E NI");
+assert.equal(downside.years.every(y => y.grossDivRmb === 0), true, "Distressed Lowball must pay $0 dividends");
+assert.equal(downside.years.every(y => y.sboNi < 0), true, "Distressed Lowball SBO must remain loss-making");
+assert.ok(LU.presets.downside.sboLosses[4] > LU.presets.downside.sboLosses[0], "Distressed Lowball credit losses must rise over the path");
+assert.ok(downside.tvUsd > m.priceUsd, "Distressed Lowball should be dead money (above entry) rather than an arbitrary wipeout");
 
-const wtdCfs = [0, 1, 2, 3, 4, 5].map(
-  i => 0.20 * catCfs[i] + 0.25 * bear.cfs[i] + 0.40 * base.cfs[i] + 0.15 * bull.cfs[i]
-);
+const w = LU.stateWeights;
+approx(w.downside, 0.20, 1e-9, "Downside state weight");
+approx(w.bear, 0.25, 1e-9, "Bear state weight");
+approx(w.base, 0.40, 1e-9, "Base state weight");
+approx(w.bull, 0.15, 1e-9, "Bull state weight");
+approx(w.downside + w.bear + w.base + w.bull, 1.0, 1e-9, "State weights must sum to 100%");
+const states = { downside, bear, base, bull };
+const wtdCfs = [0, 1, 2, 3, 4, 5].map(i => Object.keys(states).reduce((s, k) => s + w[k] * states[k].cfs[i], 0));
 const wtdCfIrr = computeIrr(wtdCfs) * 100;
-const expMoic = 0.20 * catMoic + 0.25 * bear.moic + 0.40 * base.moic + 0.15 * bull.moic;
-const avgScenIrr = (0.20 * catIrr + 0.25 * bear.irr + 0.40 * base.irr + 0.15 * bull.irr) * 100;
+const expMoic = Object.keys(states).reduce((s, k) => s + w[k] * states[k].moic, 0);
+const avgScenIrr = Object.keys(states).reduce((s, k) => s + w[k] * states[k].irr, 0) * 100;
 const annExpMoic = (Math.pow(expMoic, 1 / 5) - 1) * 100;
 
-approx(wtdCfIrr, 40.9, 0.1, "4-State Expected-CF IRR");
-approx(expMoic, 5.09, 0.01, "4-State Exp MOIC");
-approx(avgScenIrr, 27.9, 0.1, "4-State Avg Scen IRR");
-approx(annExpMoic, 38.5, 0.1, "4-State Ann Exp MOIC");
+approx(wtdCfIrr, 41.4, 0.1, "4-State Expected-CF IRR");
+approx(expMoic, 5.25, 0.01, "4-State Exp MOIC");
+approx(avgScenIrr, 34.8, 0.1, "4-State Avg Scen IRR");
+approx(annExpMoic, 39.3, 0.1, "4-State Ann Exp MOIC");
+const cfsDown10 = [0, 1, 2, 3, 4, 5].map(i => 0.10 * downside.cfs[i] + 0.25 * bear.cfs[i] + 0.50 * base.cfs[i] + 0.15 * bull.cfs[i]);
+const cfsDown30 = [0, 1, 2, 3, 4, 5].map(i => 0.30 * downside.cfs[i] + 0.25 * bear.cfs[i] + 0.30 * base.cfs[i] + 0.15 * bull.cfs[i]);
+approx(computeIrr(cfsDown10) * 100, 44.4, 0.1, "Downside 10% / Base 50% Expected-CF IRR");
+approx(computeIrr(cfsDown30) * 100, 38.2, 0.1, "Downside 30% / Base 30% Expected-CF IRR");
 
 // 2-State Sandbox default
-approx(base.expIrr * 100, 41.4, 0.1, "2-State Sandbox Default IRR");
-approx(base.expMoic, 5.16, 0.01, "2-State Sandbox Default MOIC");
+approx(base.expIrr * 100, 42.0, 0.1, "2-State Sandbox Default IRR");
+approx(base.expMoic, 5.31, 0.01, "2-State Sandbox Default MOIC");
 
 // 4. Verify All 12 Cells of 4x3 Exit Matrix + 0.00x Dividend-Only Check
 const expectedGrid = {
@@ -160,7 +175,7 @@ for (let i = 0; i < 20000; i++) {
     tbvHaircutB: i === 0 ? 25.0 : rand() * 25.0,
     payout: Math.round(rand() * 12) * 5,
     exitPtbv: i < 100 ? 0.0 : rand() * 1.2,
-    catProb: Math.floor(rand() * 66)
+    downsideProb: Math.floor(rand() * 66)
   };
   const r = solveScenario(params);
   assert.ok(Number.isFinite(r.tvUsd) && Number.isFinite(r.irr) && Number.isFinite(r.expIrr), `Non-finite at sample ${i}`);
@@ -210,8 +225,8 @@ assert.ok(html.includes('id="readingProgress"'), "index.html must include id=rea
 assert.ok(html.includes('integrity="sha384-JUh163oCRItcbPme8pYnROHQMC6fNKTBWtRG3I3I0erJkzNgL7uxKlNwcrcFKeqF"'), "Chart.js SRI hash must be present");
 assert.ok(html.includes('role="tab"') && html.includes('role="tabpanel"'), "WAI-ARIA tab roles must be present");
 assert.ok(html.includes('id="slMult" min="0.00"'), "Exit multiple slider must allow 0.00x");
-assert.ok(html.includes("$8.28") && html.includes("$45.77") && html.includes("+40.9%") && html.includes("+27.9%"), "Round 6 valuation metrics must appear in index.html");
-assert.ok(dossier.includes("$8.28") && dossier.includes("$45.77") && dossier.includes("+40.9%") && dossier.includes("+27.9%") && dossier.includes("$72.00"), "Dossier must be synced with Round 6 website");
+assert.ok(html.includes("$8.28") && html.includes("$45.77") && html.includes("+41.4%") && html.includes("+34.8%") && html.includes("$8.99") && html.includes("Distressed Lowball"), "Round 6.2 valuation metrics must appear in index.html");
+assert.ok(dossier.includes("$8.28") && dossier.includes("$45.77") && dossier.includes("+41.4%") && dossier.includes("+34.8%") && dossier.includes("$8.99") && dossier.includes("Distressed Lowball") && dossier.includes("$72.00"), "Dossier must be synced with Round 6.2 website");
 assert.ok(dossier.includes("000119312526194102/d88899d20f.htm"), "Dossier must link audited FY2025 Form 20-F URL");
 assert.ok(html.includes("nfra.gov.cn") && html.includes("gov.cn"), "Primary PRC regulatory source links must appear in index.html");
 
@@ -228,8 +243,12 @@ assert.equal(summaryJson.current_price_usd, 8.28, "summary JSON current_price_us
 assert.equal(summaryJson.base_price_usd, 45.77, "summary JSON base_price_usd");
 assert.equal(summaryJson.bear_price_usd, 17.83, "summary JSON bear_price_usd");
 assert.equal(summaryJson.bull_price_usd, 90.82, "summary JSON bull_price_usd");
-assert.equal(summaryJson.wtd_cf_irr_pct, 40.9, "summary JSON wtd_cf_irr_pct");
-assert.equal(summaryJson.avg_scenario_irr_pct, 27.9, "summary JSON avg_scenario_irr_pct");
+assert.equal(summaryJson.downside_price_usd, 8.99, "summary JSON downside_price_usd");
+assert.equal(summaryJson.wtd_cf_irr_pct, 41.4, "summary JSON wtd_cf_irr_pct");
+assert.equal(summaryJson.avg_scenario_irr_pct, 34.8, "summary JSON avg_scenario_irr_pct");
+assert.equal(summaryJson.prob_downside_pct, 20.0, "summary JSON prob_downside_pct");
+assert.equal(summaryJson.prob_capital_loss_pct, 0.0, "summary JSON prob_capital_loss_pct");
+assert.equal(summaryJson.expected_moic, 5.25, "summary JSON expected_moic");
 assert.equal(LU.meta.valuationDate, summaryJson.valuation_date, "data.js valuationDate must match summary JSON");
 assert.equal(LU.meta.marketPriceDate, summaryJson.market_price_date, "data.js marketPriceDate must match summary JSON");
 
@@ -290,7 +309,17 @@ for (const [name, text] of [["index.html", html], ["dossier.md", dossier], ["REA
     "Chapter 5 (Articles 51–55)",
     "Chapter 5 (Arts. 51–55)",
     "Simple probability-weighted",
-    "or charging hidden fees"
+    "or charging hidden fees",
+    "Catastrophe",
+    "catastrophe",
+    "20% Cat",
+    "$2.50/ADS Yr 3",
+    "30.30x",
+    "5.09x",
+    "38.5% Ann",
+    "+27.9%",
+    "+40.9%",
+    "$50,900"
   ]) {
     assert.ok(!text.includes(forbidden), `${name} must not retain superseded/inaccurate phrasing: ${forbidden}`);
   }
@@ -302,7 +331,8 @@ for (const [name, text] of [["index.html", html], ["dossier.md", dossier]]) {
     "1.89%", "¥9.79B", "20%–40%", "RMB 32.63B", "RMB 6.60B", "35.0%",
     "18 consecutive monthly fixings", "19.0%", "¥56.5B", "¥12.1B",
     "SFC Takeovers Code Rule 2.10", "1.48", "Dec 8, 2026", "qa_and_external_review_log.md",
-    "$6.98", "$114.42", "5.09x", "distributable owner cash flow"
+    "$6.98", "$114.42", "5.25x", "34.8%", "41.4%", "$8.99", "Distressed Lowball",
+    "distributable owner cash flow", "0.15×", "RMB 18.0B"
   ]) {
     assert.ok(text.includes(needle), `${name} must include verified Round 6/6.1 fact: ${needle}`);
   }
@@ -361,8 +391,9 @@ const bullTick = solveScenario({
 });
 assert.ok(bullTick.tvUsd < bull.tvUsd && (bull.tvUsd - bullTick.tvUsd) < 2.0, `Bull +10 bps SBO loss tick must move smoothly downward (got ${bull.tvUsd.toFixed(2)} -> ${bullTick.tvUsd.toFixed(2)})`);
 
-console.log("ALL LUFAX ROUND 6.1 QA & MODEL REGRESSION CHECKS PASSED:");
+console.log("ALL LUFAX ROUND 6.2 QA & MODEL REGRESSION CHECKS PASSED:");
 console.log(`  Entry Price: $${m.priceUsd.toFixed(2)}/ADS (Dec 15 Close) | MCap $${m.mcapUsd.toFixed(2)}M | Ordinary 10% WHT + Recurring Cash Dividend Gate`);
+console.log(`  Distressed Lowball: $${downside.tvUsd.toFixed(2)} (+${(downside.irr * 100).toFixed(1)}% IRR, ${downside.moic.toFixed(2)}x, $${downside.cumDivsUsd.toFixed(2)} divs, 2031E TBV $${downside.y5TbvUsd.toFixed(2)})`);
 console.log(`  Bear: $${bear.tvUsd.toFixed(2)} (+${(bear.irr * 100).toFixed(1)}% IRR, ${bear.moic.toFixed(2)}x, +$${bear.cumDivsUsd.toFixed(2)} net divs, min cash cov ${bear.minDivCashCoverage.toFixed(2)}x, CAR ${bear.y5PacfCar.toFixed(1)}%)`);
 console.log(`  Base: $${base.tvUsd.toFixed(2)} (+${(base.irr * 100).toFixed(1)}% IRR, ${base.moic.toFixed(2)}x, +$${base.cumDivsUsd.toFixed(2)} net divs, min cash cov ${base.minDivCashCoverage.toFixed(2)}x, ${base.impliedPe.toFixed(1)}x P/E, CAR ${base.y5PacfCar.toFixed(1)}%)`);
 console.log(`  Bull: $${bull.tvUsd.toFixed(2)} (+${(bull.irr * 100).toFixed(1)}% IRR, ${bull.moic.toFixed(2)}x, +$${bull.cumDivsUsd.toFixed(2)} net divs, min cash cov ${bull.minDivCashCoverage.toFixed(2)}x, CAR ${bull.y5PacfCar.toFixed(1)}%)`);
