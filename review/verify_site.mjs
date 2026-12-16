@@ -262,6 +262,7 @@ assert.ok(css.includes("tr.row-highlight") && css.includes("td.pos") && css.incl
 assert.ok(css.includes(".timeline.timeline-4") && css.includes(".matrix-pair {\n  display: grid;"), "CSS must define responsive .timeline-4 and display:grid on .matrix-pair");
 assert.ok(!html.includes("grid-template-columns:repeat(4"), "index.html must not use inline 4-col grid style on .timeline");
 assert.ok(!html.includes("`QFIN`"), "index.html must not contain raw markdown backticks");
+assert.ok(!html.includes("**"), "index.html must not contain raw Markdown emphasis asterisks");
 assert.ok(html.includes('id="readingProgress"'), "index.html must include id=readingProgress");
 assert.ok(html.includes('integrity="sha384-JUh163oCRItcbPme8pYnROHQMC6fNKTBWtRG3I3I0erJkzNgL7uxKlNwcrcFKeqF"'), "Chart.js SRI hash must be present");
 assert.ok(html.includes('role="tab"') && html.includes('role="tabpanel"'), "WAI-ARIA tab roles must be present");
@@ -292,6 +293,8 @@ assert.ok(html.includes("not independent valuation models") && html.includes("DT
 assert.ok(!html.includes("separately derived from the flow statement") && !dossier.includes("two lenses converge"), "Old independent-triangulation wording must be removed");
 assert.ok(html.includes("app.js?v=6.5") && html.includes("data.js?v=6.5"), "Scripts must be cache-busted for Round 6.5");
 assert.ok(!dossier.includes("Rounds 5–6.2") && dossier.includes("Rounds 5–6.5"), "Dossier QA-log reference must be synced to Round 6.5");
+assert.ok(dossier.includes("Unweighted Normalized Credit-Cycle & DTA Sensitivity (Round 6.3–6.5)"), "Dossier Executive Snapshot row must carry the current round range");
+assert.ok(dossier.includes("Round 6.2 Downside replacement, and the Round 6.3–6.5 normalized-check corrections"), "Dossier QA-log sentence must read grammatically");
 const cfcFunding = LU.regulations.find(r => r.id === "CFC Arts. 15–16");
 assert.ok(cfcFunding && cfcFunding.luDetail.includes("~2.40%–2.50%") && cfcFunding.luDetail.includes("2.20%–3.08%") && cfcFunding.luDetail.includes("directional only"), "CFC interbank funding entry must include the Round 6.3 debt-cost basis and circular cross-check");
 assert.ok(html.includes("$8.28") && html.includes("$45.77") && html.includes("+41.4%") && html.includes("+34.8%") && html.includes("$8.99") && html.includes("Distressed Lowball"), "Round 6.2 valuation metrics must appear in index.html");
