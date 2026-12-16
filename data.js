@@ -191,7 +191,7 @@ window.LU_DATA = {
     }
   },
 
-  /* 2031 Dual-Engine Presets (Round 6.2 — $8.28 Dec 15 Close, Ordinary Statutory WHT,
+  /* 2031 Dual-Engine Presets (Round 6.6 — $8.28 Dec 15 Close, Ordinary Statutory WHT,
      CAR-Constrained PACF Upstreaming, Solver-Derived Distressed Lowball) */
   presets: {
     downside: {
@@ -225,7 +225,7 @@ window.LU_DATA = {
       sboGs: [-0.18, -0.14, -0.08, -0.04, 0.00],
       sboTakes: [0.136, 0.133, 0.130, 0.128, 0.128],
       sboOpexs: [0.045, 0.043, 0.041, 0.040, 0.040],
-      sboLosses: [0.125, 0.105, 0.092, 0.086, 0.086],
+      sboLosses: [0.120, 0.105, 0.092, 0.086, 0.086],
       pacfRoas: [0.0125, 0.0145, 0.0160, 0.0160, 0.0160],
       corpDrags: [-409.4, -350.0, -250.0, -200.0, -150.0], // ex-PAOH WHT (-340.6M added dynamically in 2027E)
       note: "Bear Case (25% weight): RMB 15.0B Day-1 TBV haircut (100% DTA RMB 7.6B + 100% Past-Due FVTPL RMB 3.5B + RMB 3.9B extra SBO shock). SBO loses money through 2029E; PACF slows to 8% CAGR (RMB 108.7B) at 1.60% standalone RoAL (14.7% CAR after upstreaming dividends); exits at 0.20x 2031E Stressed TBV (6.3x P/E)."
@@ -243,10 +243,10 @@ window.LU_DATA = {
       sboGs: [-0.15, -0.09, -0.02, 0.02, 0.03],
       sboTakes: [0.136, 0.133, 0.130, 0.128, 0.128],
       sboOpexs: [0.045, 0.043, 0.041, 0.040, 0.040],
-      sboLosses: [0.112, 0.080, 0.067, 0.064, 0.064],
+      sboLosses: [0.090, 0.075, 0.067, 0.064, 0.064],
       pacfRoas: [0.0175, 0.0200, 0.0220, 0.0220, 0.0220],
       corpDrags: [-239.4, -240.0, -140.0, -80.0, -40.0], // ex-PAOH WHT (-340.6M added dynamically in 2027E)
-      note: "Base Case (40% weight): RMB 7.3B Day-1 TBV haircut (50% DTA + 100% Past-Due FVTPL). 2027E remains loss-making (-RMB 841M incl. ¥341M stylized Oct 2027 CPN WHT & 1.75% PACF RoAL trough; $0 div). Pre-2026 SBO rolls off by H1 2028; PACF scales to RMB 148.8B (67% of book, 13.0% CAR after upstreaming surplus dividends to both Lufax & Ping An NCI); exits at 0.40x Stressed TBV (6.5x P/E)."
+      note: "Base Case (40% weight): RMB 7.3B Day-1 TBV haircut (50% DTA + 100% Past-Due FVTPL). Q4 2026 transition/cleanup loss (¥1,450M) → Q1–Q2 2027 quarterly operating breakeven → full-year 2027 modest owner GAAP profit (~¥1.0B after ¥341M stylized Oct 2027 CPN WHT). SBO credit losses normalize 9.0%→7.5%→6.7%→6.4%. 2027 dividends remain $0 to prioritize offshore cash for the Oct 8, 2027 US$508M PAOH CPN redemption; 2028 resumes payout. PACF scales to RMB 148.8B (67% of book, 13.0% CAR); exits at 0.40x Stressed TBV (6.7x P/E)."
     },
     bull: {
       label: "Bull (CFC Share Grab + ECL Normalization)",
@@ -261,10 +261,10 @@ window.LU_DATA = {
       sboGs: [-0.12, -0.05, 0.03, 0.05, 0.06],
       sboTakes: [0.136, 0.133, 0.130, 0.128, 0.128],
       sboOpexs: [0.045, 0.043, 0.041, 0.040, 0.040],
-      sboLosses: [0.092, 0.065, 0.053, 0.049, 0.049],
+      sboLosses: [0.080, 0.065, 0.053, 0.049, 0.049],
       pacfRoas: [0.0215, 0.0245, 0.0270, 0.0270, 0.0270],
       corpDrags: [-139.4, -120.0, -60.0, -20.0, 0.0], // ex-PAOH WHT (-340.6M added dynamically in 2027E)
-      note: "Bull Case (15% weight): RMB 3.5B Day-1 TBV haircut (Past-Due FVTPL only; DTA recovered). PACF captures displaced loan-facilitation share to RMB 191.9B (still <65% of Ant CF, holding 13.0% CAR while upstreaming surplus dividends); SBO loss normalizes to 4.9%; exits at 0.70x Stressed TBV (8.0x P/E)."
+      note: "Bull Case (15% weight): RMB 3.5B Day-1 TBV haircut (Past-Due FVTPL only; DTA recovered). PACF captures displaced loan-facilitation share to RMB 191.9B (still <65% of Ant CF, holding 13.0% CAR while upstreaming surplus dividends); SBO loss steps down from 8.0% in 2027 to 4.9% by 2030; exits at 0.70x Stressed TBV (8.1x P/E)."
     }
   },
 

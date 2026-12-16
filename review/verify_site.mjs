@@ -63,25 +63,27 @@ const bear = solveScenario({ ...LU.presets.bear });
 const base = solveScenario({ ...LU.presets.base });
 const bull = solveScenario({ ...LU.presets.bull });
 
-approx(bear.tvUsd, 17.83, 0.01, "Bear 2031 TV");
-approx(bear.cumDivsUsd, 1.14, 0.01, "Bear Cum Net Divs");
-approx(bear.moic, 2.29, 0.01, "Bear MOIC");
-approx(bear.irr * 100, 18.3, 0.1, "Bear IRR");
-approx(bear.y5TbvUsd, 89.16, 0.02, "Bear 2031E Stressed TBV/ADS");
-approx(bear.y5NiRmb, 1642, 2, "Bear 2031E NI (RMB M)");
+approx(bear.tvUsd, 17.98, 0.01, "Bear 2031 TV");
+approx(bear.cumDivsUsd, 1.15, 0.01, "Bear Cum Net Divs");
+approx(bear.moic, 2.31, 0.01, "Bear MOIC");
+approx(bear.irr * 100, 18.5, 0.1, "Bear IRR");
+approx(bear.y5TbvUsd, 89.90, 0.02, "Bear 2031E Stressed TBV/ADS");
+approx(bear.y5NiRmb, 1647, 2, "Bear 2031E NI (RMB M)");
 approx(bear.y5PacfCar, 14.7, 0.1, "Bear 2031E PACF CAR");
 assert.ok(bear.years[4].pacfDiv100 > 0, "Bear PACF must actively upstream surplus dividends");
 
-approx(base.tvUsd, 45.77, 0.01, "Base 2031 TV");
-approx(base.cumDivsUsd, 6.98, 0.01, "Base Cum Net Divs");
-approx(base.moic, 6.37, 0.01, "Base MOIC");
-approx(base.irr * 100, 47.7, 0.1, "Base IRR");
-approx(base.y5TbvUsd, 114.42, 0.02, "Base 2031E Stressed TBV/ADS");
-approx(base.y5NiRmb, 4085, 2, "Base 2031E NI (RMB M)");
-approx(base.impliedPe, 6.5, 0.1, "Base Implied 2031E P/E");
+approx(base.tvUsd, 47.20, 0.01, "Base 2031 TV");
+approx(base.cumDivsUsd, 7.18, 0.01, "Base Cum Net Divs");
+approx(base.moic, 6.57, 0.01, "Base MOIC");
+approx(base.irr * 100, 48.8, 0.1, "Base IRR");
+approx(base.y5TbvUsd, 118.00, 0.02, "Base 2031E Stressed TBV/ADS");
+approx(base.y5NiRmb, 4109, 2, "Base 2031E NI (RMB M)");
+approx(base.impliedPe, 6.7, 0.1, "Base Implied 2031E P/E");
 approx(base.y5PacfCar, 13.0, 0.1, "Base 2031E PACF CAR");
-assert.ok(base.years[0].niOwners < 0, "Base 2027E must conservatively remain loss-making");
-assert.equal(base.years[0].netDivUsd, 0, "Base 2027E dividend must be $0");
+approx(base.years[0].niOwners, 1000, 2, "Base 2027E owner net income (post CPN WHT)");
+assert.ok(base.years[0].niOwners > 0, "Base 2027E must be modestly owner-profitable after the CPN withholding tax");
+assert.equal(base.years[0].grossDivRmb, 0, "Base 2027E gross dividend must be $0 despite positive owner profit");
+assert.equal(base.years[0].netDivUsd, 0, "Base 2027E net dividend must be $0 despite positive owner profit");
 assert.ok(base.years.every(y => y.pacfImpliedCar >= 12.99), "Base PACF CAR must stay >= 13.0% every year");
 assert.ok(base.years[4].pacfDiv100 > 900, "Base PACF must actively upstream surplus dividends with 30% NCI leakage");
 
@@ -96,12 +98,12 @@ for (const yr of base.years) {
   prevTbv = yr.tbvRmb;
 }
 
-approx(bull.tvUsd, 90.82, 0.01, "Bull 2031 TV");
-approx(bull.cumDivsUsd, 14.53, 0.01, "Bull Cum Net Divs");
-approx(bull.moic, 12.72, 0.01, "Bull MOIC");
-approx(bull.irr * 100, 72.2, 0.1, "Bull IRR");
-approx(bull.y5TbvUsd, 129.74, 0.02, "Bull 2031E Stressed TBV/ADS");
-approx(bull.y5NiRmb, 6588, 2, "Bull 2031E NI (RMB M)");
+approx(bull.tvUsd, 91.80, 0.01, "Bull 2031 TV");
+approx(bull.cumDivsUsd, 14.55, 0.01, "Bull Cum Net Divs");
+approx(bull.moic, 12.85, 0.01, "Bull MOIC");
+approx(bull.irr * 100, 72.5, 0.1, "Bull IRR");
+approx(bull.y5TbvUsd, 131.15, 0.02, "Bull 2031E Stressed TBV/ADS");
+approx(bull.y5NiRmb, 6597, 2, "Bull 2031E NI (RMB M)");
 approx(bull.y5PacfCar, 13.0, 0.1, "Bull 2031E PACF CAR");
 assert.ok(bull.years.every(y => y.pacfImpliedCar >= 12.99), "Bull PACF CAR must stay >= 13.0% every year");
 
@@ -109,7 +111,7 @@ assert.ok(bull.years.every(y => y.pacfImpliedCar >= 12.99), "Bull PACF CAR must 
 const downside = solveScenario({ ...LU.presets.downside });
 approx(downside.tvUsd, 8.99, 0.02, "Distressed Lowball TV");
 approx(downside.moic, 1.09, 0.01, "Distressed Lowball MOIC");
-approx(downside.irr * 100, 1.66, 0.1, "Distressed Lowball 5Y IRR");
+approx(downside.irr * 100, 1.7, 0.1, "Distressed Lowball 5Y IRR");
 approx(downside.cumDivsUsd, 0.00, 0.001, "Distressed Lowball cumulative dividends");
 approx(downside.y5TbvUsd, 59.95, 0.02, "Distressed Lowball 2031E TBV/ADS");
 approx(downside.y5NiRmb, -3372, 2, "Distressed Lowball 2031E NI");
@@ -124,6 +126,15 @@ approx(w.bear, 0.25, 1e-9, "Bear state weight");
 approx(w.base, 0.40, 1e-9, "Base state weight");
 approx(w.bull, 0.15, 1e-9, "Bull state weight");
 approx(w.downside + w.bear + w.base + w.bull, 1.0, 1e-9, "State weights must sum to 100%");
+// Year-by-year severity ordering: Bull < Base < Bear <= Downside (lower credit loss = better case).
+for (let i = 0; i < 5; i++) {
+  assert.ok(
+    LU.presets.bull.sboLosses[i] < LU.presets.base.sboLosses[i] &&
+    LU.presets.base.sboLosses[i] < LU.presets.bear.sboLosses[i] &&
+    LU.presets.bear.sboLosses[i] <= LU.presets.downside.sboLosses[i],
+    `SBO credit-loss ordering must satisfy Bull < Base < Bear <= Downside in ${2027 + i}E`
+  );
+}
 const states = { downside, bear, base, bull };
 const wtdCfs = [0, 1, 2, 3, 4, 5].map(i => Object.keys(states).reduce((s, k) => s + w[k] * states[k].cfs[i], 0));
 const wtdCfIrr = computeIrr(wtdCfs) * 100;
@@ -131,18 +142,18 @@ const expMoic = Object.keys(states).reduce((s, k) => s + w[k] * states[k].moic, 
 const avgScenIrr = Object.keys(states).reduce((s, k) => s + w[k] * states[k].irr, 0) * 100;
 const annExpMoic = (Math.pow(expMoic, 1 / 5) - 1) * 100;
 
-approx(wtdCfIrr, 41.4, 0.1, "4-State Expected-CF IRR");
-approx(expMoic, 5.25, 0.01, "4-State Exp MOIC");
-approx(avgScenIrr, 34.8, 0.1, "4-State Avg Scen IRR");
-approx(annExpMoic, 39.3, 0.1, "4-State Ann Exp MOIC");
+approx(wtdCfIrr, 42.1, 0.1, "4-State Expected-CF IRR");
+approx(expMoic, 5.35, 0.01, "4-State Exp MOIC");
+approx(avgScenIrr, 35.4, 0.1, "4-State Avg Scen IRR");
+approx(annExpMoic, 39.8, 0.1, "4-State Ann Exp MOIC");
 const cfsDown10 = [0, 1, 2, 3, 4, 5].map(i => 0.10 * downside.cfs[i] + 0.25 * bear.cfs[i] + 0.50 * base.cfs[i] + 0.15 * bull.cfs[i]);
 const cfsDown30 = [0, 1, 2, 3, 4, 5].map(i => 0.30 * downside.cfs[i] + 0.25 * bear.cfs[i] + 0.30 * base.cfs[i] + 0.15 * bull.cfs[i]);
-approx(computeIrr(cfsDown10) * 100, 44.4, 0.1, "Downside 10% / Base 50% Expected-CF IRR");
-approx(computeIrr(cfsDown30) * 100, 38.2, 0.1, "Downside 30% / Base 30% Expected-CF IRR");
+approx(computeIrr(cfsDown10) * 100, 45.1, 0.1, "Downside 10% / Base 50% Expected-CF IRR");
+approx(computeIrr(cfsDown30) * 100, 38.7, 0.1, "Downside 30% / Base 30% Expected-CF IRR");
 
 // 2-State Sandbox default
-approx(base.expIrr * 100, 42.0, 0.1, "2-State Sandbox Default IRR");
-approx(base.expMoic, 5.31, 0.01, "2-State Sandbox Default MOIC");
+approx(base.expIrr * 100, 42.9, 0.1, "2-State Sandbox Default IRR");
+approx(base.expMoic, 5.47, 0.01, "2-State Sandbox Default MOIC");
 
 // 3b. Unweighted normalized credit-cycle / tangible-book triangulation (never enters state weights)
 const normalized = computeNormalizedTriangulation();
@@ -164,30 +175,30 @@ approx(normalized.dq.sboCredit, 7.00, 0.001, "Normalized SBO credit cost");
 approx(normalized.dq.pacfCredit, 6.57, 0.001, "Normalized PACF credit cost");
 approx(normalized.dq.sboPbt, 1.80, 0.001, "Normalized SBO pre-tax take");
 approx(normalized.dq.pacfPbt, 2.33, 0.001, "Normalized PACF pre-tax take");
-approx(normalized.credit.price, 35.19, 0.02, "Credit-Cycle normalized 2031 value");
-approx(normalized.credit.irr * 100, 39.6, 0.1, "Credit-Cycle normalized IRR");
-approx(normalized.credit.moic, 4.91, 0.01, "Credit-Cycle normalized MOIC");
-approx(normalized.credit.niRmb, 3297, 2, "Credit-Cycle normalized 2031 NI");
-approx(normalized.credit.roePct, 5.16, 0.02, "Credit-Cycle normalized ROTCE");
-approx(normalized.credit.tbvPerAds, 109.97, 0.02, "Credit-Cycle normalized ending TBV/ADS");
-approx(normalized.credit.fairPtbv, 0.32, 0.001, "Credit-Cycle justified P/TBV");
-approx(normalized.credit.fairPe, 6.2, 0.03, "Credit-Cycle implied P/E");
-approx(normalized.book.price, 35.11, 0.02, "Tangible-book normalized 2031 value");
-approx(normalized.book.irr * 100, 39.3, 0.1, "Tangible-book normalized IRR");
-approx(normalized.book.niRmb, 3252, 2, "Tangible-book normalized 2031 NI");
-approx(normalized.book.roePct, 5.42, 0.02, "Tangible-book normalized ROTCE");
-approx(normalized.book.tbvPerAds, 103.20, 0.02, "Tangible-book normalized ending TBV/ADS");
-approx(normalized.book.fairPtbv, 0.34, 0.001, "Tangible-book justified P/TBV");
-approx(normalized.diff.creditMinusBase, -10.58, 0.02, "Credit-Cycle minus Base");
+approx(normalized.credit.price, 35.24, 0.02, "Credit-Cycle normalized 2031 value");
+approx(normalized.credit.irr * 100, 40.0, 0.1, "Credit-Cycle normalized IRR");
+approx(normalized.credit.moic, 4.94, 0.01, "Credit-Cycle normalized MOIC");
+approx(normalized.credit.niRmb, 3322, 2, "Credit-Cycle normalized 2031 NI");
+approx(normalized.credit.roePct, 5.03, 0.02, "Credit-Cycle normalized ROTCE");
+approx(normalized.credit.tbvPerAds, 113.59, 0.02, "Credit-Cycle normalized ending TBV/ADS");
+approx(normalized.credit.fairPtbv, 0.31, 0.001, "Credit-Cycle justified P/TBV");
+approx(normalized.credit.fairPe, 6.16, 0.05, "Credit-Cycle implied P/E");
+approx(normalized.book.price, 35.15, 0.02, "Tangible-book normalized 2031 value");
+approx(normalized.book.irr * 100, 39.8, 0.1, "Tangible-book normalized IRR");
+approx(normalized.book.niRmb, 3276, 2, "Tangible-book normalized 2031 NI");
+approx(normalized.book.roePct, 5.28, 0.02, "Tangible-book normalized ROTCE");
+approx(normalized.book.tbvPerAds, 106.77, 0.02, "Tangible-book normalized ending TBV/ADS");
+approx(normalized.book.fairPtbv, 0.33, 0.001, "Tangible-book justified P/TBV");
+approx(normalized.diff.creditMinusBase, -11.96, 0.02, "Credit-Cycle minus Base");
 approx(normalized.diff.bookMinusCredit, -0.08, 0.02, "Tangible-book minus Credit-Cycle");
 assert.ok(normalized.credit.price < normalized.base.price && normalized.book.price < normalized.base.price, "Both normalized lenses must be below Base but above spot");
 assert.ok(normalized.book.price > m.priceUsd && normalized.credit.price > m.priceUsd, "Normalized lenses remain above the $8.28 spot");
 
 // 4. Verify All 12 Cells of 4x3 Exit Matrix + 0.00x Dividend-Only Check
 const expectedGrid = {
-  bear: { 0.07: [6.24, -2.3], 0.20: [17.83, 18.3], 0.40: [35.66, 35.0], 0.70: [62.41, 50.6] },
-  base: { 0.07: [8.01, 14.6], 0.20: [22.88, 32.1], 0.40: [45.77, 47.7], 0.70: [80.09, 62.9] },
-  bull: { 0.07: [9.08, 29.4], 0.20: [25.95, 43.8], 0.40: [51.90, 57.9], 0.70: [90.82, 72.2] }
+  bear: { 0.07: [6.29, -2.2], 0.20: [17.98, 18.5], 0.40: [35.96, 35.3], 0.70: [62.93, 50.8] },
+  base: { 0.07: [8.26, 15.5], 0.20: [23.60, 33.1], 0.40: [47.20, 48.8], 0.70: [82.60, 64.1] },
+  bull: { 0.07: [9.18, 29.6], 0.20: [26.23, 44.0], 0.40: [52.46, 58.2], 0.70: [91.80, 72.5] }
 };
 for (const [k, cols] of Object.entries(expectedGrid)) {
   for (const [multStr, [expTv, expIrr]] of Object.entries(cols)) {
@@ -199,8 +210,8 @@ for (const [k, cols] of Object.entries(expectedGrid)) {
 
 const baseZero = solveScenario({ ...LU.presets.base, exitPtbv: 0.00 });
 approx(baseZero.tvUsd, 0.00, 0.001, "Base @ 0.00x TV");
-approx(baseZero.moic, 0.84, 0.01, "Base @ 0.00x MOIC (Div-Only)");
-approx(baseZero.irr * 100, -4.4, 0.1, "Base @ 0.00x IRR (Div-Only)");
+approx(baseZero.moic, 0.87, 0.01, "Base @ 0.00x MOIC (Div-Only)");
+approx(baseZero.irr * 100, -3.7, 0.1, "Base @ 0.00x IRR (Div-Only)");
 
 // 5. Verify 20,000 Monte-Carlo Slider Combinations Produce Finite Outputs
 let seed = 1337;
@@ -276,10 +287,10 @@ assert.ok(html.includes('id="triCreditPrice"') && html.includes('id="triBookPric
 assert.ok((html.match(/<details class="tri-details"/g) || []).length === 2, "Each normalized lens needs an expandable logic area");
 assert.ok(css.includes(".triangulation") && css.includes(".tri-panel[hidden]") && css.includes(".tri-tab.active"), "Triangulation stylesheet must provide tab and panel states");
 assert.ok(html.includes("UNWEIGHTED NORMALIZED CHECK") && html.includes("EXCLUDED FROM THE 4-STATE PROBABILITY WEIGHTS"), "Normalized check must be clearly labelled unweighted");
-assert.ok(html.includes("$35.19") && html.includes("$35.11") && html.includes("6.0%") && html.includes("3.5%") && html.includes("NPL 1.5%"), "Triangulation values and DQ anchors must appear in index.html");
-assert.ok(!html.includes("$3,252M") && !dossier.includes("$3,252M"), "Owner net income amounts must use RMB (¥), not dollars");
-assert.ok(html.includes("¥3,252M") && html.includes("¥3,297M") && dossier.includes("¥3,252M"), "Normalized owner net income must be shown in RMB");
-assert.ok(html.includes("0.32× P/TBV ÷ 5.16% ROTCE = 6.2×") && !html.includes("5.2% ROTCE / 0.32×"), "P/E cross-check must use P/TBV divided by ROTCE");
+assert.ok(html.includes("$35.24") && html.includes("$35.15") && html.includes("5.0%") && html.includes("3.0%") && html.includes("NPL 1.5%"), "Normalized-check values and DQ anchors must appear in index.html");
+assert.ok(!html.includes("$3,276M") && !dossier.includes("$3,276M"), "Owner net income amounts must use RMB (¥), not dollars");
+assert.ok(html.includes("¥3,276M") && html.includes("¥3,322M") && dossier.includes("¥3,276M"), "Normalized owner net income must be shown in RMB");
+assert.ok(html.includes("0.31× P/TBV ÷ 5.03% ROTCE = 6.2×") && !html.includes("5.03% ROTCE / 0.31×"), "P/E cross-check must use P/TBV divided by ROTCE");
 assert.ok(LU.normalizedTriangulation.dqAnchors.sbo.observedRange.includes("1.1%, 0.9%, 1.1%") && !LU.normalizedTriangulation.dqAnchors.sbo.observedRange.includes("1.0%–1.3%"), "C-M3 historical range must match the periods series");
 assert.ok(html.includes("monthly cohort entering a three-month roll to NPL") && dossier.includes("monthly cohort entering a three-month roll to NPL"), "C-M3 must be explained as the monthly cohort entering a three-month roll to NPL");
 assert.ok(html.includes("14.4% annualized gross NPL inflow") && dossier.includes("14.4% annualized gross NPL inflow"), "C-M3 sustained 1.2% must imply about 14.4% annualized gross NPL inflow before recoveries");
@@ -291,15 +302,15 @@ assert.ok(html.indexOf("2031 normalized value / ADS &bull; unweighted") < html.i
 assert.ok(!dossier.includes("PACF funds at analyst-est. ~2.05%"), "Dossier Part 4 CFC Arts. 15–16 row must be synchronized to the debt-cost basis");
 assert.ok(html.includes("not independent valuation models") && html.includes("DTA write-down sensitivity") && dossier.includes("not independent confirmation"), "Full-DTA lens must be framed as a linked sensitivity, not independent triangulation");
 assert.ok(!html.includes("separately derived from the flow statement") && !dossier.includes("two lenses converge"), "Old independent-triangulation wording must be removed");
-assert.ok(html.includes("app.js?v=6.5") && html.includes("data.js?v=6.5"), "Scripts must be cache-busted for Round 6.5");
-assert.ok(!dossier.includes("Rounds 5–6.2") && dossier.includes("Rounds 5–6.5"), "Dossier QA-log reference must be synced to Round 6.5");
-assert.ok(dossier.includes("Unweighted Normalized Credit-Cycle & DTA Sensitivity (Round 6.3–6.5)"), "Dossier Executive Snapshot row must carry the current round range");
-assert.ok(dossier.includes("Round 6.2 Downside replacement, and the Round 6.3–6.5 normalized-check corrections"), "Dossier QA-log sentence must read grammatically");
+assert.ok(html.includes("app.js?v=6.6") && html.includes("data.js?v=6.6"), "Scripts must be cache-busted for Round 6.6");
+assert.ok(!dossier.includes("Rounds 5–6.2") && dossier.includes("Rounds 5–6.6"), "Dossier QA-log reference must be synced to Round 6.6");
+assert.ok(dossier.includes("Unweighted Normalized Credit-Cycle & DTA Sensitivity (Round 6.3–6.6)"), "Dossier Executive Snapshot row must carry the current round range");
+assert.ok(dossier.includes("Round 6.2 Downside replacement, and the Round 6.3–6.6 normalized-check corrections and earlier-profitability reset"), "Dossier QA-log sentence must read grammatically");
 const cfcFunding = LU.regulations.find(r => r.id === "CFC Arts. 15–16");
 assert.ok(cfcFunding && cfcFunding.luDetail.includes("~2.40%–2.50%") && cfcFunding.luDetail.includes("2.20%–3.08%") && cfcFunding.luDetail.includes("directional only"), "CFC interbank funding entry must include the Round 6.3 debt-cost basis and circular cross-check");
-assert.ok(html.includes("$8.28") && html.includes("$45.77") && html.includes("+41.4%") && html.includes("+34.8%") && html.includes("$8.99") && html.includes("Distressed Lowball"), "Round 6.2 valuation metrics must appear in index.html");
-assert.ok(dossier.includes("$8.28") && dossier.includes("$45.77") && dossier.includes("+41.4%") && dossier.includes("+34.8%") && dossier.includes("$8.99") && dossier.includes("Distressed Lowball") && dossier.includes("$72.00"), "Dossier must be synced with Round 6.2 website");
-assert.ok(dossier.includes("Unweighted Normalized Credit-Cycle and Full-DTA Write-down Sensitivity") && dossier.includes("$35.19") && dossier.includes("$35.11") && dossier.includes("+60 bps"), "Dossier must document the unweighted normalized credit-cycle and DTA sensitivity");
+assert.ok(html.includes("$8.28") && html.includes("$47.20") && html.includes("+42.1%") && html.includes("+35.4%") && html.includes("$8.99") && html.includes("Distressed Lowball"), "Round 6.6 valuation metrics must appear in index.html");
+assert.ok(dossier.includes("$8.28") && dossier.includes("$47.20") && dossier.includes("+42.1%") && dossier.includes("+35.4%") && dossier.includes("$8.99") && dossier.includes("Distressed Lowball") && dossier.includes("$72.00"), "Dossier must be synced with Round 6.6 website");
+assert.ok(dossier.includes("Unweighted Normalized Credit-Cycle and Full-DTA Write-down Sensitivity") && dossier.includes("$35.24") && dossier.includes("$35.15") && dossier.includes("+60 bps"), "Dossier must document the unweighted normalized credit-cycle and DTA sensitivity");
 assert.ok(dossier.includes("000119312526194102/d88899d20f.htm"), "Dossier must link audited FY2025 Form 20-F URL");
 assert.ok(html.includes("nfra.gov.cn") && html.includes("gov.cn"), "Primary PRC regulatory source links must appear in index.html");
 
@@ -313,18 +324,18 @@ assert.ok(jsonMatch, "valuation-summary-json comment must exist");
 const summaryJson = JSON.parse(jsonMatch[1]);
 assert.equal(summaryJson.ticker, "LU", "summary JSON ticker");
 assert.equal(summaryJson.current_price_usd, 8.28, "summary JSON current_price_usd");
-assert.equal(summaryJson.base_price_usd, 45.77, "summary JSON base_price_usd");
-assert.equal(summaryJson.bear_price_usd, 17.83, "summary JSON bear_price_usd");
-assert.equal(summaryJson.bull_price_usd, 90.82, "summary JSON bull_price_usd");
+assert.equal(summaryJson.base_price_usd, 47.20, "summary JSON base_price_usd");
+assert.equal(summaryJson.bear_price_usd, 17.98, "summary JSON bear_price_usd");
+assert.equal(summaryJson.bull_price_usd, 91.80, "summary JSON bull_price_usd");
 assert.equal(summaryJson.downside_price_usd, 8.99, "summary JSON downside_price_usd");
-assert.equal(summaryJson.wtd_cf_irr_pct, 41.4, "summary JSON wtd_cf_irr_pct");
-assert.equal(summaryJson.avg_scenario_irr_pct, 34.8, "summary JSON avg_scenario_irr_pct");
+assert.equal(summaryJson.wtd_cf_irr_pct, 42.1, "summary JSON wtd_cf_irr_pct");
+assert.equal(summaryJson.avg_scenario_irr_pct, 35.4, "summary JSON avg_scenario_irr_pct");
 assert.equal(summaryJson.prob_downside_pct, 20.0, "summary JSON prob_downside_pct");
 assert.equal(summaryJson.prob_capital_loss_pct, 0.0, "summary JSON prob_capital_loss_pct");
-assert.equal(summaryJson.expected_moic, 5.25, "summary JSON expected_moic");
+assert.equal(summaryJson.expected_moic, 5.35, "summary JSON expected_moic");
 assert.equal(summaryJson.normalized_unweighted, true, "summary JSON must mark triangulation unweighted");
-assert.equal(summaryJson.normalized_credit_price_usd, 35.19, "summary JSON normalized credit-cycle price");
-assert.equal(summaryJson.normalized_tangible_book_price_usd, 35.11, "summary JSON normalized tangible-book price");
+assert.equal(summaryJson.normalized_credit_price_usd, 35.24, "summary JSON normalized credit-cycle price");
+assert.equal(summaryJson.normalized_tangible_book_price_usd, 35.15, "summary JSON normalized tangible-book price");
 assert.equal(LU.meta.valuationDate, summaryJson.valuation_date, "data.js valuationDate must match summary JSON");
 assert.equal(LU.meta.marketPriceDate, summaryJson.market_price_date, "data.js marketPriceDate must match summary JSON");
 
@@ -414,10 +425,20 @@ for (const [name, text] of [["index.html", html], ["dossier.md", dossier]]) {
     "1.89%", "¥9.79B", "20%–40%", "RMB 32.63B", "RMB 6.60B", "35.0%",
     "18 consecutive monthly fixings", "19.0%", "¥56.5B", "¥12.1B",
     "SFC Takeovers Code Rule 2.10", "1.48", "Dec 8, 2026", "qa_and_external_review_log.md",
-    "$6.98", "$114.42", "5.25x", "34.8%", "41.4%", "$8.99", "Distressed Lowball",
+    "$7.18", "$118.00", "5.35x", "35.4%", "42.1%", "$8.99", "Distressed Lowball",
     "distributable owner cash flow", "0.15×", "RMB 18.0B"
   ]) {
     assert.ok(text.includes(needle), `${name} must include verified Round 6/6.1 fact: ${needle}`);
+  }
+}
+assert.ok(html.includes("Q4 2026 transition/cleanup loss") && html.includes("Q1–Q2 2027 quarterly operating breakeven") && html.includes("modest full-year 2027 owner GAAP profit"), "Website must state the Q4 2026 cleanup-loss → Q1-Q2 2027 breakeven → 2027 owner-profit sequence");
+assert.ok(html.includes("2027E dividends are $0 even with positive owner profit") && dossier.includes("2027E dividends remain") && dossier.includes("Oct 8, 2027 US$508M PAOH CPN redemption"), "Both files must explain why 2027E dividends stay zero despite positive owner profit");
+assert.ok(html.includes("RMB80.0B 9M 2026 gross attrition identity") && dossier.includes("RMB80.0B 9M 2026 gross attrition identity"), "SBO runoff narrative must be anchored to the RMB80.0B 9M gross attrition identity");
+assert.ok(!html.includes("H1 2028") && !dossier.includes("H1 2028"), "Superseded H1 2028 vintage-runoff assumption must be removed");
+assert.ok(!/late\s*2026\s*breakeven/i.test(html) && !html.includes("2027E remains loss-making") && !html.includes("loss-making in 2027"), "Timeline must not suggest a late-2026 breakeven or a 2027 loss year");
+for (const [name, text] of [["index.html", html], ["dossier.md", dossier], ["README.md", readme]]) {
+  for (const superseded of ["$45.77", "+47.7%", "$90.82", "+72.2%", "$8.88", "+1.4%", "$17.83", "2.29x", "5.34x", "$53,414"]) {
+    assert.ok(!text.includes(superseded), `${name} still contains superseded Round 6.5 value: ${superseded}`);
   }
 }
 assert.ok(html.includes("91.64%") && html.includes("61.98%") && html.includes("80.42%"), "HTML IFRS 9 table must use 2-decimal YE24 coverage");
@@ -479,9 +500,9 @@ const bullTick = solveScenario({
 });
 assert.ok(bullTick.tvUsd < bull.tvUsd && (bull.tvUsd - bullTick.tvUsd) < 2.0, `Bull +10 bps SBO loss tick must move smoothly downward (got ${bull.tvUsd.toFixed(2)} -> ${bullTick.tvUsd.toFixed(2)})`);
 
-console.log("ALL LUFAX ROUND 6.5 QA & MODEL REGRESSION CHECKS PASSED:");
+console.log("ALL LUFAX ROUND 6.6 QA & MODEL REGRESSION CHECKS PASSED:");
 console.log(`  Entry Price: $${m.priceUsd.toFixed(2)}/ADS (Dec 15 Close) | MCap $${m.mcapUsd.toFixed(2)}M | Ordinary 10% WHT + Recurring Cash Dividend Gate`);
-console.log(`  Unweighted normalized check: Credit-Cycle $${normalized.credit.price.toFixed(2)} (+${(normalized.credit.irr * 100).toFixed(1)}% IRR) | Full-DTA sensitivity $${normalized.book.price.toFixed(2)} (+${(normalized.book.irr * 100).toFixed(1)}% IRR) | range $35.11–$35.19, EXCLUDED from weights`);
+console.log(`  Unweighted normalized check: Credit-Cycle $${normalized.credit.price.toFixed(2)} (+${(normalized.credit.irr * 100).toFixed(1)}% IRR) | Full-DTA sensitivity $${normalized.book.price.toFixed(2)} (+${(normalized.book.irr * 100).toFixed(1)}% IRR) | range $35.15–$35.24, EXCLUDED from weights`);
 console.log(`  Distressed Lowball: $${downside.tvUsd.toFixed(2)} (+${(downside.irr * 100).toFixed(1)}% IRR, ${downside.moic.toFixed(2)}x, $${downside.cumDivsUsd.toFixed(2)} divs, 2031E TBV $${downside.y5TbvUsd.toFixed(2)})`);
 console.log(`  Bear: $${bear.tvUsd.toFixed(2)} (+${(bear.irr * 100).toFixed(1)}% IRR, ${bear.moic.toFixed(2)}x, +$${bear.cumDivsUsd.toFixed(2)} net divs, min cash cov ${bear.minDivCashCoverage.toFixed(2)}x, CAR ${bear.y5PacfCar.toFixed(1)}%)`);
 console.log(`  Base: $${base.tvUsd.toFixed(2)} (+${(base.irr * 100).toFixed(1)}% IRR, ${base.moic.toFixed(2)}x, +$${base.cumDivsUsd.toFixed(2)} net divs, min cash cov ${base.minDivCashCoverage.toFixed(2)}x, ${base.impliedPe.toFixed(1)}x P/E, CAR ${base.y5PacfCar.toFixed(1)}%)`);
