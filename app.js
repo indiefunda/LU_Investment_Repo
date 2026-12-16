@@ -3,8 +3,8 @@
    - Reading Progress Bar & Sticky Nav Highlight
    - 32-Entry China CFC, Loan Facilitation, Guarantee & Collection Regulatory Explorer
    - Competitor Q3 2026 & Licensed CFC Tabs (Full WAI-ARIA Tab Pattern)
-   - 5 Chart.js Visualizations (Dual-Engine Crossover, Quarterly P&L, TBV Ladder, IFRS 9, Payoffs)
-   - Live 2031 Dual-Engine & TBV Stress-Test Valuation Sandbox (7 Sliders + Exact Preset Vectors)
+   - 7 Chart.js Visualizations (Dual-Engine Crossover, Quarterly P&L, TBV Ladder, IFRS 9, Q3 Funding Divergence, 4-Col Take Rate, Payoffs)
+   - Live 2031 Dual-Engine & TBV Stress-Test Valuation Sandbox (7 Sliders + Exact Preset Vectors + Recurring Cash Dividend Gate)
    ========================================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -285,6 +285,7 @@ function solveScenario(params) {
     const surplusEq100 = Math.max(0, preDivEq100 - reqEqRatio * pacfNext);
     const pacfDiv100 = (t >= 1) ? Math.min(surplusEq100, Math.max(0, pacfStandaloneNi100) * payout) : 0;
     pacfEq100 = preDivEq100 - pacfDiv100;
+    const pacfDivOwner = m.pacfLuShare * pacfDiv100;
 
     // Engine B: SBO / Rongyi (100% Lufax owned; 0% tax shield on losses -> conservative)
     const sboPt = avgSbo * (sboTakes[t] - sboOpexs[t] - sboLosses[t]);
@@ -299,10 +300,15 @@ function solveScenario(params) {
 
     const niOwners = pacfNi + sboNi + treasuryNi + corpDrag;
 
-    // Group dividends resume in 2028E (t >= 1) only if profitable.
+    // Group dividends resume in 2028E (t >= 1) only if profitable AND funded by recurring distributable owner cash flow
+    // (PACF CAR-constrained upstream dividend * 70% + wholly-owned servicing + SBO NI + unencumbered treasury + corp drag).
     // Ordinary statutory withholding convention: TBV decreases by declared gross dividend;
     // 10% PRC WHT is withheld from the gross distribution before shareholders receive net USD cash minus $0.05 ADR fee.
-    const grossDivRmb = (t >= 1) ? Math.max(0, niOwners) * payout : 0;
+    const distributableOwnerCf = pacfDivOwner + pacfServicingNi + sboNi + treasuryNi + corpDrag;
+    const targetGrossDivRmb = (t >= 1) ? Math.max(0, niOwners) * payout : 0;
+    const grossDivRmb = Math.min(targetGrossDivRmb, Math.max(0, distributableOwnerCf));
+    const divCashCoverage = grossDivRmb > 0 ? distributableOwnerCf / grossDivRmb : null;
+    const divGated = targetGrossDivRmb > grossDivRmb + 1e-6;
     const whtRmb = grossDivRmb * m.corpDivWht;
     const netDivRmb = grossDivRmb - whtRmb;
 
@@ -322,12 +328,16 @@ function solveScenario(params) {
       pacfSharePct: (pacfNext / Math.max(1, pacfNext + sboNext)) * 100,
       pacfStandaloneNi100,
       pacfDiv100,
+      pacfDivOwner,
       pacfNi,
       sboNi,
       treasuryNi,
       corpDrag,
       niOwners,
+      distributableOwnerCf,
       grossDivRmb,
+      divCashCoverage,
+      divGated,
       netDivUsd,
       tbvRmb: tbv,
       tbvPerAdsUsd: (tbv / m.fxUsdCny) / m.adsM,
@@ -360,6 +370,8 @@ function solveScenario(params) {
   }
   const expIrr = computeIrr(expCfs);
   const expMoic = catProb * catMoic + (1 - catProb) * moic;
+  const covs = years.map(y => y.divCashCoverage).filter(v => v !== null);
+  const minDivCashCoverage = covs.length ? Math.min(...covs) : null;
 
   return {
     years,
@@ -376,7 +388,8 @@ function solveScenario(params) {
     irr,
     cfs,
     expIrr,
-    expMoic
+    expMoic,
+    minDivCashCoverage
   };
 }
 
@@ -862,6 +875,9 @@ function initValuationSandbox() {
         : `Custom Scenario (anchored to ${ref.label} SBO balance & corporate drag path) — returning sliders to preset values restores exact preset paths.`;
     }
 
+    const shiftedPacfGs = ref && ref.pacfGs
+      ? ref.pacfGs.map(v => Math.max(0, v + (pacfCagrVal - ref.pacfCagr) / 100))
+      : null;
     const shiftedPacfRoas = ref && ref.pacfRoas
       ? ref.pacfRoas.map(v => Math.max(0.0080, v + (pacfRoaVal - ref.pacfRoa) / 100))
       : null;
@@ -877,7 +893,7 @@ function initValuationSandbox() {
       payout: payoutVal,
       exitPtbv: multVal,
       catProb: catVal,
-      pacfGs: usePacfGs ? ref.pacfGs : null,
+      pacfGs: usePacfGs ? ref.pacfGs : shiftedPacfGs,
       pacfRoas: usePacfRoas ? ref.pacfRoas : shiftedPacfRoas,
       sboLosses: useSboLosses ? ref.sboLosses : shiftedSboLosses,
       sboGs: ref ? ref.sboGs : null,

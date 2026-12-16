@@ -264,10 +264,10 @@ const qaLog = readLf("review/qa_and_external_review_log.md");
 assert.ok(qaLog.length > 2000, "Round 6 QA & External Review Merge Log must exist and be populated");
 assert.ok(!fs.existsSync(path.join(ROOT, "review/institutional_audit_r5.md")), "Superseded Round 5 self-audit file must be removed");
 
-// Stale Round 1–5 error strings must be eradicated
+// Stale Round 1–6.0 error strings must be eradicated
 assert.ok(!html.includes("$8.03"), "index.html must not contain stale Dec 14 price $8.03");
 assert.ok(!readme.includes("$8.03"), "README.md must not contain stale Dec 14 price $8.03");
-for (const [name, text] of [["index.html", html], ["dossier.md", dossier], ["README.md", readme]]) {
+for (const [name, text] of [["index.html", html], ["dossier.md", dossier], ["README.md", readme], ["data.js", dataCode]]) {
   for (const forbidden of [
     "HKEX Rule 2.10",
     "PwC withdrew",
@@ -285,26 +285,59 @@ for (const [name, text] of [["index.html", html], ["dossier.md", dossier], ["REA
     "$66,282",
     "17 straight months",
     "was the ONLY",
-    "institutional_audit_r5.md"
+    "institutional_audit_r5.md",
+    "Note 20's filed",
+    "Chapter 5 (Articles 51–55)",
+    "Chapter 5 (Arts. 51–55)",
+    "Simple probability-weighted",
+    "or charging hidden fees"
   ]) {
     assert.ok(!text.includes(forbidden), `${name} must not retain superseded/inaccurate phrasing: ${forbidden}`);
   }
 }
 
-// Required Round 6 verified facts must be present across HTML & dossier
+// Required Round 6 / 6.1 verified facts must be present across HTML & dossier
 for (const [name, text] of [["index.html", html], ["dossier.md", dossier]]) {
   for (const needle of [
     "1.89%", "¥9.79B", "20%–40%", "RMB 32.63B", "RMB 6.60B", "35.0%",
     "18 consecutive monthly fixings", "19.0%", "¥56.5B", "¥12.1B",
     "SFC Takeovers Code Rule 2.10", "1.48", "Dec 8, 2026", "qa_and_external_review_log.md",
-    "$6.98", "$114.42", "5.09x"
+    "$6.98", "$114.42", "5.09x", "distributable owner cash flow"
   ]) {
-    assert.ok(text.includes(needle), `${name} must include verified Round 6 fact: ${needle}`);
+    assert.ok(text.includes(needle), `${name} must include verified Round 6/6.1 fact: ${needle}`);
   }
 }
 assert.ok(html.includes("91.64%") && html.includes("61.98%") && html.includes("80.42%"), "HTML IFRS 9 table must use 2-decimal YE24 coverage");
+assert.ok(fdPacf.q3Pct === 2.40 && fdPacf.q2Pct === 2.45, "Chart F PACF debt-rate estimate must be 2.45% -> 2.40% (apples-to-apples with peer debt funding rates)");
 
-// Verify Bear/Bull 1-tick slider continuity (no sudden cliff when nudging 1 tick from preset!)
+// 10. Round 6.1 PACF Recurring Cash Dividend Gate & Coverage Assertions
+assert.ok(bear.minDivCashCoverage >= 1.15, `Bear recurring dividend cash coverage must be >= 1.15x (got ${bear.minDivCashCoverage})`);
+assert.ok(base.minDivCashCoverage >= 1.50, `Base recurring dividend cash coverage must be >= 1.50x (got ${base.minDivCashCoverage})`);
+assert.ok(bull.minDivCashCoverage >= 1.25, `Bull recurring dividend cash coverage must be >= 1.25x (got ${bull.minDivCashCoverage})`);
+
+// Exact extreme-stress test: pacfCagr = 28, sboLoss = 12, payout = 50 and 60
+for (const stressPayout of [50, 60]) {
+  const stress = solveScenario({
+    ...LU.presets.base,
+    pacfCagr: 28,
+    pacfGs: null,
+    sboLoss: 12,
+    sboLosses: LU.presets.base.sboLosses.map(v => Math.min(0.160, v + (12 - LU.presets.base.sboLoss) / 100)),
+    payout: stressPayout
+  });
+  for (const yr of stress.years) {
+    assert.ok(
+      yr.grossDivRmb <= Math.max(0, yr.distributableOwnerCf) + 1e-6,
+      `Cash gate failed at payout=${stressPayout} yr=${yr.yr}: grossDiv=${yr.grossDivRmb} > distCf=${yr.distributableOwnerCf}`
+    );
+    if (yr.pacfDiv100 === 0 && yr.sboNi < 0 && yr.distributableOwnerCf <= 0) {
+      assert.equal(yr.grossDivRmb, 0, `Unfunded dividend paid at payout=${stressPayout} yr=${yr.yr} while PACF upstreamed 0 and SBO lost money`);
+    }
+  }
+  assert.equal(stress.cumDivsUsd, 0, `Extreme stress (pacfCagr=28, sboLoss=12, payout=${stressPayout}) must gate total dividends to $0`);
+}
+
+// Verify Bear/Base/Bull 1-tick slider continuity (ROA, SBO Loss, AND shiftedPacfGs CAGR!)
 const bearTick = solveScenario({
   ...LU.presets.bear,
   pacfRoa: LU.presets.bear.pacfRoa + 0.05,
@@ -312,6 +345,13 @@ const bearTick = solveScenario({
   sboLosses: LU.presets.bear.sboLosses
 });
 assert.ok(bearTick.tvUsd > bear.tvUsd && (bearTick.tvUsd - bear.tvUsd) < 1.0, `Bear +5 bps PACF RoAL tick must move smoothly (got ${bear.tvUsd.toFixed(2)} -> ${bearTick.tvUsd.toFixed(2)})`);
+
+const baseCagrTick = solveScenario({
+  ...LU.presets.base,
+  pacfCagr: LU.presets.base.pacfCagr + 0.5,
+  pacfGs: LU.presets.base.pacfGs.map(v => Math.max(0, v + 0.005))
+});
+assert.ok(baseCagrTick.tvUsd > base.tvUsd && (baseCagrTick.tvUsd - base.tvUsd) < 0.5, `Base +50 bps PACF CAGR tick (shiftedPacfGs) must move smoothly (got ${base.tvUsd.toFixed(2)} -> ${baseCagrTick.tvUsd.toFixed(2)})`);
 
 const bullTick = solveScenario({
   ...LU.presets.bull,
@@ -321,10 +361,11 @@ const bullTick = solveScenario({
 });
 assert.ok(bullTick.tvUsd < bull.tvUsd && (bull.tvUsd - bullTick.tvUsd) < 2.0, `Bull +10 bps SBO loss tick must move smoothly downward (got ${bull.tvUsd.toFixed(2)} -> ${bullTick.tvUsd.toFixed(2)})`);
 
-console.log("ALL LUFAX ROUND 6 QA & MODEL REGRESSION CHECKS PASSED:");
-console.log(`  Entry Price: $${m.priceUsd.toFixed(2)}/ADS (Dec 15 Close) | MCap $${m.mcapUsd.toFixed(2)}M | Ordinary Statutory 10% WHT`);
-console.log(`  Bear: $${bear.tvUsd.toFixed(2)} (+${(bear.irr * 100).toFixed(1)}% IRR, ${bear.moic.toFixed(2)}x, +$${bear.cumDivsUsd.toFixed(2)} net divs, 2031E TBV $${bear.y5TbvUsd.toFixed(2)}, CAR ${bear.y5PacfCar.toFixed(1)}%)`);
-console.log(`  Base: $${base.tvUsd.toFixed(2)} (+${(base.irr * 100).toFixed(1)}% IRR, ${base.moic.toFixed(2)}x, +$${base.cumDivsUsd.toFixed(2)} net divs, 2031E TBV $${base.y5TbvUsd.toFixed(2)}, ${base.impliedPe.toFixed(1)}x P/E, CAR ${base.y5PacfCar.toFixed(1)}%)`);
-console.log(`  Bull: $${bull.tvUsd.toFixed(2)} (+${(bull.irr * 100).toFixed(1)}% IRR, ${bull.moic.toFixed(2)}x, +$${bull.cumDivsUsd.toFixed(2)} net divs, 2031E TBV $${bull.y5TbvUsd.toFixed(2)}, CAR ${bull.y5PacfCar.toFixed(1)}%)`);
+console.log("ALL LUFAX ROUND 6.1 QA & MODEL REGRESSION CHECKS PASSED:");
+console.log(`  Entry Price: $${m.priceUsd.toFixed(2)}/ADS (Dec 15 Close) | MCap $${m.mcapUsd.toFixed(2)}M | Ordinary 10% WHT + Recurring Cash Dividend Gate`);
+console.log(`  Bear: $${bear.tvUsd.toFixed(2)} (+${(bear.irr * 100).toFixed(1)}% IRR, ${bear.moic.toFixed(2)}x, +$${bear.cumDivsUsd.toFixed(2)} net divs, min cash cov ${bear.minDivCashCoverage.toFixed(2)}x, CAR ${bear.y5PacfCar.toFixed(1)}%)`);
+console.log(`  Base: $${base.tvUsd.toFixed(2)} (+${(base.irr * 100).toFixed(1)}% IRR, ${base.moic.toFixed(2)}x, +$${base.cumDivsUsd.toFixed(2)} net divs, min cash cov ${base.minDivCashCoverage.toFixed(2)}x, ${base.impliedPe.toFixed(1)}x P/E, CAR ${base.y5PacfCar.toFixed(1)}%)`);
+console.log(`  Bull: $${bull.tvUsd.toFixed(2)} (+${(bull.irr * 100).toFixed(1)}% IRR, ${bull.moic.toFixed(2)}x, +$${bull.cumDivsUsd.toFixed(2)} net divs, min cash cov ${bull.minDivCashCoverage.toFixed(2)}x, CAR ${bull.y5PacfCar.toFixed(1)}%)`);
 console.log(`  4-State: +${avgScenIrr.toFixed(1)}% Avg Scen IRR | +${wtdCfIrr.toFixed(1)}% Exp-CF IRR | ${expMoic.toFixed(2)}x Exp MOIC (+${annExpMoic.toFixed(1)}% 5Y ann. MOIC)`);
-console.log(`  20,000 Monte-Carlo samples + Ordinary WHT identity + Bear/Bull slider continuity + 32 verified regulatory citations + CRLF-safe guards passed.`);
+console.log(`  Extreme Stress Gate (pacfCagr=28%, sboLoss=12%, payout=50%/60%): $0.00 unfunded dividends verified.`);
+console.log(`  20,000 Monte-Carlo samples + Ordinary WHT + Cash Gate + shiftedPacfGs + 32 verified regulatory entries + CRLF-safe guards passed.`);

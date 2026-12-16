@@ -115,11 +115,11 @@ window.LU_DATA = {
     stage3OnBs:  [94.46, 80.42, 80.86, 82.24]
   },
 
-  /* Q3 2026 Liquidity / Cost of Funds Divergence (LU & FINV disclosed; PACF & QFIN levels estimated from 20-F/calls) */
+  /* Q3 2026 Liquidity / Cost of Funds Divergence (Apples-to-Apples Debt / Partner Funding Rate Basis vs. 3.00% 1Y LPR) */
   fundingDivergence: {
     chinaLpr1Y: 3.00, // PBOC 1-Yr LPR held at 3.00% for 18 consecutive monthly fixings since May 2025 (7-day reverse repo 1.40%)
     entries: [
-      { label: "Lufax PACF\n(CFC Est.)", q2Pct: 2.10, q3Pct: 2.05, qoqBps: -5,  yoyNote: "Analyst est. (~2.05%) anchored to Group FI-segment proxy 1.89% in FY25 (¥1,245M / ¥65.96B avg FI loans, 20-F p.155/Note 22)", color: "#047857" },
+      { label: "Lufax PACF\n(CFC Debt Est.*)", q2Pct: 2.45, q3Pct: 2.40, qoqBps: -5,  yoyNote: "Analyst est. (~2.40%–2.50% debt rate; ~2.05% of avg loans after ~13%–14% equity funding, anchored to Group FI proxy 1.89% in FY25, 20-F p.155/Note 22)", color: "#047857" },
       { label: "Lufax SBO\n(Ex-CF Book)",    q2Pct: 3.80, q3Pct: 3.60, qoqBps: -20, yoyNote: "Only peer among LU/QFIN/FINV reporting falling cost of funds: -20 bps QoQ, -80 bps YoY (Q3 Call)", color: "#1D4ED8" },
       { label: "Qfin (QFIN)\n(Est. Level*)", q2Pct: 3.85, q3Pct: 4.00, qoqBps: +15, yoyNote: "+15 bps QoQ & +9 bps ABS disclosed; absolute levels (~3.85%->4.00%) are illustrative estimates (Nov 24 Call)", color: "#D97706" },
       { label: "FinVolution\n(FINV China)",  q2Pct: 3.70, q3Pct: 4.30, qoqBps: +60, yoyNote: "+60 bps QoQ disclosed (3.7%->4.3%); guided slightly higher in Q4 (Nov 25 Call)", color: "#B91C1C" }
@@ -288,8 +288,8 @@ window.LU_DATA = {
     {
       id: "CFC Arts. 51–55", layer: "cfc2024", layerName: "NFRA Order [2024] No. 4 (CFC Measures)", status: "Enacted Law (Eff. Apr 18, 2024)",
       impact: "neu", impactLabel: "Consumer Protection",
-      rule: "Mandatory Transparent APR Disclosure, Consumer Protection Governance & Ban on Bundled Fees",
-      summary: "Chapter 5 (Articles 51–55) embeds consumer protection into CFC governance, requires prominent annualized interest-rate disclosure using IRR methodology, prohibits forced insurance/membership bundling, and mandates dedicated complaint-resolution units.",
+      rule: "Mandatory Annualized Rate Disclosure, Consumer Protection Governance & Ban on Bundled Fees",
+      summary: "Chapter 7 (Articles 51–59; core clauses Arts. 51–55) embeds consumer protection into CFC governance and board oversight, requires prominent disclosure of annualized interest rates and key contract terms, prohibits forced bundling of insurance/membership products, and requires sound consumer complaint-handling mechanisms.",
       luDetail: "PACF's average loan APR tracked 19.7% (FY23) -> 17.6% (FY24) -> 17.2% (FY25) -> 19.0% (Q2 26) -> 16.4% (Q3 26)—well below the 24% SPC financial-trial reference with zero reliance on 36% 'benefit-package' grey fees.",
       players: ["Lufax / PACF (16.4% Q3 Avg APR)", "High-APR Platforms (Severe Compression)"]
     },
@@ -327,18 +327,18 @@ window.LU_DATA = {
     },
     {
       id: "Doc 9 — Art. 5", layer: "doc9", layerName: "NFRA 金规〔2025〕9号 (Loan Facilitation Rules)", status: "Enacted Notice (Eff. Oct 1, 2025)",
-      impact: "pos", impactLabel: "Bans Disguised Fees",
-      rule: "Risk-Return Alignment, Cost-Effectiveness & Ban on Extra Fees / Disguised Rate Padding",
-      summary: "Article 5 requires banks to establish equal, risk-sharing partnerships with platform and credit-enhancement institutions, monitor risk-adjusted returns, and strictly prohibit platforms or guarantors from levying extra undisclosed charges or disguising higher credit-enhancement fee rates.",
-      luDetail: "Directly outlaws 'dual-financing' (双融担) and opaque membership/consulting fee workarounds that propped up 36% grey-market apps—favoring Lufax's transparent single-entity pricing (separately, CBIRC internet-loan & PBOC clearing rules bar platform fund pooling, as seen in Juzi Digital's June 2026 investigation).",
-      players: ["Lufax (Transparent Fee Structure)", "High-Fee Facilitators (Margin Hit)", "Juzi Digital (Clearing/Fund-Pool Violations)"]
+      impact: "pos", impactLabel: "Risk-Return Alignment",
+      rule: "Bank–Partner Risk Sharing, Cost Control, Payment Timing & Risk-Adjusted Return Monitoring",
+      summary: "Article 5 requires commercial banks to establish equal, risk-sharing partnerships with platform operators and credit-enhancement providers, control business costs, manage fee payment timing, and continuously monitor risk-adjusted net returns.",
+      luDetail: "Forces banks to terminate uneconomic or opaque facilitation partnerships and concentrate credit lines with disciplined, licensed institutional partners like Lufax (credit-enhancement fee restrictions sit in Art. 6 & borrower disclosure in Art. 9; separate CBIRC/PBOC clearing rules bar platform fund pooling, as seen in Juzi Digital's June 2026 investigation).",
+      players: ["Lufax (Institutional Risk Alignment)", "High-Cost Facilitators (Bank Exits)", "Juzi Digital (Separate Clearing Violations)"]
     },
     {
       id: "Doc 9 — Art. 6", layer: "doc9", layerName: "NFRA 金规〔2025〕9号 (Loan Facilitation Rules)", status: "Enacted Notice (Eff. Oct 1, 2025)",
-      impact: "pos", impactLabel: "Pricing Tightening (SPC Ref)",
-      rule: "All-In Comprehensive Financing Cost Disclosure & Cross-Reference to SPC Judicial Rules",
-      summary: "Article 6 requires banks to set fee standards/ranges, fold credit-enhancement fees into the borrower's comprehensive financing cost, disclose the range, and ensure compliance with '《最高人民法院关于进一步加强金融审判工作的若干意见》等有关规定'. Note: no numeric '24%' appears inside Doc 9 itself; the 24% reference comes from the 2017 SPC financial-trial guidance (distinct from the 2020 private-lending 4x LPR rule).",
-      luDetail: "Lufax voluntarily capped all new loans at ≤24% APR back in September 2020 (current Rongyi avg 20.3%, PACF avg 16.4%). By pulling credit-enhancement and 'benefit-package' fees inside bank-disclosed all-in cost, Doc 9 crushed >24%–36% bundled models—though any future shift of financial-institution judicial guidance toward 4x LPR remains a key watch item.",
+      impact: "pos", impactLabel: "Pricing & Fee Tightening",
+      rule: "All-In Comprehensive Financing Cost, Ban on Extra/Disguised Credit-Enhancement Fees & SPC Cross-Reference",
+      summary: "Article 6 requires banks to set fee standards/ranges, fold credit-enhancement fees into the borrower's comprehensive financing cost, bar platforms or guarantors from charging extra undisclosed fees or disguising higher credit-enhancement fee rates, disclose the cost range, and ensure compliance with '《最高人民法院关于进一步加强金融审判工作的若干意见》等有关规定'. Note: no numeric '24%' appears inside Doc 9 itself; the 24% reference comes from the 2017 SPC financial-trial guidance (distinct from the 2020 private-lending 4x LPR rule).",
+      luDetail: "Lufax voluntarily capped all new loans at ≤24% APR back in September 2020 (current Rongyi avg 20.3%, PACF avg 16.4%). By pulling credit-enhancement fees inside bank-disclosed all-in cost and curbing 'dual-financing' (双融担) fee padding (alongside Art. 9 borrower disclosures), Doc 9 crushed >24%–36% bundled models—though any future shift of financial-institution judicial guidance toward 4x LPR remains a key watch item.",
       players: ["Lufax (Already ≤24% Since 2020)", "LX / XYF / High-APR Peers (Existential Hit)", "QFIN / FINV (Severe Take-Rate Compression)"]
     },
     {
@@ -428,7 +428,7 @@ window.LU_DATA = {
       id: "Micro Arts. 10 & 21", layer: "micro", layerName: "NFRA 金规〔2024〕26号 (Microloan Measures)", status: "Enacted Law (Eff. Dec 31, 2024; pub. Jan 17, 2025)",
       impact: "pos", impactLabel: "Kills Shell Rentals",
       rule: "Local-Area Mandate (Art. 10) & Ban on License Renting / Prohibited Conduct (Art. 21)",
-      summary: "Article 10 restricts microloan companies to their approved operating region (banning unlicensed cross-province lending); Article 21 prohibits renting or lending out microloan licenses ('出借牌照') as pass-through shells to unlicensed fintech platforms or charging hidden fees.",
+      summary: "Article 10 restricts microloan companies to their approved operating region (banning unlicensed cross-province lending); Article 21 prohibits deposits, renting or lending out microloan licenses ('出借牌照') as pass-through shells to unlicensed fintech platforms, and transferring lending business to unlicensed parties (rate/fee disclosure and upfront fee bans sit separately in Arts. 16 & 34).",
       luDetail: "Shuts down one of the last workarounds used by unlicensed online lenders—driving clean credit demand toward nationally licensed institutions like PACF.",
       players: ["Lufax (Self-Operated Licenses)", "Shell-Renting Platforms (Eliminated)"]
     },
