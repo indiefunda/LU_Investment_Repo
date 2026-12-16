@@ -171,17 +171,18 @@ window.LU_DATA = {
      Credit costs are defined add-ons to the model's normalized loss rates (+60 bps each).
      The DQ anchors are conservative calibration levels, not a mechanical DPD × LGD model. */
   normalizedTriangulation: {
-    label: "Normalized Credit-Cycle & Tangible-Book Triangulation",
+    label: "Unweighted Normalized Credit-Cycle & Full-DTA Sensitivity",
     unweighted: true,
     creditAddonBps: 60,
     coePct: 14.0,
     terminalGrowthPct: 1.0,
     dqAnchors: {
       sbo: {
-        dpd30Pct: 6.0,
-        dpd90Pct: 3.5,
-        m3FlowPct: 1.2,
-        observedRange: "Q3 2026: DPD 30+ 5.5%, DPD 90+ 3.2%, total C-M3 1.2%; FY2023–25 total C-M3 1.1%, 0.9%, 1.1% (DPD 30+ 4.8%–6.9%, DPD 90+ 2.9%–4.1%). 20-F separately reports general-unsecured flow 1.3%, 1.0%, 1.0% and secured 0.6%, 0.8%, 1.0%. C-M3 is a three-month transition-product estimate, not a monthly default rate."
+        dpd30Pct: 5.0,
+        dpd90Pct: 3.0,
+        m3FlowPct: 0.9,
+        observedRange: "Q3 2026 stress: DPD 30+ 5.5%, DPD 90+ 3.2%, total C-M3 1.2%. Period-end total C-M3 FY2023–25: 1.1%, 0.9%, 1.1% (DPD 30+ 4.8%–6.9%, DPD 90+ 2.9%–4.1%). The 20-F separately reports general-unsecured flow 1.3%, 1.0%, 1.0% and secured 0.6%, 0.8%, 1.0%; those segment series are not a consolidated weighted average.",
+        definitionNote: "C-M3 is the monthly cohort entering a three-month roll to NPL, not a quarterly default probability. Sustained 1.2% C-M3 implies roughly 14.4% annualized gross NPL inflow (12 × 1.2%) before recoveries, consistent with DPD 90+ of 3.2%–3.7% being about 3 × C-M3. Stage 3 coverage of 82.24% is a defaulted-loan allowance/LGD proxy, not applied mechanically to all exposure. This normalized lens instead assumes post-runoff C-M3 0.9%, DPD 30+ 5.0%, DPD 90+ 3.0% and 7.00% credit loss after recoveries."
       },
       pacf: {
         nplPct: 1.5,

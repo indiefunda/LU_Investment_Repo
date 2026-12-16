@@ -5,7 +5,7 @@
    - Competitor Q3 2026 & Licensed CFC Tabs (Full WAI-ARIA Tab Pattern)
    - 7 Chart.js Visualizations (Dual-Engine Crossover, Quarterly P&L, TBV Ladder, IFRS 9, Q3 Funding Divergence, 4-Col Take Rate, Payoffs)
    - Live 2031 Dual-Engine & TBV Stress-Test Valuation Sandbox (7 Sliders + Exact Preset Vectors + Recurring Cash Dividend Gate)
-   - Separate Unweighted Triangulation (Normalized Credit-Cycle / Tangible-Book 3-Tab Lens; excluded from state weights)
+   - Separate Unweighted Normalized Check (Normalized Credit-Cycle / Full-DTA Sensitivity / Difference tabs; excluded from state weights)
    ========================================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {

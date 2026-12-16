@@ -151,6 +151,10 @@ assert.equal(LU.normalizedTriangulation.unweighted, true, "Triangulation must be
 assert.equal(LU.normalizedTriangulation.creditAddonBps, 60, "Normalized credit add-on must be 60 bps");
 assert.equal(LU.normalizedTriangulation.coePct, 14.0, "Normalized CoE must be 14%");
 assert.equal(LU.normalizedTriangulation.terminalGrowthPct, 1.0, "Normalized terminal growth must be 1%");
+assert.equal(LU.normalizedTriangulation.label, "Unweighted Normalized Credit-Cycle & Full-DTA Sensitivity", "Normalized-check label must be current");
+approx(LU.normalizedTriangulation.dqAnchors.sbo.m3FlowPct, 0.9, 1e-9, "Normalized SBO C-M3 anchor must be post-runoff 0.9%");
+approx(LU.normalizedTriangulation.dqAnchors.sbo.dpd30Pct, 5.0, 1e-9, "Normalized SBO DPD30+ anchor must be 5.0%");
+approx(LU.normalizedTriangulation.dqAnchors.sbo.dpd90Pct, 3.0, 1e-9, "Normalized SBO DPD90+ anchor must be 3.0%");
 assert.ok(!("normalized" in LU.stateWeights), "Normalized triangulation must not be a probability-weighted state");
 approx(normalized.facts.reportedBookPerAds, 133.42, 0.01, "Reported Q3 owners' book / ADS");
 approx(normalized.facts.standardTbvPerAds, 116.11, 0.01, "Standard Q3 TBV / ADS");
@@ -276,11 +280,18 @@ assert.ok(!html.includes("$3,252M") && !dossier.includes("$3,252M"), "Owner net 
 assert.ok(html.includes("¥3,252M") && html.includes("¥3,297M") && dossier.includes("¥3,252M"), "Normalized owner net income must be shown in RMB");
 assert.ok(html.includes("0.32× P/TBV ÷ 5.16% ROTCE = 6.2×") && !html.includes("5.2% ROTCE / 0.32×"), "P/E cross-check must use P/TBV divided by ROTCE");
 assert.ok(LU.normalizedTriangulation.dqAnchors.sbo.observedRange.includes("1.1%, 0.9%, 1.1%") && !LU.normalizedTriangulation.dqAnchors.sbo.observedRange.includes("1.0%–1.3%"), "C-M3 historical range must match the periods series");
-assert.ok(html.includes("not a monthly default rate") && dossier.includes("not a monthly default rate"), "C-M3 must be explained as a three-month transition-product estimate, not a monthly default rate");
+assert.ok(html.includes("monthly cohort entering a three-month roll to NPL") && dossier.includes("monthly cohort entering a three-month roll to NPL"), "C-M3 must be explained as the monthly cohort entering a three-month roll to NPL");
+assert.ok(html.includes("14.4% annualized gross NPL inflow") && dossier.includes("14.4% annualized gross NPL inflow"), "C-M3 sustained 1.2% must imply about 14.4% annualized gross NPL inflow before recoveries");
+assert.ok(html.includes("Normalized post-runoff anchors") && dossier.includes("Normalized post-runoff anchors"), "Lens 01 DQ anchors must be labelled normalized post-runoff");
+assert.ok(!html.includes("not a monthly default rate") && !dossier.includes("not a monthly default rate") && !readme.includes("four quarters"), "The erroneous monthly-flow rebuttal must be removed from public files");
+assert.ok(!dossier.includes("not14.4") && !dossier.includes("Stage2/3") && !dossier.includes("IFRS9") && !html.includes("*normalized post-runoff*"), "Copy/spacing typos must be fixed");
+assert.ok(!html.includes("Tangible-Book starting point") && html.includes("Full-DTA sensitivity starting point"), "Factstrip label must use the renamed Full-DTA sensitivity");
+assert.ok(html.indexOf("2031 normalized value / ADS &bull; unweighted") < html.indexOf("2031 value / ADS &bull; same-model DTA sensitivity"), "Lens 01 and Lens 02 eyebrow labels must not be swapped");
+assert.ok(!dossier.includes("PACF funds at analyst-est. ~2.05%"), "Dossier Part 4 CFC Arts. 15–16 row must be synchronized to the debt-cost basis");
 assert.ok(html.includes("not independent valuation models") && html.includes("DTA write-down sensitivity") && dossier.includes("not independent confirmation"), "Full-DTA lens must be framed as a linked sensitivity, not independent triangulation");
 assert.ok(!html.includes("separately derived from the flow statement") && !dossier.includes("two lenses converge"), "Old independent-triangulation wording must be removed");
-assert.ok(html.includes("app.js?v=6.4") && html.includes("data.js?v=6.4"), "Scripts must be cache-busted for Round 6.4");
-assert.ok(!dossier.includes("Rounds 5–6.2") && dossier.includes("Rounds 5–6.4"), "Dossier QA-log reference must be synced to Round 6.4");
+assert.ok(html.includes("app.js?v=6.5") && html.includes("data.js?v=6.5"), "Scripts must be cache-busted for Round 6.5");
+assert.ok(!dossier.includes("Rounds 5–6.2") && dossier.includes("Rounds 5–6.5"), "Dossier QA-log reference must be synced to Round 6.5");
 const cfcFunding = LU.regulations.find(r => r.id === "CFC Arts. 15–16");
 assert.ok(cfcFunding && cfcFunding.luDetail.includes("~2.40%–2.50%") && cfcFunding.luDetail.includes("2.20%–3.08%") && cfcFunding.luDetail.includes("directional only"), "CFC interbank funding entry must include the Round 6.3 debt-cost basis and circular cross-check");
 assert.ok(html.includes("$8.28") && html.includes("$45.77") && html.includes("+41.4%") && html.includes("+34.8%") && html.includes("$8.99") && html.includes("Distressed Lowball"), "Round 6.2 valuation metrics must appear in index.html");
@@ -372,6 +383,9 @@ for (const [name, text] of [["index.html", html], ["dossier.md", dossier], ["REA
     "Chapter 5 (Arts. 51–55)",
     "Simple probability-weighted",
     "or charging hidden fees",
+    "compounded over four quarters",
+    "4.7% annual new NPL",
+    "not a monthly default rate",
     "2024–26 SBO tax losses expire 2029–31",
     "~2.05% est. interbank/ABS funding",
     "RMB 130B volume",
@@ -462,7 +476,7 @@ const bullTick = solveScenario({
 });
 assert.ok(bullTick.tvUsd < bull.tvUsd && (bull.tvUsd - bullTick.tvUsd) < 2.0, `Bull +10 bps SBO loss tick must move smoothly downward (got ${bull.tvUsd.toFixed(2)} -> ${bullTick.tvUsd.toFixed(2)})`);
 
-console.log("ALL LUFAX ROUND 6.4 QA & MODEL REGRESSION CHECKS PASSED:");
+console.log("ALL LUFAX ROUND 6.5 QA & MODEL REGRESSION CHECKS PASSED:");
 console.log(`  Entry Price: $${m.priceUsd.toFixed(2)}/ADS (Dec 15 Close) | MCap $${m.mcapUsd.toFixed(2)}M | Ordinary 10% WHT + Recurring Cash Dividend Gate`);
 console.log(`  Unweighted normalized check: Credit-Cycle $${normalized.credit.price.toFixed(2)} (+${(normalized.credit.irr * 100).toFixed(1)}% IRR) | Full-DTA sensitivity $${normalized.book.price.toFixed(2)} (+${(normalized.book.irr * 100).toFixed(1)}% IRR) | range $35.11–$35.19, EXCLUDED from weights`);
 console.log(`  Distressed Lowball: $${downside.tvUsd.toFixed(2)} (+${(downside.irr * 100).toFixed(1)}% IRR, ${downside.moic.toFixed(2)}x, $${downside.cumDivsUsd.toFixed(2)} divs, 2031E TBV $${downside.y5TbvUsd.toFixed(2)})`);

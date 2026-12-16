@@ -18,8 +18,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" integrity="sha384-JUh163oCRItcbPme8pYnROHQMC6fNKTBWtRG3I3I0erJkzNgL7uxKlNwcrcFKeqF" crossorigin="anonymous" defer></script>
-  <script src="data.js?v=6.4" defer></script>
-  <script src="app.js?v=6.4" defer></script>
+  <script src="data.js?v=6.5" defer></script>
+  <script src="app.js?v=6.5" defer></script>
 </head>
 <body>
 
@@ -1480,7 +1480,7 @@
             <div class="tri-fact"><div class="tri-fact-label">FACT &bull; Q3 2026 reported owners&rsquo; book</div><div class="tri-fact-value">$133.42<small>/ADS</small></div><div class="tri-fact-note">RMB 77.53bn owners&rsquo; equity</div></div>
             <div class="tri-fact"><div class="tri-fact-label">Less goodwill &amp; intangibles</div><div class="tri-fact-value">&minus;$17.31<small>/ADS</small></div><div class="tri-fact-note">Standard tangible book = <strong>$116.11</strong></div></div>
             <div class="tri-fact"><div class="tri-fact-label">Base marks: part-DTA + past-due + Q4 loss</div><div class="tri-fact-value">$101.05<small>/ADS</small></div><div class="tri-fact-note">Credit-Cycle starting TBV</div></div>
-            <div class="tri-fact"><div class="tri-fact-label">Full remaining DTA written off</div><div class="tri-fact-value">$94.51<small>/ADS</small></div><div class="tri-fact-note">Tangible-Book starting point (another &minus;$6.54)</div></div>
+            <div class="tri-fact"><div class="tri-fact-label">Full remaining DTA written off</div><div class="tri-fact-value">$94.51<small>/ADS</small></div><div class="tri-fact-note">Full-DTA sensitivity starting point (another &minus;$6.54)</div></div>
           </div>
 
           <div class="tri-tabs" role="tablist" aria-label="Unweighted normalized check tabs">
@@ -1505,7 +1505,7 @@
           <div class="tri-panel active" id="triPanel-credit" data-tri-panel="credit" role="tabpanel" aria-labelledby="triTab-credit">
             <div class="tri-lead">
               <div>
-                <div class="tri-eyebrow">2031 value / ADS &bull; same-model DTA sensitivity</div>
+                <div class="tri-eyebrow">2031 normalized value / ADS &bull; unweighted</div>
                 <div class="tri-money" id="triCreditPrice2">$35.19</div>
                 <div class="tri-return"><strong id="triCreditIrr">+39.6%</strong> 5-yr IRR &bull; <strong id="triCreditMoic">4.91x</strong> MOIC &bull; <span id="triCreditDivs">$5.45</span> cumulative net dividends</div>
               </div>
@@ -1536,8 +1536,8 @@
                     </tbody>
                   </table>
                 </div>
-                <p><strong>Delinquency anchors for this normalized lens:</strong> SBO <strong>DPD 30+ 6.0% / DPD 90+ 3.5% / C-M3 flow 1.2%</strong>; PACF <strong>NPL 1.5%</strong>. These are conservative calibration levels inside/above recent reported ranges (SBO Q3 2026 actual: 5.5% / 3.2% / 1.2%; FY23–25 total C-M3: 1.1% / 0.9% / 1.1%; DPD 30+ 4.8%–6.9%; DPD 90+ 2.9%–4.1%; PACF Q3 NPL 1.3%). The 20-F separately reports general-unsecured flow 1.3% / 1.0% / 1.0% and secured flow 0.6% / 0.8% / 1.0%.</p>
-                <p><strong>Important definitional check:</strong> Lufax defines C-M3 as the <strong>three-month</strong> product of month-specific 1–29 → 30–59 → 60–89 DPD transition rates, estimating the share of current loans that become non-performing at the end of three months. It is <strong>not a monthly default rate</strong>: 1.2% compounded over four quarters implies about 4.7% annual new NPL formation before recoveries, not 14.4%. The company's ~80%–87% Stage 2/3 coverage is an IFRS 9 allowance/gross-balance ratio, not an LGD. Therefore C-M3 is not directly comparable with the 7.00% annual credit-cost assumption; the credit-cost bridge remains the explicit <strong>+60 bps</strong> increment to the normalized unit-economics loss rate, with DQ levels serving as calibration anchors rather than false precision.</p>
+                <p><strong>Normalized post-runoff anchors for this lens:</strong> SBO <strong>DPD 30+ 5.0% / DPD 90+ 3.0% / C-M3 flow 0.9%</strong>; PACF <strong>NPL 1.5%</strong>. Q3 2026 actual was 5.5% / 3.2% / 1.2%; period-end total C-M3 for FY23–25 was 1.1% / 0.9% / 1.1% (DPD 30+ 4.8%–6.9%; DPD 90+ 2.9%–4.1%). The 20-F separately reports general-unsecured flow 1.3% / 1.0% / 1.0% and secured flow 0.6% / 0.8% / 1.0%; those are segment series, not a consolidated weighted average. These anchors are <em>normalized post-runoff</em> assumptions, not Q3 peak stress.</p>
+                <p><strong>Important definitional check:</strong> Lufax's C-M3 is the product of three month-over-month transition ratios; it measures the <strong>monthly cohort entering a three-month roll to NPL</strong>, not a quarterly default probability. A sustained 1.2% C-M3 implies roughly <strong>14.4% annualized gross NPL inflow (12 × 1.2%) before recoveries</strong>, consistent with DPD 90+ of 3.2%–3.7% being about 3× C-M3. Stage 3 coverage of 82.24% is a defaulted-loan allowance/LGD proxy, not applied mechanically to all exposure. This normalized lens therefore does not hold Q3 stress at 1.2% forever: it assumes post-runoff C-M3 **0.9%**, DPD 30+ **5.0%**, DPD 90+ **3.0%**, and **7.00% annual credit cost after recoveries** — the explicit **+60 bps** add-on to the normalized unit-economics loss rate.</p>
                 <p><strong>From earnings to the 2031 value:</strong> PACF 70% owner profit plus 20 bps servicing equals <strong id="triPacfOwner">1.42%</strong> of average PACF loans; SBO after-tax take is 1.35%; plus normalized treasury/corporate net. That produces <strong>¥3,297M</strong> 2031E owner net income and <strong>5.2% ROTCE</strong> on ending tangible book of <strong>$109.97/ADS</strong>. At 14% cost of equity and 1% terminal growth, justified P/TBV = (5.16% &minus; 1%) / (14% &minus; 1%) = <strong>0.32×</strong>; applying that to $109.97 gives <strong>$35.19/ADS</strong>. P/E cross-check: <strong>0.32× P/TBV ÷ 5.16% ROTCE = 6.2×</strong> on $5.67 normalized EPS.</p>
               </div>
             </details>
@@ -1547,7 +1547,7 @@
           <div class="tri-panel" id="triPanel-book" data-tri-panel="book" role="tabpanel" aria-labelledby="triTab-book" hidden>
             <div class="tri-lead">
               <div>
-                <div class="tri-eyebrow">2031 normalized value / ADS &bull; unweighted</div>
+                <div class="tri-eyebrow">2031 value / ADS &bull; same-model DTA sensitivity</div>
                 <div class="tri-money" id="triBookPrice2">$35.11</div>
                 <div class="tri-return"><strong id="triBookIrr">+39.3%</strong> 5-yr IRR &bull; <strong id="triBookMoic">4.88x</strong> MOIC &bull; <span id="triBookDivs">$5.31</span> cumulative net dividends</div>
               </div>
