@@ -121,7 +121,7 @@ window.LU_DATA = {
   fundingDivergence: {
     chinaLpr1Y: 3.00, // PBOC 1-Yr LPR held at 3.00% for 18 consecutive monthly fixings since May 2025 (7-day reverse repo 1.40%)
     entries: [
-      { label: "Lufax PACF\n(CFC Debt Est.*)", q2Pct: 2.45, q3Pct: 2.40, qoqBps: -5,  yoyNote: "Analyst est. (~2.40%–2.50% debt rate; ~2.05% of avg loans after ~13%–14% equity funding, anchored to Group FI proxy 1.89% in FY25, 20-F p.155/Note 22)", color: "#047857" },
+      { label: "Lufax PACF\n(CFC Debt Est.*)", q2Pct: 2.45, q3Pct: 2.40, qoqBps: -5,  yoyNote: "Analyst est. (~2.40%–2.50% cost of debt; ~2.05% of avg loans after equity funding). Cross-check: PACF shareholder-deposit rate 2.20%–3.08% historically and 2.50% expected in the Nov 27 circular. Group FI proxy 1.89% is not standalone PACF debt cost.", color: "#047857" },
       { label: "Lufax SBO\n(Ex-CF Book)",    q2Pct: 3.80, q3Pct: 3.60, qoqBps: -20, yoyNote: "Only peer among LU/QFIN/FINV reporting falling cost of funds: -20 bps QoQ, -80 bps YoY (Q3 Call)", color: "#1D4ED8" },
       { label: "Qfin (QFIN)\n(Est. Level*)", q2Pct: 3.85, q3Pct: 4.00, qoqBps: +15, yoyNote: "+15 bps QoQ & +9 bps ABS disclosed; absolute levels (~3.85%->4.00%) are illustrative estimates (Nov 24 Call)", color: "#D97706" },
       { label: "FinVolution\n(FINV China)",  q2Pct: 3.70, q3Pct: 4.30, qoqBps: +60, yoyNote: "+60 bps QoQ disclosed (3.7%->4.3%); guided slightly higher in Q4 (Nov 25 Call)", color: "#B91C1C" }
@@ -167,6 +167,29 @@ window.LU_DATA = {
     ]
   },
 
+  /* Round 6.3 — unweighted, separate from stateWeights / expected-return calculations.
+     Credit costs are defined add-ons to the model's normalized loss rates (+60 bps each).
+     The DQ anchors are conservative calibration levels, not a mechanical DPD × LGD model. */
+  normalizedTriangulation: {
+    label: "Normalized Credit-Cycle & Tangible-Book Triangulation",
+    unweighted: true,
+    creditAddonBps: 60,
+    coePct: 14.0,
+    terminalGrowthPct: 1.0,
+    dqAnchors: {
+      sbo: {
+        dpd30Pct: 6.0,
+        dpd90Pct: 3.5,
+        m3FlowPct: 1.2,
+        observedRange: "Q3 2026: DPD 30+ 5.5%, DPD 90+ 3.2%, C-M3 flow 1.2%; FY2023–25 DPD 30+ 4.8%–6.9%, DPD 90+ 2.9%–4.1%, flow 1.0%–1.3%"
+      },
+      pacf: {
+        nplPct: 1.5,
+        observedRange: "Q3 2026 NPL 1.3%; FY2023–25 NPL 1.5%, 1.2%, 1.2%"
+      }
+    }
+  },
+
   /* 2031 Dual-Engine Presets (Round 6.2 — $8.28 Dec 15 Close, Ordinary Statutory WHT,
      CAR-Constrained PACF Upstreaming, Solver-Derived Distressed Lowball) */
   presets: {
@@ -174,7 +197,7 @@ window.LU_DATA = {
       label: "Distressed Lowball (DTA Reset, Rising Credit Losses, 0.15x Exit)",
       pacfCagr: 0.0,
       pacfRoa: 1.0,
-      sboLoss: 12.0,
+      sboLoss: 16.0,
       tbvHaircutB: 18.0,
       payout: 0,
       exitPtbv: 0.15,
@@ -516,8 +539,8 @@ window.LU_DATA = {
       sourceLabel: "Sina Finance / Yingkou Police Summary (Jul 7, 2026)",
       sourceUrl: "https://cj.sina.cn/articles/view/1761031235/68f73443001018ah4",
       impact: "high", impactLabel: "Q3 2026 Catalyst / Pain",
-      rule: "Criminal Investigation Into Juzi Digital Technology (桔子数科, RMB 130B Volume) Triggers Nationwide Crackdown",
-      summary: "On June 29, 2026, Yingkou Public Security Bureau launched a criminal investigation into major loan facilitator Juzi Digital (Juduoduo/Juxiaohua) for intercepting borrower repayments, >36% APRs, forced fees, and abusive collections—causing banks and collection agencies nationwide to freeze operations in July–Sept 2026.",
+      rule: "Criminal Investigation Into Juzi Digital Technology (桔子数科, ~RMB 130B Cumulative Historical Volume) Triggers Nationwide Crackdown",
+      summary: "On June 29, 2026, Yingkou Public Security Bureau launched a criminal investigation into major loan facilitator Juzi Digital (Juduoduo/Juxiaohua) for intercepting borrower repayments, >36% APRs, forced fees, and abusive collections—causing banks and collection agencies nationwide to freeze operations in July–Sept 2026. Press reports put the platform's cumulative historical transaction volume near RMB 130B, with an active balance of more than RMB 30B. Reports also indicate PACF had removed Juzi from its funding-partner list by April 2026, before the June 29 raid.",
       luDetail: "Directly cited by CICC and CEO Xiang Ji on Lufax's Q3 2026 call as the catalyst behind Q3's C-M3 flow rate jump (1.0% -> 1.2%) and RMB 4.51B credit impairments. Crucially, management expects this enforcement-driven disruption to normalize within months as Lufax relies on in-house/judicial collections—while wiping out rogue competitors permanently.",
       players: ["Juzi Digital (Criminal Collapse)", "QFIN / FINV / LX (Severe Q3 Shock)", "Lufax (Q3 SBO Spike / Long-Term Winner)"]
     },

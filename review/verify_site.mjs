@@ -35,10 +35,12 @@ vm.runInContext(appCode, sandbox);
 const LU = sandbox.window.LU_DATA;
 const solveScenario = sandbox.solveScenario;
 const computeIrr = sandbox.computeIrr;
+const computeNormalizedTriangulation = sandbox.computeNormalizedTriangulation;
 
 assert.ok(LU, "LU_DATA must load");
 assert.equal(typeof solveScenario, "function", "solveScenario must be defined");
 assert.equal(typeof computeIrr, "function", "computeIrr must be defined");
+assert.equal(typeof computeNormalizedTriangulation, "function", "computeNormalizedTriangulation must be defined");
 
 function approx(actual, expected, tol, label) {
   assert.ok(
@@ -142,6 +144,41 @@ approx(computeIrr(cfsDown30) * 100, 38.2, 0.1, "Downside 30% / Base 30% Expected
 approx(base.expIrr * 100, 42.0, 0.1, "2-State Sandbox Default IRR");
 approx(base.expMoic, 5.31, 0.01, "2-State Sandbox Default MOIC");
 
+// 3b. Unweighted normalized credit-cycle / tangible-book triangulation (never enters state weights)
+const normalized = computeNormalizedTriangulation();
+assert.ok(normalized, "Unweighted normalized triangulation must compute");
+assert.equal(LU.normalizedTriangulation.unweighted, true, "Triangulation must be marked unweighted");
+assert.equal(LU.normalizedTriangulation.creditAddonBps, 60, "Normalized credit add-on must be 60 bps");
+assert.equal(LU.normalizedTriangulation.coePct, 14.0, "Normalized CoE must be 14%");
+assert.equal(LU.normalizedTriangulation.terminalGrowthPct, 1.0, "Normalized terminal growth must be 1%");
+assert.ok(!("normalized" in LU.stateWeights), "Normalized triangulation must not be a probability-weighted state");
+approx(normalized.facts.reportedBookPerAds, 133.42, 0.01, "Reported Q3 owners' book / ADS");
+approx(normalized.facts.standardTbvPerAds, 116.11, 0.01, "Standard Q3 TBV / ADS");
+approx(normalized.facts.baseStartTbvPerAds, 101.05, 0.01, "Base-start stressed TBV / ADS");
+approx(normalized.facts.hardTbvPerAds, 94.51, 0.01, "Full-DTA normalized tangible book / ADS");
+approx(normalized.dq.sboCredit, 7.00, 0.001, "Normalized SBO credit cost");
+approx(normalized.dq.pacfCredit, 6.57, 0.001, "Normalized PACF credit cost");
+approx(normalized.dq.sboPbt, 1.80, 0.001, "Normalized SBO pre-tax take");
+approx(normalized.dq.pacfPbt, 2.33, 0.001, "Normalized PACF pre-tax take");
+approx(normalized.credit.price, 35.19, 0.02, "Credit-Cycle normalized 2031 value");
+approx(normalized.credit.irr * 100, 39.6, 0.1, "Credit-Cycle normalized IRR");
+approx(normalized.credit.moic, 4.91, 0.01, "Credit-Cycle normalized MOIC");
+approx(normalized.credit.niRmb, 3297, 2, "Credit-Cycle normalized 2031 NI");
+approx(normalized.credit.roePct, 5.16, 0.02, "Credit-Cycle normalized ROTCE");
+approx(normalized.credit.tbvPerAds, 109.97, 0.02, "Credit-Cycle normalized ending TBV/ADS");
+approx(normalized.credit.fairPtbv, 0.32, 0.001, "Credit-Cycle justified P/TBV");
+approx(normalized.credit.fairPe, 6.2, 0.03, "Credit-Cycle implied P/E");
+approx(normalized.book.price, 35.11, 0.02, "Tangible-book normalized 2031 value");
+approx(normalized.book.irr * 100, 39.3, 0.1, "Tangible-book normalized IRR");
+approx(normalized.book.niRmb, 3252, 2, "Tangible-book normalized 2031 NI");
+approx(normalized.book.roePct, 5.42, 0.02, "Tangible-book normalized ROTCE");
+approx(normalized.book.tbvPerAds, 103.20, 0.02, "Tangible-book normalized ending TBV/ADS");
+approx(normalized.book.fairPtbv, 0.34, 0.001, "Tangible-book justified P/TBV");
+approx(normalized.diff.creditMinusBase, -10.58, 0.02, "Credit-Cycle minus Base");
+approx(normalized.diff.bookMinusCredit, -0.08, 0.02, "Tangible-book minus Credit-Cycle");
+assert.ok(normalized.credit.price < normalized.base.price && normalized.book.price < normalized.base.price, "Both normalized lenses must be below Base but above spot");
+assert.ok(normalized.book.price > m.priceUsd && normalized.credit.price > m.priceUsd, "Normalized lenses remain above the $8.28 spot");
+
 // 4. Verify All 12 Cells of 4x3 Exit Matrix + 0.00x Dividend-Only Check
 const expectedGrid = {
   bear: { 0.07: [6.24, -2.3], 0.20: [17.83, 18.3], 0.40: [35.66, 35.0], 0.70: [62.41, 50.6] },
@@ -225,8 +262,19 @@ assert.ok(html.includes('id="readingProgress"'), "index.html must include id=rea
 assert.ok(html.includes('integrity="sha384-JUh163oCRItcbPme8pYnROHQMC6fNKTBWtRG3I3I0erJkzNgL7uxKlNwcrcFKeqF"'), "Chart.js SRI hash must be present");
 assert.ok(html.includes('role="tab"') && html.includes('role="tabpanel"'), "WAI-ARIA tab roles must be present");
 assert.ok(html.includes('id="slMult" min="0.00"'), "Exit multiple slider must allow 0.00x");
+assert.ok(html.includes('id="slSboLoss"') && html.includes('max="16.0"'), "SBO credit-cost slider must expose the Distressed Lowball 16% ending rate");
+assert.equal(LU.presets.downside.sboLoss, 16.0, "Downside sboLoss slider default must equal its ending 16% path value");
+assert.ok(html.includes('id="triangulation"') && (html.match(/class="tri-tab(?: active)?"/g) || []).length === 3, "Triangulation must have a 3-tab UI");
+assert.ok((html.match(/class="tri-panel(?: active)?"/g) || []).length === 3, "Triangulation must have 3 switchable panels");
+assert.ok(html.includes('data-tri-tab="credit"') && html.includes('data-tri-tab="book"') && html.includes('data-tri-tab="diff"'), "Triangulation tabs must expose credit-cycle, tangible-book and difference views");
+assert.ok(html.includes('id="triCreditPrice"') && html.includes('id="triBookPrice"') && html.includes('id="triTriangulatedRange"'), "Triangulation must display both prices and the difference/range");
+assert.ok((html.match(/<details class="tri-details"/g) || []).length === 2, "Each normalized lens needs an expandable logic area");
+assert.ok(css.includes(".triangulation") && css.includes(".tri-panel[hidden]") && css.includes(".tri-tab.active"), "Triangulation stylesheet must provide tab and panel states");
+assert.ok(html.includes("UNWEIGHTED TRIANGULATION") && html.includes("EXCLUDED FROM THE 4-STATE PROBABILITY WEIGHTS"), "Triangulation must be clearly labelled unweighted");
+assert.ok(html.includes("$35.19") && html.includes("$35.11") && html.includes("6.0%") && html.includes("3.5%") && html.includes("NPL 1.5%"), "Triangulation values and DQ anchors must appear in index.html");
 assert.ok(html.includes("$8.28") && html.includes("$45.77") && html.includes("+41.4%") && html.includes("+34.8%") && html.includes("$8.99") && html.includes("Distressed Lowball"), "Round 6.2 valuation metrics must appear in index.html");
 assert.ok(dossier.includes("$8.28") && dossier.includes("$45.77") && dossier.includes("+41.4%") && dossier.includes("+34.8%") && dossier.includes("$8.99") && dossier.includes("Distressed Lowball") && dossier.includes("$72.00"), "Dossier must be synced with Round 6.2 website");
+assert.ok(dossier.includes("Unweighted Triangulation") && dossier.includes("$35.19") && dossier.includes("$35.11") && dossier.includes("+60 bps"), "Dossier must document the unweighted normalized triangulation");
 assert.ok(dossier.includes("000119312526194102/d88899d20f.htm"), "Dossier must link audited FY2025 Form 20-F URL");
 assert.ok(html.includes("nfra.gov.cn") && html.includes("gov.cn"), "Primary PRC regulatory source links must appear in index.html");
 
@@ -249,6 +297,9 @@ assert.equal(summaryJson.avg_scenario_irr_pct, 34.8, "summary JSON avg_scenario_
 assert.equal(summaryJson.prob_downside_pct, 20.0, "summary JSON prob_downside_pct");
 assert.equal(summaryJson.prob_capital_loss_pct, 0.0, "summary JSON prob_capital_loss_pct");
 assert.equal(summaryJson.expected_moic, 5.25, "summary JSON expected_moic");
+assert.equal(summaryJson.normalized_unweighted, true, "summary JSON must mark triangulation unweighted");
+assert.equal(summaryJson.normalized_credit_price_usd, 35.19, "summary JSON normalized credit-cycle price");
+assert.equal(summaryJson.normalized_tangible_book_price_usd, 35.11, "summary JSON normalized tangible-book price");
 assert.equal(LU.meta.valuationDate, summaryJson.valuation_date, "data.js valuationDate must match summary JSON");
 assert.equal(LU.meta.marketPriceDate, summaryJson.market_price_date, "data.js marketPriceDate must match summary JSON");
 
@@ -310,6 +361,10 @@ for (const [name, text] of [["index.html", html], ["dossier.md", dossier], ["REA
     "Chapter 5 (Arts. 51–55)",
     "Simple probability-weighted",
     "or charging hidden fees",
+    "2024–26 SBO tax losses expire 2029–31",
+    "~2.05% est. interbank/ABS funding",
+    "RMB 130B volume",
+    "Dec 22 EGM Notice (Nov 6, 2026)",
     "Catastrophe",
     "catastrophe",
     "20% Cat",
@@ -339,6 +394,11 @@ for (const [name, text] of [["index.html", html], ["dossier.md", dossier]]) {
 }
 assert.ok(html.includes("91.64%") && html.includes("61.98%") && html.includes("80.42%"), "HTML IFRS 9 table must use 2-decimal YE24 coverage");
 assert.ok(fdPacf.q3Pct === 2.40 && fdPacf.q2Pct === 2.45, "Chart F PACF debt-rate estimate must be 2.45% -> 2.40% (apples-to-apples with peer debt funding rates)");
+assert.ok(fdPacf.yoyNote.includes("2.20%–3.08%") && fdPacf.yoyNote.includes("2.50%"), "PACF funding tooltip must show the circular deposit-rate cross-check");
+assert.ok(dossier.includes("2.20%–3.08%") && dossier.includes("2.50%") && dossier.includes("Nov 27"), "Dossier must include the circular evidence and corrected filing dates");
+assert.ok(html.includes("Nov 27, 2026") && dossier.includes("Nov 27"), "Both files must cite the Nov 27 EGM materials date");
+assert.ok(html.includes("cumulative historical transaction volume") && dossier.includes("cumulative historical transaction volume"), "Juzi scale must be described as cumulative historical volume");
+assert.ok(html.includes("9:00 p.m. ET / Oct 28, 9:00 a.m. HKT") && dossier.includes("9:00 p.m. ET"), "Q3 call timing must show both ET and HKT");
 
 // 10. Round 6.1 PACF Recurring Cash Dividend Gate & Coverage Assertions
 assert.ok(bear.minDivCashCoverage >= 1.15, `Bear recurring dividend cash coverage must be >= 1.15x (got ${bear.minDivCashCoverage})`);
@@ -391,12 +451,13 @@ const bullTick = solveScenario({
 });
 assert.ok(bullTick.tvUsd < bull.tvUsd && (bull.tvUsd - bullTick.tvUsd) < 2.0, `Bull +10 bps SBO loss tick must move smoothly downward (got ${bull.tvUsd.toFixed(2)} -> ${bullTick.tvUsd.toFixed(2)})`);
 
-console.log("ALL LUFAX ROUND 6.2 QA & MODEL REGRESSION CHECKS PASSED:");
+console.log("ALL LUFAX ROUND 6.3 QA & MODEL REGRESSION CHECKS PASSED:");
 console.log(`  Entry Price: $${m.priceUsd.toFixed(2)}/ADS (Dec 15 Close) | MCap $${m.mcapUsd.toFixed(2)}M | Ordinary 10% WHT + Recurring Cash Dividend Gate`);
+console.log(`  Unweighted triangulation: Credit-Cycle $${normalized.credit.price.toFixed(2)} (+${(normalized.credit.irr * 100).toFixed(1)}% IRR) | Tangible-Book $${normalized.book.price.toFixed(2)} (+${(normalized.book.irr * 100).toFixed(1)}% IRR) | range $35.11–$35.19, EXCLUDED from weights`);
 console.log(`  Distressed Lowball: $${downside.tvUsd.toFixed(2)} (+${(downside.irr * 100).toFixed(1)}% IRR, ${downside.moic.toFixed(2)}x, $${downside.cumDivsUsd.toFixed(2)} divs, 2031E TBV $${downside.y5TbvUsd.toFixed(2)})`);
 console.log(`  Bear: $${bear.tvUsd.toFixed(2)} (+${(bear.irr * 100).toFixed(1)}% IRR, ${bear.moic.toFixed(2)}x, +$${bear.cumDivsUsd.toFixed(2)} net divs, min cash cov ${bear.minDivCashCoverage.toFixed(2)}x, CAR ${bear.y5PacfCar.toFixed(1)}%)`);
 console.log(`  Base: $${base.tvUsd.toFixed(2)} (+${(base.irr * 100).toFixed(1)}% IRR, ${base.moic.toFixed(2)}x, +$${base.cumDivsUsd.toFixed(2)} net divs, min cash cov ${base.minDivCashCoverage.toFixed(2)}x, ${base.impliedPe.toFixed(1)}x P/E, CAR ${base.y5PacfCar.toFixed(1)}%)`);
 console.log(`  Bull: $${bull.tvUsd.toFixed(2)} (+${(bull.irr * 100).toFixed(1)}% IRR, ${bull.moic.toFixed(2)}x, +$${bull.cumDivsUsd.toFixed(2)} net divs, min cash cov ${bull.minDivCashCoverage.toFixed(2)}x, CAR ${bull.y5PacfCar.toFixed(1)}%)`);
 console.log(`  4-State: +${avgScenIrr.toFixed(1)}% Avg Scen IRR | +${wtdCfIrr.toFixed(1)}% Exp-CF IRR | ${expMoic.toFixed(2)}x Exp MOIC (+${annExpMoic.toFixed(1)}% 5Y ann. MOIC)`);
 console.log(`  Extreme Stress Gate (pacfCagr=28%, sboLoss=12%, payout=50%/60%): $0.00 unfunded dividends verified.`);
-console.log(`  20,000 Monte-Carlo samples + Ordinary WHT + Cash Gate + shiftedPacfGs + 32 verified regulatory entries + CRLF-safe guards passed.`);
+console.log(`  20,000 Monte-Carlo samples + Ordinary WHT + Cash Gate + shiftedPacfGs + unweighted triangulation + factual cleanup guards passed.`);

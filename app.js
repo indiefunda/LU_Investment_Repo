@@ -5,6 +5,7 @@
    - Competitor Q3 2026 & Licensed CFC Tabs (Full WAI-ARIA Tab Pattern)
    - 7 Chart.js Visualizations (Dual-Engine Crossover, Quarterly P&L, TBV Ladder, IFRS 9, Q3 Funding Divergence, 4-Col Take Rate, Payoffs)
    - Live 2031 Dual-Engine & TBV Stress-Test Valuation Sandbox (7 Sliders + Exact Preset Vectors + Recurring Cash Dividend Gate)
+   - Separate Unweighted Triangulation (Normalized Credit-Cycle / Tangible-Book 3-Tab Lens; excluded from state weights)
    ========================================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -13,6 +14,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initTabs();
   initCharts();
   initValuationSandbox();
+  initTriangulationUI();
 });
 
 /* 1. Reading Progress Bar & Active Section Highlight */
@@ -397,6 +399,213 @@ function solveScenario(params) {
     expMoic,
     minDivCashCoverage
   };
+}
+
+/* 4b. UNWEIGHTED triangulation — Normalized Credit-Cycle and Tangible-Book lenses.
+      This block never enters stateWeights, expected MOIC or expected-CF IRR. */
+function computeNormalizedTriangulation() {
+  const tri = window.LU_DATA.normalizedTriangulation;
+  if (!tri || !window.LU_DATA.presets.base) return null;
+
+  const m = window.LU_DATA.meta;
+  const b = window.LU_DATA.presets.base;
+  const ue = window.LU_DATA.unitEconomics4Col.columns;
+  const ueSbo = ue.find(c => c.id === "lu_sbo");
+  const uePacf = ue.find(c => c.id === "lu_pacf");
+  if (!ueSbo || !uePacf) return null;
+
+  const add = tri.creditAddonBps / 100;          // percentage points
+  const afterTaxHit = add * (1 - 0.25);           // 25% tax on a profitable lender
+  const creditParams = {
+    ...b,
+    pacfRoa: b.pacfRoa - afterTaxHit,
+    pacfRoas: b.pacfRoas.map(v => v - afterTaxHit / 100),
+    sboLoss: b.sboLoss + add,
+    sboLosses: b.sboLosses.map(v => v + add / 100),
+    downsideProb: 0
+  };
+  // Full remaining DTA write-down: Base already marks half the DTA. Add the other half.
+  const fullDtaHaircutB = b.tbvHaircutB + (m.q3DtaRmb / 2) / 1000;
+  const bookParams = { ...creditParams, tbvHaircutB: fullDtaHaircutB };
+
+  const coe = tri.coePct / 100;
+  const g = tri.terminalGrowthPct / 100;
+  function valueAtGordon(p) {
+    const raw = solveScenario({ ...p, exitPtbv: 0 });
+    const roe = raw.y5Roe / 100;
+    const fairPtbv = (roe - g) / (coe - g);
+    const end = solveScenario({ ...p, exitPtbv: fairPtbv });
+    return {
+      price: end.tvUsd,
+      irr: end.irr,
+      moic: end.moic,
+      cumDivs: end.cumDivsUsd,
+      niRmb: end.y5NiRmb,
+      epsUsd: end.y5EpsUsd,
+      roePct: end.y5Roe,
+      tbvPerAds: end.y5TbvUsd,
+      tbvRmb: end.y5TbvRmb,
+      fairPtbv,
+      fairPe: fairPtbv / roe,
+      years: end.years
+    };
+  }
+
+  const baseResult = solveScenario({ ...b });
+  const credit = valueAtGordon(creditParams);
+  const book = valueAtGordon(bookParams);
+  const fxAds = m.fxUsdCny * m.adsM;
+  const facts = {
+    reportedBookPerAds: m.q3EquityOwnersRmb / fxAds,
+    standardTbvPerAds: m.q3TbvOwnersRmb / fxAds,
+    goodwillIntangiblesPerAds: (m.q3EquityOwnersRmb - m.q3TbvOwnersRmb) / fxAds,
+    q3DtaPerAds: m.q3DtaRmb / fxAds,
+    pastDuePerAds: m.q3PastDueFvtplRmb / fxAds,
+    q4LossPerAds: m.estQ4OwnerLossRmb / fxAds,
+    baseStartTbvPerAds: (m.q3TbvOwnersRmb - b.tbvHaircutB * 1000 - m.estQ4OwnerLossRmb) / fxAds,
+    hardTbvPerAds: (m.q3TbvOwnersRmb - m.q3DtaRmb - m.q3PastDueFvtplRmb - m.estQ4OwnerLossRmb) / fxAds,
+    baseHaircutB: b.tbvHaircutB,
+    fullDtaHaircutB
+  };
+  const taxRate = 0.25;
+  const dq = {
+    sboBaseCredit: Math.abs(ueSbo.creditLoss),
+    pacfBaseCredit: Math.abs(uePacf.creditLoss),
+    sboCredit: Math.abs(ueSbo.creditLoss) + add,
+    pacfCredit: Math.abs(uePacf.creditLoss) + add,
+    sboGrossTake: ueSbo.grossTake,
+    pacfGrossTake: uePacf.grossTake,
+    sboOpex: Math.abs(ueSbo.opex),
+    pacfOpex: Math.abs(uePacf.opex),
+    sboPbt: ueSbo.ppop - (Math.abs(ueSbo.creditLoss) + add),
+    pacfPbt: uePacf.ppop - (Math.abs(uePacf.creditLoss) + add)
+  };
+  dq.sboTax = -dq.sboPbt * taxRate;
+  dq.pacfTax = -dq.pacfPbt * taxRate;
+  dq.sboNetTake = dq.sboPbt + dq.sboTax;
+  dq.pacfStandaloneNetTake = dq.pacfPbt + dq.pacfTax;
+  dq.pacfOwnerAllIn = 0.70 * dq.pacfStandaloneNetTake + (m.pacfServicingBp * 100);
+
+  return {
+    tri, facts, dq,
+    base: {
+      price: baseResult.tvUsd, irr: baseResult.irr, moic: baseResult.moic,
+      cumDivs: baseResult.cumDivsUsd, niRmb: baseResult.y5NiRmb,
+      roePct: baseResult.y5Roe, tbvPerAds: baseResult.y5TbvUsd
+    },
+    credit, book,
+    diff: {
+      creditMinusBase: credit.price - baseResult.tvUsd,
+      creditVsBasePct: (credit.price / baseResult.tvUsd - 1) * 100,
+      bookMinusCredit: book.price - credit.price,
+      bookVsCreditPct: (book.price / credit.price - 1) * 100,
+      bookMinusBase: book.price - baseResult.tvUsd,
+      bookVsBasePct: (book.price / baseResult.tvUsd - 1) * 100,
+      creditNiDelta: credit.niRmb - baseResult.y5NiRmb,
+      bookNiDelta: book.niRmb - credit.niRmb
+    }
+  };
+}
+
+function initTriangulationUI() {
+  const x = computeNormalizedTriangulation();
+  const root = document.getElementById("triangulation");
+  if (!x || !root) return;
+  const txt = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value; };
+  const usd = n => `$${n.toFixed(2)}`;
+  const pct = n => `${n >= 0 ? "+" : ""}${n.toFixed(1)}%`;
+  const mult = n => `${n.toFixed(2)}x`;
+  const rmb = n => `¥${Math.round(n).toLocaleString("en-US")}M`;
+  const signedUsd = n => `${n >= 0 ? "+" : "−"}${usd(Math.abs(n))}`;
+
+  txt("triCreditPrice", usd(x.credit.price));
+  txt("triCreditIrr", pct(x.credit.irr * 100));
+  txt("triCreditMoic", mult(x.credit.moic));
+  txt("triCreditNi", rmb(x.credit.niRmb));
+  txt("triCreditRoe", `${x.credit.roePct.toFixed(1)}%`);
+  txt("triCreditTbv", usd(x.credit.tbvPerAds));
+  txt("triCreditPb", mult(x.credit.fairPtbv));
+  txt("triCreditPe", `${x.credit.fairPe.toFixed(1)}x`);
+  txt("triCreditDivs", usd(x.credit.cumDivs));
+  txt("triCreditStartTbv", usd(x.facts.baseStartTbvPerAds));
+
+  txt("triBookPrice", usd(x.book.price));
+  txt("triBookIrr", pct(x.book.irr * 100));
+  txt("triBookMoic", mult(x.book.moic));
+  txt("triBookNi", rmb(x.book.niRmb));
+  txt("triBookRoe", `${x.book.roePct.toFixed(1)}%`);
+  txt("triBookTbv", usd(x.book.tbvPerAds));
+  txt("triBookPb", mult(x.book.fairPtbv));
+  txt("triBookPe", `${x.book.fairPe.toFixed(1)}x`);
+  txt("triBookDivs", usd(x.book.cumDivs));
+  txt("triBookStartTbv", usd(x.facts.hardTbvPerAds));
+
+  txt("triBasePrice2", usd(x.base.price));
+  txt("triCreditPrice2", usd(x.credit.price));
+  txt("triBookPrice2", usd(x.book.price));
+  txt("triBasePrice2b", usd(x.base.price));
+  txt("triCreditPrice2b", usd(x.credit.price));
+  txt("triBookPrice2b", usd(x.book.price));
+  txt("triBaseIrr2", pct(x.base.irr * 100));
+  txt("triCreditIrr2", pct(x.credit.irr * 100));
+  txt("triBookIrr2", pct(x.book.irr * 100));
+  txt("triBaseNi2", rmb(x.base.niRmb));
+  txt("triCreditNi2", rmb(x.credit.niRmb));
+  txt("triBookNi2", rmb(x.book.niRmb));
+  txt("triBaseRoe2", `${x.base.roePct.toFixed(1)}%`);
+  txt("triCreditRoe2", `${x.credit.roePct.toFixed(1)}%`);
+  txt("triBookRoe2", `${x.book.roePct.toFixed(1)}%`);
+  txt("triBaseTbv2", usd(x.base.tbvPerAds));
+  txt("triCreditTbv2", usd(x.credit.tbvPerAds));
+  txt("triBookTbv2", usd(x.book.tbvPerAds));
+  txt("triCreditVsBasePct", pct(x.diff.creditVsBasePct));
+  txt("triBookVsCreditPct", pct(x.diff.bookVsCreditPct));
+  txt("triBookVsBasePct", pct(x.diff.bookVsBasePct));
+  txt("triCreditMinusBase", signedUsd(x.diff.creditMinusBase));
+  txt("triBookMinusCredit", signedUsd(x.diff.bookMinusCredit));
+  txt("triTriangulatedRange", `${usd(Math.min(x.credit.price, x.book.price))}–${usd(Math.max(x.credit.price, x.book.price))}`);
+  txt("triRangeTab", `${usd(Math.min(x.credit.price, x.book.price))}–${usd(Math.max(x.credit.price, x.book.price))}`);
+  txt("triRangeVsBasePct", `${pct(x.diff.bookVsBasePct)} to ${pct(x.diff.creditVsBasePct)}`);
+  txt("triSboCredit", `${x.dq.sboCredit.toFixed(2)}%`);
+  txt("triPacfCredit", `${x.dq.pacfCredit.toFixed(2)}%`);
+  txt("triSboPbt", `${x.dq.sboPbt.toFixed(2)}%`);
+  txt("triPacfPbt", `${x.dq.pacfPbt.toFixed(2)}%`);
+  txt("triSboNet", `${x.dq.sboNetTake.toFixed(2)}%`);
+  txt("triPacfOwner", `${x.dq.pacfOwnerAllIn.toFixed(2)}%`);
+
+  const btns = Array.from(root.querySelectorAll(".tri-tab"));
+  const panels = Array.from(root.querySelectorAll(".tri-panel"));
+  function activate(name) {
+    btns.forEach(b => {
+      const on = b.dataset.triTab === name;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+      b.setAttribute("tabindex", on ? "0" : "-1");
+    });
+    panels.forEach(p => {
+      const on = p.dataset.triPanel === name;
+      p.classList.toggle("active", on);
+      p.hidden = !on;
+    });
+  }
+  btns.forEach((b, i) => {
+    const name = b.dataset.triTab;
+    b.setAttribute("role", "tab");
+    b.setAttribute("aria-controls", `triPanel-${name}`);
+    b.addEventListener("click", () => activate(name));
+    b.addEventListener("keydown", e => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      e.preventDefault();
+      const next = btns[(i + (e.key === "ArrowRight" ? 1 : -1) + btns.length) % btns.length];
+      activate(next.dataset.triTab);
+      next.focus();
+    });
+  });
+  panels.forEach(p => {
+    p.setAttribute("role", "tabpanel");
+    p.hidden = !p.classList.contains("active");
+  });
+  activate("credit");
 }
 
 /* 5. Chart.js Visualizations (7 Charts + Graceful Offline Fallback) */
