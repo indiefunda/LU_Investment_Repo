@@ -299,14 +299,17 @@ function solveScenario(params) {
 
     const niOwners = pacfNi + sboNi + treasuryNi + corpDrag;
 
-    // Group dividends resume in 2028E (t >= 1) only if profitable (10% PRC WHT also deducted from TBV)
+    // Group dividends resume in 2028E (t >= 1) only if profitable.
+    // Ordinary statutory withholding convention: TBV decreases by declared gross dividend;
+    // 10% PRC WHT is withheld from the gross distribution before shareholders receive net USD cash minus $0.05 ADR fee.
     const grossDivRmb = (t >= 1) ? Math.max(0, niOwners) * payout : 0;
     const whtRmb = grossDivRmb * m.corpDivWht;
+    const netDivRmb = grossDivRmb - whtRmb;
 
-    tbv = tbv + niOwners - grossDivRmb - whtRmb;
+    tbv = tbv + niOwners - grossDivRmb;
 
-    const grossDivPerAdsUsd = (grossDivRmb / m.fxUsdCny) / m.adsM;
-    const netDivUsd = grossDivPerAdsUsd > 0 ? Math.max(0, grossDivPerAdsUsd - m.adrFee) : 0;
+    const netDivPreFeeUsd = (netDivRmb / m.fxUsdCny) / m.adsM;
+    const netDivUsd = netDivPreFeeUsd > 0 ? Math.max(0, netDivPreFeeUsd - m.adrFee) : 0;
     netDivsUsd.push(netDivUsd);
 
     const pacfImpliedCar = (pacfEq100 / Math.max(1, pacfNext)) * 100 + m.pacfT2Lift;
@@ -615,7 +618,7 @@ function initCharts() {
     });
   }
 
-  // Chart E: 2031 Scenario Proceeds on $10,000 Invested at $8.03/ADS (Dynamically Computed)
+  // Chart E: 2031 Scenario Proceeds on $10,000 Invested at Current Price (Dynamically Computed)
   const pCtx = document.getElementById("payoffChart");
   if (pCtx) {
     const m = window.LU_DATA.meta;
@@ -644,7 +647,7 @@ function initCharts() {
           ["Bull", "(Yr 5, 15%)"]
         ],
         datasets: [{
-          label: "Cumulative USD Proceeds on $10,000 Invested at $8.03",
+          label: `Cumulative USD Proceeds on $10,000 Invested at $${m.priceUsd.toFixed(2)}`,
           data: vals,
           backgroundColor: ["#B91C1C", "#475569", "#4338CA", "#1D4ED8", "#047857"],
           borderRadius: 6
