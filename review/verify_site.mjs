@@ -199,11 +199,37 @@ assert.equal(summaryJson.avg_scenario_irr_pct, 29.2, "summary JSON avg_scenario_
 assert.equal(LU.meta.valuationDate, summaryJson.valuation_date, "data.js valuationDate must match summary JSON");
 assert.equal(LU.meta.marketPriceDate, summaryJson.market_price_date, "data.js marketPriceDate must match summary JSON");
 
-console.log("ALL LUFAX ROUND 3 VERIFICATION CHECKS PASSED:");
+// 8. Verify Q3 2026 Liquidity Divergence & 4-Column Normalized Unit Economics Waterfall (Round 4)
+assert.ok(LU.fundingDivergence && LU.fundingDivergence.entries.length === 4, "fundingDivergence must have 4 entries");
+assert.equal(LU.fundingDivergence.chinaLpr1Y, 3.00, "China 1Y LPR benchmark must be 3.00%");
+const [fdPacf, fdSbo, fdQfin, fdFinv] = LU.fundingDivergence.entries;
+assert.ok(fdPacf.q3Pct < LU.fundingDivergence.chinaLpr1Y, "PACF funding must be below 3.00% 1Y LPR");
+assert.ok(fdSbo.qoqBps === -20 && fdSbo.q3Pct === 3.60, "LU SBO must be 3.60% (-20 bps QoQ)");
+assert.ok(fdQfin.qoqBps === 15 && fdFinv.qoqBps === 60 && fdFinv.q3Pct === 4.30, "QFIN (+15 bps) & FINV (+60 bps to 4.30%) must reflect rising funding costs");
+
+assert.ok(LU.unitEconomics4Col && LU.unitEconomics4Col.columns.length === 4, "unitEconomics4Col must have 4 columns");
+assert.equal(LU.unitEconomics4Col.abandonedQfinTarget, 3.00, "Abandoned QFIN target must be 3.00%");
+for (const col of LU.unitEconomics4Col.columns) {
+  approx(col.apr + col.vatAndPrepay + col.funding + col.acqAnd3p, col.grossTake, 0.001, `${col.id} grossTake`);
+  approx(col.grossTake + col.opex, col.ppop, 0.001, `${col.id} ppop`);
+  approx(col.ppop + col.creditLoss, col.pbt, 0.001, `${col.id} pbt`);
+  approx(col.pbt + col.tax, col.coreNetTake, 0.001, `${col.id} coreNetTake`);
+}
+const [ueSbo, uePacf, ueQfin, ueFinv] = LU.unitEconomics4Col.columns;
+approx(ueSbo.grossTake, LU.presets.base.sboTakes[4] * 100, 0.01, "4-col SBO grossTake matches Base 2030E/31E");
+approx(uePacf.coreNetTake, LU.presets.base.pacfRoa, 0.01, "4-col PACF coreNetTake matches Base mature ROA");
+approx(uePacf.coreNetTake * 0.70 + 0.20, uePacf.allInNetTake, 0.001, "4-col PACF allInNetTake = 70% + 20 bps servicing");
+assert.ok(uePacf.coreNetTake > ueFinv.coreNetTake && ueFinv.coreNetTake > ueQfin.coreNetTake, "PACF normalized net take rate must lead peers");
+
+assert.ok(html.includes('id="fundingDivergenceChart"') && html.includes('id="takeRateChart"'), "HTML must include Charts F & G canvases");
+assert.ok(html.includes("impossible to maintain a 3% take rate") && html.includes("4x LPR"), "HTML must include verbatim QFIN 3% abandonment & 4x LPR quotes");
+assert.ok(dossier.includes("impossible to maintain a 3% take rate") && dossier.includes("4-Column Normalized 2029E–2030E Unit Economics Waterfall"), "Dossier must sync Q3 liquidity & 4-column take-rate sections");
+
+console.log("ALL LUFAX ROUND 4 VERIFICATION CHECKS PASSED:");
 console.log(`  Bear: $${bear.tvUsd.toFixed(2)} (+${(bear.irr * 100).toFixed(1)}% IRR, ${bear.moic.toFixed(2)}x, 2031E TBV $${bear.y5TbvUsd.toFixed(2)}, CAR ${bear.y5PacfCar.toFixed(1)}%)`);
 console.log(`  Base: $${base.tvUsd.toFixed(2)} (+${(base.irr * 100).toFixed(1)}% IRR, ${base.moic.toFixed(2)}x, 2031E TBV $${base.y5TbvUsd.toFixed(2)}, ${base.impliedPe.toFixed(1)}x P/E, CAR ${base.y5PacfCar.toFixed(1)}%)`);
 console.log(`  Bull: $${bull.tvUsd.toFixed(2)} (+${(bull.irr * 100).toFixed(1)}% IRR, ${bull.moic.toFixed(2)}x, 2031E TBV $${bull.y5TbvUsd.toFixed(2)}, CAR ${bull.y5PacfCar.toFixed(1)}%)`);
 console.log(`  4-State: +${wtdCfIrr.toFixed(1)}% Wtd-CF IRR | ${expMoic.toFixed(2)}x Exp MOIC (+${annExpMoic.toFixed(1)}% 5Y ann) | +${avgScenIrr.toFixed(1)}% Avg Scen IRR`);
-console.log(`  Base @ 0.07x No-Re-Rating: $${solveScenario({ ...LU.presets.base, exitPtbv: 0.07 }).tvUsd.toFixed(2)} (+${(solveScenario({ ...LU.presets.base, exitPtbv: 0.07 }).irr * 100).toFixed(1)}% IRR)`);
-console.log(`  Base @ 0.00x Div-Only: $${baseZero.cumDivsUsd.toFixed(2)} divs (${baseZero.moic.toFixed(2)}x MOIC, ${(baseZero.irr * 100).toFixed(1)}% IRR)`);
-console.log(`  20,000 Monte-Carlo slider samples: 100% finite | 32 regulatory entries + 20-F URLs + CSS guards + dedicated CF token verified.`);
+console.log(`  4-Col Norm. Net Take Rate (2030E): LU SBO +${ueSbo.coreNetTake.toFixed(2)}% (+${ueSbo.allInNetTake.toFixed(2)}% all-in) | LU PACF +${uePacf.coreNetTake.toFixed(2)}% (+${uePacf.allInNetTake.toFixed(2)}% own) | QFIN +${ueQfin.coreNetTake.toFixed(2)}% | FINV +${ueFinv.coreNetTake.toFixed(2)}%`);
+console.log(`  Q3 Funding Divergence vs 3.00% LPR: PACF ${fdPacf.q3Pct.toFixed(2)}% | LU SBO ${fdSbo.q3Pct.toFixed(2)}% (${fdSbo.qoqBps} bps) | QFIN ${fdQfin.q3Pct.toFixed(2)}% (+${fdQfin.qoqBps} bps) | FINV ${fdFinv.q3Pct.toFixed(2)}% (+${fdFinv.qoqBps} bps)`);
+console.log(`  20,000 Monte-Carlo slider samples: 100% finite | 32 regulatory entries + 7 charts + dedicated CF token verified.`);

@@ -192,6 +192,37 @@
 - **WM Governance Cleanup vs. Ping An Bank Deposit Concentration:** Ping An Wealth Management daily cap was **slashed -66% from ¥4,152M (2026) to ¥1,400M (2027–28)**. However, the same filing (p. 16) renews **RMB 34.6B** in Ping An Bank deposit caps (RMB 19.0B regular + RMB 15.6B interbank), highlighting ongoing related-party treasury concentration.
 - **Legacy Wind-Off:** Ping An P&C Account Management cap cut -46% from ¥861.2M (2026) to ¥464.1M (2027) as Oct 2023 co-insurance portfolios age out.
 
+### 5.2 Q3 2026 Liquidity Divergence & QFIN 4x LPR / 3% Abandonment Transcript Audit
+With PBOC's 1-year LPR anchored at **3.00%** for 17 straight months (7-day reverse repo **1.40%**), Q3 2026 earnings calls proved that **Lufax was the ONLY China credit-tech lender to report falling funding costs**:
+- **Lufax (Oct 28, 2026 Q3 Call — CEO Xiang Ji):** SBO (ex-CF) funding cost fell **-20 bps QoQ / -80 bps YoY to 3.6%** (*"Major partner banks' willingness to lend and credit facility quotas remain stable. In fact, funding costs continue to decline... Leveraging on interbank markets, the funding cost for consumer finance was also stable and lower than the funding cost of Rongyi loan."*). Independently verified in **FY2025 Form 20-F p. 155**: *Loans originated by financial institutions* (PACF + Micro + PAOB, ~85% PACF) paid just **RMB 1,245M** interest expense in FY2025 on ~RMB 64B average loans = **1.95%** of average loans! PACF obtained interbank ABS approval in July 2025 (22nd CFC approved; top-tier CFC Senior A ABS coupons printed as low as **1.80%**); combined with ~13%–14% equity funding, PACF's funding cost sits at **~2.05% of average loan balance** (nearly **100 bps below China's 3.00% 1-Yr LPR**).
+- **Qfin Holdings (Nov 24, 2026 Q3 Call — CFO Alex Xu):** Funding cost **rose +15 bps QoQ** (+9 bps ABS on ¥5.5B issued) with Q4 guided higher (*"our funding costs to rise some more as well"*). Crucially, CFO Xu formally abandoned QFIN's 3% take-rate target verbatim: *"Based on the policies that have already been introduced in the current industry environment, **we believe it is impossible to maintain a 3% take rate going forward.**"* And on microfinance pricing, CFO Xu warned: *"**our on-balance sheet lending business need to be priced at 4x LPR [~12%] by the end of 2027**, which will likely bring down the average pricing of the entire portfolio by that time"*—forcing contraction or a ~600 bps APR cut (18.0% → 12.0%) on ~RMB 40B of on-BS Fuzhou Microcredit volume.
+- **FinVolution China (Nov 25, 2026 Q3 Call — CFO Jiayuan Xu):** China funding cost **spiked +60 bps QoQ from 3.7% to 4.3%** (*"tighter supply across the industry pushed our funding cost up from about 3.7% in second quarter to about 4.3% in the third quarter, an increase of 60 bps... we expect our funding cost to stay elevated in the fourth quarter, maybe slightly above the Q3 level"*). China pre-opex take rate dropped -30 bps QoQ to **2.9%** (~1.20% bottom-line China net take rate), 30-day collection fell 89.4% → 85.5%, C-M2 jumped 0.56% → 0.92%, and vintage loss surged +80 bps QoQ from 2.7% → 3.5%.
+
+### 5.3 4-Column Normalized 2029E–2030E Unit Economics Waterfall (% of Avg. Loan Balance, Ann.)
+
+| Waterfall Step (% of Avg. Loan Balance, Ann.) | 1. Lufax Core SBO (Norm. 2030E) | 2. Lufax PACF CFC (Norm. 2030E, 100%) | 3. Qfin (Post-4x LPR 2028–30E) | 4. FinVolution China (Post-Doc 9) |
+| :--- | ---: | ---: | ---: | ---: |
+| **1. Contractual Gross Borrower APR** | 19.00% | 16.40% | 15.80% | 18.50% |
+| (−) 6% PRC VAT & Prepay / Non-Accrual | (1.95%) | (1.35%) | (1.30%) | (1.50%) |
+| (−) **Funding / Liquidity Cost** *(vs. 3.00% 1Y LPR)* | **(3.40%)** | **(2.05%)** | **(4.05%)** | **(4.35%)** |
+| (−) Netted CAC (IFRS 9), 3P Ins. & Partner Friction | (0.85%) | (1.40%) | (1.30%) | (1.75%) |
+| **= 2. Normalized Gross Take Rate (Net Rev. Yield)** | **12.80%** | **11.60%** | **9.15%** | **10.90%** |
+| (−) Core Operating Expenses (OpEx) | (4.00%) | (2.70%) | (2.65%) | (3.10%) |
+| **= 3. Pre-Provision Operating Profit (PPOP)** | **8.80%** | **8.90%** | **6.50%** | **7.80%** |
+| (−) Normalized Through-Cycle Credit Loss | (6.40%) | (5.97%) | (4.65%) | (5.65%) |
+| **= 4. Operating Pre-Tax Margin (PBT)** | **+2.40%** | **+2.93%** | **+1.85%** | **+2.15%** |
+| (−) Statutory Corporate Income Tax | (0.60%) | (0.73%) | (0.43%) | (0.47%) |
+| **= 5. Core Operating Net Take Rate (Standalone ROA)** | **+1.80%** | **+2.20%** | **+1.42%** | **+1.68%** |
+| **= 6. All-In Owner Net Take Rate** | **+2.35%** *(+0.55% treas.)* | **+1.74%** *(70% + 20 bps serv.)* | **+1.42%** | **+1.68%** |
+| *Memo: Q3 2026 Actual / Trough Operating* | -4.92% | +0.80% *(Day-1 ECL)* | +1.65% *(Q4E ~1.3%)* | +1.20% *(2.9% pre-opex)* |
+
+### 5.4 Forensic Audit of Static Q3 2026 External Waterfalls (What Checks Out vs. 3 Bearish Distortions)
+- **Verified Accurate Against Primary Filings:** PACF APR path (`19.7% -> 17.6% -> 17.2% -> 16.4%`, 20-F p. 94 & Q3 call); 3.6% strictly SBO ex-CF while PACF funding is ~2.0%–2.1% (20-F p. 155 audited FI int exp `¥1,245M / ~¥64B = 1.95%`); IFRS 9 CAC netting inside NII (20-F p. 154–155); PACF FY25 standalone profit `¥1,198.4M` IFRS / `¥1,200M` PRC GAAP on `¥4.657B` PRC GAAP revenue (Note 52 & May 2026 disclosure); Q3 consolidated take rate `14.0%`.
+- **Three Bearish Distortions in Static Q3 Waterfalls:**
+  1. **Back-Solving Q3 PACF Credit Loss (7.75%) From Noisy Single-Quarter NCI (¥41.4M):** Consolidated NCI includes 10%-NCI subsidiary **Zhongshi Credit** (which swung `-¥33.2M` FY24 to `+¥28.8M` FY25, Note 52), AND PACF grew net loans by **+¥5.1B in Q3 alone (+31% ann., ¥39.7B originations)**—triggering heavy upfront IFRS 9 Day-1 Stage 1 ECL even while PACF's 91+ DPD NPL ratio stayed **flat at 1.3% QoQ**.
+  2. **Omitting Wholly-Owned Lufax Servicing Margin on PACF:** Measuring PACF solely via 30% NCI ignores cost-plus General Services fees (`¥1,663M` FY25 / `¥1,036M` H1 26, Nov 6 CCT p. 19; ~20 bps post-tax wholly-owned profit).
+  3. **Freezing Peak-Stress Q3 SBO Runoff (-4.92% Operating / -6.80% All-In) as Steady State:** Divides fixed offline OpEx (`7.25%`), legacy 2023–25 SBO write-offs during the Juzi collection freeze (`12.87%`), and one-time `¥773M` (`-2.93%`) WHT/DTA tax charges by a `-65%` shrunken denominator—ignoring post-runoff SBO normalization (+672 bps swing to `+1.80%` core operating / `+2.35%` all-in with treasury).
+
 ---
 
 ## Part 6: 2026E–2031E Dual-Engine Valuation Framework & Sensitivity Matrix (Round 3)

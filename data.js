@@ -115,6 +115,56 @@ window.LU_DATA = {
     stage3OnBs:  [94.5, 80.4, 80.86, 82.24]
   },
 
+  /* Q3 2026 Liquidity / Cost of Funds Divergence (Verified from LU, QFIN & FINV Q3 2026 Transcripts + 20-F p. 155) */
+  fundingDivergence: {
+    chinaLpr1Y: 3.00, // PBOC 1-Yr LPR held at 3.00% for 17 straight months (7-day reverse repo 1.40%)
+    entries: [
+      { label: "Lufax PACF\n(Licensed CFC)", q2Pct: 2.10, q3Pct: 2.05, qoqBps: -5,  yoyNote: "Audited FI int exp 1.95% (20-F p.155); interbank & ABS (1.80% Sr A)", color: "#047857" },
+      { label: "Lufax SBO\n(Ex-CF Book)",    q2Pct: 3.80, q3Pct: 3.60, qoqBps: -20, yoyNote: "ONLY falling funding cost: -20 bps QoQ, -80 bps YoY (Q3 Call)", color: "#1D4ED8" },
+      { label: "Qfin (QFIN)\n(Facilitator)", q2Pct: 3.85, q3Pct: 4.00, qoqBps: +15, yoyNote: "+15 bps QoQ overall, +9 bps ABS; guided higher in Q4 (Nov 24 Call)", color: "#D97706" },
+      { label: "FinVolution\n(FINV China)",  q2Pct: 3.70, q3Pct: 4.30, qoqBps: +60, yoyNote: "+60 bps QoQ jump (3.7%->4.3%); guided slightly higher Q4 (Nov 25 Call)", color: "#B91C1C" }
+    ]
+  },
+
+  /* 4-Column Normalized 2029E-2030E Unit Economics & Net Take Rate Comparison (% of Avg Loan Balance, Ann.) */
+  unitEconomics4Col: {
+    abandonedQfinTarget: 3.00,
+    columns: [
+      {
+        id: "lu_sbo",
+        label: "Lufax Core SBO\n(Norm. 2030E)",
+        apr: 19.00, vatAndPrepay: -1.95, funding: -3.40, acqAnd3p: -0.85,
+        grossTake: 12.80, opex: -4.00, ppop: 8.80, creditLoss: -6.40,
+        pbt: 2.40, tax: -0.60, coreNetTake: 1.80, treasuryUplift: 0.55, allInNetTake: 2.35,
+        q3StressNetTake: -4.92
+      },
+      {
+        id: "lu_pacf",
+        label: "Lufax PACF (CFC)\n(Norm. 2030E, 100%)",
+        apr: 16.40, vatAndPrepay: -1.35, funding: -2.05, acqAnd3p: -1.40,
+        grossTake: 11.60, opex: -2.70, ppop: 8.90, creditLoss: -5.97,
+        pbt: 2.93, tax: -0.73, coreNetTake: 2.20, treasuryUplift: 0.20, allInNetTake: 1.74, // Owner basis: 70%*2.20% + 0.20% servicing = 1.74%
+        q3StressNetTake: 0.80
+      },
+      {
+        id: "qfin",
+        label: "Qfin (QFIN)\n(Post-4x LPR 2028-30E)",
+        apr: 15.80, vatAndPrepay: -1.30, funding: -4.05, acqAnd3p: -1.30,
+        grossTake: 9.15, opex: -2.65, ppop: 6.50, creditLoss: -4.65,
+        pbt: 1.85, tax: -0.43, coreNetTake: 1.42, treasuryUplift: 0.00, allInNetTake: 1.42,
+        q3StressNetTake: 1.65
+      },
+      {
+        id: "finv",
+        label: "FinVolution China\n(Post-Doc 9 2028-30E)",
+        apr: 18.50, vatAndPrepay: -1.50, funding: -4.35, acqAnd3p: -1.75,
+        grossTake: 10.90, opex: -3.10, ppop: 7.80, creditLoss: -5.65,
+        pbt: 2.15, tax: -0.47, coreNetTake: 1.68, treasuryUplift: 0.00, allInNetTake: 1.68,
+        q3StressNetTake: 1.20
+      }
+    ]
+  },
+
   /* 2031 Dual-Engine Presets (Round 3 — CAR-Constrained PACF Dividend Upstreaming & Exact 70% Ownership + 20 bps Servicing) */
   presets: {
     bear: {

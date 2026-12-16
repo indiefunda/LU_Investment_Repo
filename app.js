@@ -377,7 +377,7 @@ function solveScenario(params) {
   };
 }
 
-/* 5. Chart.js Visualizations (5 Charts + Graceful Offline Fallback) */
+/* 5. Chart.js Visualizations (7 Charts + Graceful Offline Fallback) */
 function initCharts() {
   if (!window.LU_DATA) return;
   if (typeof Chart === "undefined") {
@@ -664,6 +664,133 @@ function initCharts() {
         scales: {
           x: { grid: { display: false }, ticks: { font: { size: 11 } } },
           y: { grid: { color: "#E2E8F0" }, ticks: { callback: v => `$${(v / 1000).toFixed(0)}k` } }
+        }
+      }
+    });
+  }
+
+  // Chart F: Q3 2026 Liquidity / Cost of Funds Divergence (Q2 vs Q3 + 3.0% China 1Y LPR Benchmark)
+  const fCtx = document.getElementById("fundingDivergenceChart");
+  if (fCtx && window.LU_DATA.fundingDivergence) {
+    const fd = window.LU_DATA.fundingDivergence;
+    const rows = fd.entries;
+    new Chart(fCtx, {
+      type: "bar",
+      data: {
+        labels: rows.map(r => r.label.split("\n")),
+        datasets: [
+          {
+            label: "Q2 2026 Cost of Funds (%)",
+            data: rows.map(r => r.q2Pct),
+            backgroundColor: "#CBD5E1",
+            borderRadius: 5,
+            order: 2
+          },
+          {
+            label: "Q3 2026 Cost of Funds (%)",
+            data: rows.map(r => r.q3Pct),
+            backgroundColor: rows.map(r => r.color),
+            borderRadius: 5,
+            order: 2
+          },
+          {
+            label: "China 1-Yr LPR Benchmark (3.00%)",
+            data: rows.map(() => fd.chinaLpr1Y),
+            type: "line",
+            borderColor: "#0F172A",
+            borderDash: [6, 4],
+            borderWidth: 2,
+            pointRadius: 0,
+            order: 1
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: "index", intersect: false },
+        plugins: {
+          legend: { position: "bottom", labels: { boxWidth: 12, padding: 12, font: { size: 11 } } },
+          tooltip: {
+            callbacks: {
+              label: ctx => {
+                if (ctx.datasetIndex === 2) return `China 1-Yr LPR: 3.00%`;
+                const r = rows[ctx.dataIndex];
+                const bps = r.qoqBps > 0 ? `+${r.qoqBps} bps QoQ` : (r.qoqBps < 0 ? `${r.qoqBps} bps QoQ` : "Stable");
+                return ctx.datasetIndex === 1
+                  ? `Q3 2026: ${ctx.parsed.y.toFixed(2)}% (${bps})`
+                  : `Q2 2026: ${ctx.parsed.y.toFixed(2)}%`;
+              }
+            }
+          }
+        },
+        scales: {
+          x: { grid: { display: false }, ticks: { font: { size: 11 } } },
+          y: { min: 0, max: 5.0, grid: { color: "#E2E8F0" }, ticks: { callback: v => `${v.toFixed(1)}%` } }
+        }
+      }
+    });
+  }
+
+  // Chart G: 4-Column Normalized 2029E-2030E Core Operating Net Take Rate vs Q3 2026 Stress (% of Avg Loan Balance)
+  const trCtx = document.getElementById("takeRateChart");
+  if (trCtx && window.LU_DATA.unitEconomics4Col) {
+    const ue = window.LU_DATA.unitEconomics4Col;
+    const cols = ue.columns;
+    new Chart(trCtx, {
+      type: "bar",
+      data: {
+        labels: cols.map(c => c.label.split("\n")),
+        datasets: [
+          {
+            label: "Q3 2026 Trough Net Take Rate (%)",
+            data: cols.map(c => c.q3StressNetTake),
+            backgroundColor: cols.map(c => c.q3StressNetTake < 0 ? "rgba(185,28,28,0.68)" : "rgba(148,163,184,0.85)"),
+            borderRadius: 5,
+            order: 2
+          },
+          {
+            label: "Norm. 2029E–30E Net Take Rate (%)",
+            data: cols.map(c => c.coreNetTake),
+            backgroundColor: ["#1D4ED8", "#047857", "#D97706", "#B91C1C"],
+            borderRadius: 5,
+            order: 2
+          },
+          {
+            label: "Abandoned QFIN 3.0% Target",
+            data: cols.map(() => ue.abandonedQfinTarget),
+            type: "line",
+            borderColor: "#475569",
+            borderDash: [5, 4],
+            borderWidth: 1.8,
+            pointRadius: 0,
+            order: 1
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: "index", intersect: false },
+        plugins: {
+          legend: { position: "bottom", labels: { boxWidth: 12, padding: 12, font: { size: 11 } } },
+          tooltip: {
+            callbacks: {
+              label: ctx => {
+                const v = ctx.parsed.y;
+                return `${ctx.dataset.label}: ${v >= 0 ? "+" : ""}${v.toFixed(2)}%`;
+              }
+            }
+          }
+        },
+        scales: {
+          x: { grid: { display: false }, ticks: { font: { size: 10.5 } } },
+          y: {
+            min: -6,
+            max: 3.5,
+            grid: { color: "#E2E8F0" },
+            ticks: { callback: v => `${v > 0 ? "+" : ""}${v}%` }
+          }
         }
       }
     });
