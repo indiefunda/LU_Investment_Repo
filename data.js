@@ -181,7 +181,7 @@ window.LU_DATA = {
         dpd30Pct: 6.0,
         dpd90Pct: 3.5,
         m3FlowPct: 1.2,
-        observedRange: "Q3 2026: DPD 30+ 5.5%, DPD 90+ 3.2%, C-M3 flow 1.2%; FY2023–25 DPD 30+ 4.8%–6.9%, DPD 90+ 2.9%–4.1%, flow 1.0%–1.3%"
+        observedRange: "Q3 2026: DPD 30+ 5.5%, DPD 90+ 3.2%, total C-M3 1.2%; FY2023–25 total C-M3 1.1%, 0.9%, 1.1% (DPD 30+ 4.8%–6.9%, DPD 90+ 2.9%–4.1%). 20-F separately reports general-unsecured flow 1.3%, 1.0%, 1.0% and secured 0.6%, 0.8%, 1.0%. C-M3 is a three-month transition-product estimate, not a monthly default rate."
       },
       pacf: {
         nplPct: 1.5,
@@ -283,8 +283,8 @@ window.LU_DATA = {
       impact: "pos", impactLabel: "Interbank Funding Edge",
       rule: "Direct Access to Interbank Borrowing, Financial Bonds, ABS & Shareholder Deposits",
       summary: "Authorizes licensed CFCs to take deposits from domestic shareholder group subsidiaries, borrow directly in China's national interbank market, issue non-capital financial bonds, and securitize loans via interbank ABS—funding channels barred to unlicensed loan-facilitation platforms.",
-      luDetail: "In Q3 2026, while FinVolution's China funding cost jumped +60 bps QoQ to 4.3% and QFIN rose +15 bps, Lufax's funding cost ex-CF fell -80 bps YoY to 3.6%—and CEO Xiang Ji confirmed PACF's interbank funding cost was stable and lower than Rongyi (analyst est. ~2.05% of avg loans, anchored to the Group FI-segment proxy of 1.89% in FY25 on ¥65.96B avg FI loans across PACF, microloan & PAOB, 20-F p. 155/Note 22). Lufax also places up to RMB 10B in shareholder deposits at PACF under the Nov 2026 CCT cap.",
-      players: ["Lufax / PACF (~2.05% Est. Interbank/ABS)", "QFIN / FINV / LX (Bank-Dependent)", "Small Regional Banks (Pulling Back)"]
+      luDetail: "In Q3 2026, while FinVolution's China funding cost jumped +60 bps QoQ to 4.3% and QFIN rose +15 bps, Lufax's funding cost ex-CF fell -80 bps YoY to 3.6%—and CEO Xiang Ji confirmed PACF's interbank funding cost was stable and lower than Rongyi. Our Chart F basis is an analyst-estimated ~2.40%–2.50% PACF cost of debt (~2.05% of avg loans after ~13%–14% equity funding), cross-checked against the Nov 27 EGM circular: PACF's shareholder-deposit rate ranged 2.20%–3.08% historically and its 2027–28 annual cap implies 2.50% (peak deposit RMB 6.0B at Sep 30, 2026; one funding component). The FY25 Group FI proxy (1.89% on ¥65.96B average loans, 20-F p.155/Note22) is directional only: consolidation eliminates intra-group deposit interest and the FI pool includes other, partly equity-funded microloan balances. Lufax also places up to RMB 10B in shareholder deposits at PACF under the Nov 2026 CCT agreement.",
+      players: ["Lufax / PACF (~2.40% Est. Cost of Debt)", "QFIN / FINV / LX (Bank-Dependent)", "Small Regional Banks (Pulling Back)"]
     },
     {
       id: "CFC Art. 60(4)", layer: "cfc2024", layerName: "NFRA Order [2024] No. 4 (CFC Measures)", status: "Enacted Law (Eff. Apr 18, 2024)",

@@ -270,11 +270,22 @@ assert.ok(html.includes('data-tri-tab="credit"') && html.includes('data-tri-tab=
 assert.ok(html.includes('id="triCreditPrice"') && html.includes('id="triBookPrice"') && html.includes('id="triTriangulatedRange"'), "Triangulation must display both prices and the difference/range");
 assert.ok((html.match(/<details class="tri-details"/g) || []).length === 2, "Each normalized lens needs an expandable logic area");
 assert.ok(css.includes(".triangulation") && css.includes(".tri-panel[hidden]") && css.includes(".tri-tab.active"), "Triangulation stylesheet must provide tab and panel states");
-assert.ok(html.includes("UNWEIGHTED TRIANGULATION") && html.includes("EXCLUDED FROM THE 4-STATE PROBABILITY WEIGHTS"), "Triangulation must be clearly labelled unweighted");
+assert.ok(html.includes("UNWEIGHTED NORMALIZED CHECK") && html.includes("EXCLUDED FROM THE 4-STATE PROBABILITY WEIGHTS"), "Normalized check must be clearly labelled unweighted");
 assert.ok(html.includes("$35.19") && html.includes("$35.11") && html.includes("6.0%") && html.includes("3.5%") && html.includes("NPL 1.5%"), "Triangulation values and DQ anchors must appear in index.html");
+assert.ok(!html.includes("$3,252M") && !dossier.includes("$3,252M"), "Owner net income amounts must use RMB (¥), not dollars");
+assert.ok(html.includes("¥3,252M") && html.includes("¥3,297M") && dossier.includes("¥3,252M"), "Normalized owner net income must be shown in RMB");
+assert.ok(html.includes("0.32× P/TBV ÷ 5.16% ROTCE = 6.2×") && !html.includes("5.2% ROTCE / 0.32×"), "P/E cross-check must use P/TBV divided by ROTCE");
+assert.ok(LU.normalizedTriangulation.dqAnchors.sbo.observedRange.includes("1.1%, 0.9%, 1.1%") && !LU.normalizedTriangulation.dqAnchors.sbo.observedRange.includes("1.0%–1.3%"), "C-M3 historical range must match the periods series");
+assert.ok(html.includes("not a monthly default rate") && dossier.includes("not a monthly default rate"), "C-M3 must be explained as a three-month transition-product estimate, not a monthly default rate");
+assert.ok(html.includes("not independent valuation models") && html.includes("DTA write-down sensitivity") && dossier.includes("not independent confirmation"), "Full-DTA lens must be framed as a linked sensitivity, not independent triangulation");
+assert.ok(!html.includes("separately derived from the flow statement") && !dossier.includes("two lenses converge"), "Old independent-triangulation wording must be removed");
+assert.ok(html.includes("app.js?v=6.4") && html.includes("data.js?v=6.4"), "Scripts must be cache-busted for Round 6.4");
+assert.ok(!dossier.includes("Rounds 5–6.2") && dossier.includes("Rounds 5–6.4"), "Dossier QA-log reference must be synced to Round 6.4");
+const cfcFunding = LU.regulations.find(r => r.id === "CFC Arts. 15–16");
+assert.ok(cfcFunding && cfcFunding.luDetail.includes("~2.40%–2.50%") && cfcFunding.luDetail.includes("2.20%–3.08%") && cfcFunding.luDetail.includes("directional only"), "CFC interbank funding entry must include the Round 6.3 debt-cost basis and circular cross-check");
 assert.ok(html.includes("$8.28") && html.includes("$45.77") && html.includes("+41.4%") && html.includes("+34.8%") && html.includes("$8.99") && html.includes("Distressed Lowball"), "Round 6.2 valuation metrics must appear in index.html");
 assert.ok(dossier.includes("$8.28") && dossier.includes("$45.77") && dossier.includes("+41.4%") && dossier.includes("+34.8%") && dossier.includes("$8.99") && dossier.includes("Distressed Lowball") && dossier.includes("$72.00"), "Dossier must be synced with Round 6.2 website");
-assert.ok(dossier.includes("Unweighted Triangulation") && dossier.includes("$35.19") && dossier.includes("$35.11") && dossier.includes("+60 bps"), "Dossier must document the unweighted normalized triangulation");
+assert.ok(dossier.includes("Unweighted Normalized Credit-Cycle and Full-DTA Write-down Sensitivity") && dossier.includes("$35.19") && dossier.includes("$35.11") && dossier.includes("+60 bps"), "Dossier must document the unweighted normalized credit-cycle and DTA sensitivity");
 assert.ok(dossier.includes("000119312526194102/d88899d20f.htm"), "Dossier must link audited FY2025 Form 20-F URL");
 assert.ok(html.includes("nfra.gov.cn") && html.includes("gov.cn"), "Primary PRC regulatory source links must appear in index.html");
 
@@ -451,13 +462,13 @@ const bullTick = solveScenario({
 });
 assert.ok(bullTick.tvUsd < bull.tvUsd && (bull.tvUsd - bullTick.tvUsd) < 2.0, `Bull +10 bps SBO loss tick must move smoothly downward (got ${bull.tvUsd.toFixed(2)} -> ${bullTick.tvUsd.toFixed(2)})`);
 
-console.log("ALL LUFAX ROUND 6.3 QA & MODEL REGRESSION CHECKS PASSED:");
+console.log("ALL LUFAX ROUND 6.4 QA & MODEL REGRESSION CHECKS PASSED:");
 console.log(`  Entry Price: $${m.priceUsd.toFixed(2)}/ADS (Dec 15 Close) | MCap $${m.mcapUsd.toFixed(2)}M | Ordinary 10% WHT + Recurring Cash Dividend Gate`);
-console.log(`  Unweighted triangulation: Credit-Cycle $${normalized.credit.price.toFixed(2)} (+${(normalized.credit.irr * 100).toFixed(1)}% IRR) | Tangible-Book $${normalized.book.price.toFixed(2)} (+${(normalized.book.irr * 100).toFixed(1)}% IRR) | range $35.11–$35.19, EXCLUDED from weights`);
+console.log(`  Unweighted normalized check: Credit-Cycle $${normalized.credit.price.toFixed(2)} (+${(normalized.credit.irr * 100).toFixed(1)}% IRR) | Full-DTA sensitivity $${normalized.book.price.toFixed(2)} (+${(normalized.book.irr * 100).toFixed(1)}% IRR) | range $35.11–$35.19, EXCLUDED from weights`);
 console.log(`  Distressed Lowball: $${downside.tvUsd.toFixed(2)} (+${(downside.irr * 100).toFixed(1)}% IRR, ${downside.moic.toFixed(2)}x, $${downside.cumDivsUsd.toFixed(2)} divs, 2031E TBV $${downside.y5TbvUsd.toFixed(2)})`);
 console.log(`  Bear: $${bear.tvUsd.toFixed(2)} (+${(bear.irr * 100).toFixed(1)}% IRR, ${bear.moic.toFixed(2)}x, +$${bear.cumDivsUsd.toFixed(2)} net divs, min cash cov ${bear.minDivCashCoverage.toFixed(2)}x, CAR ${bear.y5PacfCar.toFixed(1)}%)`);
 console.log(`  Base: $${base.tvUsd.toFixed(2)} (+${(base.irr * 100).toFixed(1)}% IRR, ${base.moic.toFixed(2)}x, +$${base.cumDivsUsd.toFixed(2)} net divs, min cash cov ${base.minDivCashCoverage.toFixed(2)}x, ${base.impliedPe.toFixed(1)}x P/E, CAR ${base.y5PacfCar.toFixed(1)}%)`);
 console.log(`  Bull: $${bull.tvUsd.toFixed(2)} (+${(bull.irr * 100).toFixed(1)}% IRR, ${bull.moic.toFixed(2)}x, +$${bull.cumDivsUsd.toFixed(2)} net divs, min cash cov ${bull.minDivCashCoverage.toFixed(2)}x, CAR ${bull.y5PacfCar.toFixed(1)}%)`);
 console.log(`  4-State: +${avgScenIrr.toFixed(1)}% Avg Scen IRR | +${wtdCfIrr.toFixed(1)}% Exp-CF IRR | ${expMoic.toFixed(2)}x Exp MOIC (+${annExpMoic.toFixed(1)}% 5Y ann. MOIC)`);
 console.log(`  Extreme Stress Gate (pacfCagr=28%, sboLoss=12%, payout=50%/60%): $0.00 unfunded dividends verified.`);
-console.log(`  20,000 Monte-Carlo samples + Ordinary WHT + Cash Gate + shiftedPacfGs + unweighted triangulation + factual cleanup guards passed.`);
+console.log(`  20,000 Monte-Carlo samples + Ordinary WHT + Cash Gate + shiftedPacfGs + unweighted normalized check + factual cleanup guards passed.`);

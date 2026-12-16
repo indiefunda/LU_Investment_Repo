@@ -18,8 +18,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" integrity="sha384-JUh163oCRItcbPme8pYnROHQMC6fNKTBWtRG3I3I0erJkzNgL7uxKlNwcrcFKeqF" crossorigin="anonymous" defer></script>
-  <script src="data.js?v=6.3" defer></script>
-  <script src="app.js?v=6.3" defer></script>
+  <script src="data.js?v=6.4" defer></script>
+  <script src="app.js?v=6.4" defer></script>
 </head>
 <body>
 
@@ -43,7 +43,7 @@
         <a href="#regulation">CFC Moat</a>
         <a href="#peers">Peer Carnage</a>
 <a href="#valuation">2031 Model</a>
-<a href="#triangulation">Triangulation</a>
+<a href="#triangulation">Normalized Check</a>
 <a href="#watchlist">Catalysts</a>
       </nav>
     </div>
@@ -1459,13 +1459,13 @@
           </div>
         </div>
 
-        <!-- ==================== UNWEIGHTED NORMALIZED TRIANGULATION ==================== -->
+        <!-- ==================== UNWEIGHTED NORMALIZED CHECK + DTA SENSITIVITY ==================== -->
         <div class="triangulation" id="triangulation">
           <div class="tri-head">
             <div>
-              <div class="tri-kicker">UNWEIGHTED TRIANGULATION &bull; EXCLUDED FROM THE 4-STATE PROBABILITY WEIGHTS</div>
-              <h3 class="tri-title">Two other ways to value the 2031 book: Normalized Credit-Cycle vs Normalized Tangible Book</h3>
-              <p class="tri-intro">These are two <strong>separate, unweighted lenses</strong>, not new probability states. Both start from the reported Q3 2026 tangible book and use the Base 2031 loan volumes. The first turns normalized take rates and a conservative delinquency-era credit cost into earnings power; the second writes down the remaining DTA and values the resulting smaller tangible book. Click a tab to switch lenses, expand each tab for the arithmetic, and use <strong>Difference</strong> to see what drives the gap.</p>
+              <div class="tri-kicker">UNWEIGHTED NORMALIZED CHECK &bull; EXCLUDED FROM THE 4-STATE PROBABILITY WEIGHTS</div>
+              <h3 class="tri-title">Normalized Credit-Cycle and the Full-DTA Write-down Sensitivity — one linked Gordon framework</h3>
+              <p class="tri-intro">These are <strong>two linked, unweighted sensitivities</strong>, not new probability states and not independent valuation models. Both start from reported Q3 2026 tangible book and Base 2031 loan volumes. Lens 01 turns normalized take rates and a conservative credit cost into earnings power. Lens 02 writes down the remaining DTA and reruns the <strong>same</strong> earnings path. Because both use the same Gordon relation, ending tangible book largely cancels; Lens 02 is a DTA write-down sensitivity, not a second independent asset appraisal. Click the tabs for the arithmetic and use <strong>Difference</strong> to see the link.</p>
             </div>
             <div class="tri-base-ref">
               <div class="tri-ref-label">Reference only</div>
@@ -1483,15 +1483,15 @@
             <div class="tri-fact"><div class="tri-fact-label">Full remaining DTA written off</div><div class="tri-fact-value">$94.51<small>/ADS</small></div><div class="tri-fact-note">Tangible-Book starting point (another &minus;$6.54)</div></div>
           </div>
 
-          <div class="tri-tabs" role="tablist" aria-label="Normalized triangulation lenses">
+          <div class="tri-tabs" role="tablist" aria-label="Unweighted normalized check tabs">
             <button class="tri-tab active" id="triTab-credit" data-tri-tab="credit" type="button" aria-selected="true" aria-controls="triPanel-credit">
               <span class="tri-tab-kicker">LENS 01 &bull; EARNINGS POWER</span>
               <span class="tri-tab-name">Normalized Credit-Cycle</span>
               <span class="tri-tab-price" id="triCreditPrice">$35.19</span>
             </button>
             <button class="tri-tab" id="triTab-book" data-tri-tab="book" type="button" aria-selected="false" aria-controls="triPanel-book">
-              <span class="tri-tab-kicker">LENS 02 &bull; TANGIBLE BOOK</span>
-              <span class="tri-tab-name">Tangible-Book Normalized</span>
+              <span class="tri-tab-kicker">LENS 02 &bull; DTA SENSITIVITY</span>
+              <span class="tri-tab-name">Full-DTA Write-down</span>
               <span class="tri-tab-price" id="triBookPrice">$35.11</span>
             </button>
             <button class="tri-tab" id="triTab-diff" data-tri-tab="diff" type="button" aria-selected="false" aria-controls="triPanel-diff">
@@ -1505,7 +1505,7 @@
           <div class="tri-panel active" id="triPanel-credit" data-tri-panel="credit" role="tabpanel" aria-labelledby="triTab-credit">
             <div class="tri-lead">
               <div>
-                <div class="tri-eyebrow">2031 normalized value / ADS &bull; unweighted</div>
+                <div class="tri-eyebrow">2031 value / ADS &bull; same-model DTA sensitivity</div>
                 <div class="tri-money" id="triCreditPrice2">$35.19</div>
                 <div class="tri-return"><strong id="triCreditIrr">+39.6%</strong> 5-yr IRR &bull; <strong id="triCreditMoic">4.91x</strong> MOIC &bull; <span id="triCreditDivs">$5.45</span> cumulative net dividends</div>
               </div>
@@ -1536,8 +1536,9 @@
                     </tbody>
                   </table>
                 </div>
-                <p><strong>Delinquency anchors for this normalized lens:</strong> SBO <strong>DPD 30+ 6.0% / DPD 90+ 3.5% / C-M3 flow 1.2%</strong>; PACF <strong>NPL 1.5%</strong>. These are conservative calibration levels inside/above recent reported ranges (SBO Q3 2026 actual: 5.5% / 3.2% / 1.2%; FY23–25 ranges: 4.8–6.9% / 2.9–4.1% / 1.0–1.3%; PACF Q3 NPL 1.3%). <em>They are not a mechanical DPD &times; LGD formula</em>: the company does not disclose a clean roll-rate/LGD matrix by segment, so the credit-cost bridge is the explicit <strong>+60 bps</strong> addition, with the DQ levels serving as scenario anchors rather than false precision.</p>
-                <p><strong>From earnings to the 2031 value:</strong> PACF 70% owner profit plus 20 bps servicing equals <strong id="triPacfOwner">1.42%</strong> of average PACF loans; SBO after-tax take is 1.35%; plus normalized treasury/corporate net. That produces <strong>¥3,297M</strong> 2031E owner net income and <strong>5.2% ROTCE</strong> on ending tangible book of <strong>$109.97/ADS</strong>. At 14% cost of equity and 1% terminal growth, justified P/TBV = (5.16% &minus; 1%) / (14% &minus; 1%) = <strong>0.32×</strong>; applying that to $109.97 gives <strong>$35.19/ADS</strong>. P/E cross-check: 5.2% ROTCE / 0.32× = 6.2× on $5.67 normalized EPS.</p>
+                <p><strong>Delinquency anchors for this normalized lens:</strong> SBO <strong>DPD 30+ 6.0% / DPD 90+ 3.5% / C-M3 flow 1.2%</strong>; PACF <strong>NPL 1.5%</strong>. These are conservative calibration levels inside/above recent reported ranges (SBO Q3 2026 actual: 5.5% / 3.2% / 1.2%; FY23–25 total C-M3: 1.1% / 0.9% / 1.1%; DPD 30+ 4.8%–6.9%; DPD 90+ 2.9%–4.1%; PACF Q3 NPL 1.3%). The 20-F separately reports general-unsecured flow 1.3% / 1.0% / 1.0% and secured flow 0.6% / 0.8% / 1.0%.</p>
+                <p><strong>Important definitional check:</strong> Lufax defines C-M3 as the <strong>three-month</strong> product of month-specific 1–29 → 30–59 → 60–89 DPD transition rates, estimating the share of current loans that become non-performing at the end of three months. It is <strong>not a monthly default rate</strong>: 1.2% compounded over four quarters implies about 4.7% annual new NPL formation before recoveries, not 14.4%. The company's ~80%–87% Stage 2/3 coverage is an IFRS 9 allowance/gross-balance ratio, not an LGD. Therefore C-M3 is not directly comparable with the 7.00% annual credit-cost assumption; the credit-cost bridge remains the explicit <strong>+60 bps</strong> increment to the normalized unit-economics loss rate, with DQ levels serving as calibration anchors rather than false precision.</p>
+                <p><strong>From earnings to the 2031 value:</strong> PACF 70% owner profit plus 20 bps servicing equals <strong id="triPacfOwner">1.42%</strong> of average PACF loans; SBO after-tax take is 1.35%; plus normalized treasury/corporate net. That produces <strong>¥3,297M</strong> 2031E owner net income and <strong>5.2% ROTCE</strong> on ending tangible book of <strong>$109.97/ADS</strong>. At 14% cost of equity and 1% terminal growth, justified P/TBV = (5.16% &minus; 1%) / (14% &minus; 1%) = <strong>0.32×</strong>; applying that to $109.97 gives <strong>$35.19/ADS</strong>. P/E cross-check: <strong>0.32× P/TBV ÷ 5.16% ROTCE = 6.2×</strong> on $5.67 normalized EPS.</p>
               </div>
             </details>
           </div>
@@ -1561,7 +1562,7 @@
             </div>
 
             <details class="tri-details" open>
-              <summary>Open the logic: start from reported equity, write down all remaining DTA, then let normalized earnings rebuild tangible book</summary>
+              <summary>Open the logic: write down all remaining DTA, then rerun the same normalized earnings path</summary>
               <div class="tri-details-body">
                 <p><strong>The starting point is a fact, not a plug.</strong> Q3 2026 reported owners&rsquo; equity was <strong>$133.42/ADS</strong>. Strip all goodwill and intangibles ($17.31) &rarr; standard TBV $116.11. Then deduct the <strong>full</strong> remaining DTA ($13.09/ADS), the full past-due FVTPL mark ($6.02) and the estimated Q4 2026 owner loss ($2.50) &rarr; <strong>$94.51/ADS hard tangible book</strong>. The Base lens only writes down half the DTA and therefore starts at $101.05.</p>
                 <div class="tri-table-scroll">
@@ -1578,7 +1579,8 @@
                     </tbody>
                   </table>
                 </div>
-                <p><strong>Then what?</strong> I run the same normalized credit-cycle earnings as Lens 01 (same +60 bps credit cost and take rates) starting from this smaller book. The lower opening equity reduces treasury income modestly (2031 owner NI $3,252M vs $3,297M), but raises ROTCE to <strong>5.4%</strong> because the same earnings are spread over less capital. Justified P/TBV rises to <strong>0.34×</strong>; ending TBV is $103.20, producing <strong>$35.11/ADS</strong>. The two lenses therefore bracket <strong>$35.11–$35.19</strong> — separately derived from the flow statement and the entering tangible equity. This is a normalized book-value cross-check, not a claim that $94.51 is a liquidation floor.</p>
+                <p><strong>Then what?</strong> I run the same normalized credit-cycle earnings as Lens 01 (same +60 bps credit cost and take rates) starting from this smaller book. The lower opening equity reduces treasury income modestly (2031 owner NI <strong>¥3,252M</strong> vs <strong>¥3,297M</strong>), but raises ROTCE to <strong>5.4%</strong> because the same earnings are spread over less capital. Justified P/TBV rises to <strong>0.34×</strong>; ending TBV is $103.20, producing <strong>$35.11/ADS</strong>.</p>
+                <p><strong>This is a DTA write-down sensitivity within the same Gordon Growth model, not an independent asset-based valuation.</strong> Algebraically, value = TBV × (ROE &minus; g) / (CoE &minus; g) = (NI &minus; g × TBV) / (CoE &minus; g). At g = 1%, tangible book enters only through the small &minus;g×TBV deduction, so a $6.54/ADS lower starting book mechanically lifts the multiple enough to leave the value almost unchanged (−$0.08). The two outputs are a linked sensitivity band, not two independent confirmations. Nor is $94.51 a liquidation floor.</p>
               </div>
             </details>
           </div>
@@ -1586,12 +1588,12 @@
           <!-- DIFF -->
           <div class="tri-panel" id="triPanel-diff" data-tri-panel="diff" role="tabpanel" aria-labelledby="triTab-diff" hidden>
             <div class="tri-diff-headline">
-              <div><div class="tri-eyebrow">THE TRIANGULATION</div><div class="tri-diff-big" id="triTriangulatedRange">$35.11–$35.19</div></div>
-              <p>Both normalized lenses converge about <strong>23% below the four-state Base</strong> and still roughly <strong>4.2× today&rsquo;s $8.28 price</strong>. They are not included in the weighted average.</p>
+              <div><div class="tri-eyebrow">THE LINKED RECONCILIATION</div><div class="tri-diff-big" id="triTriangulatedRange">$35.11–$35.19</div></div>
+              <p>These linked sensitivities sit about <strong>23% below the four-state Base</strong> and still roughly <strong>4.2× today&rsquo;s $8.28 price</strong>. They are not independent confirmations and are not included in the weighted average.</p>
             </div>
             <div class="tri-table-scroll">
               <table class="tri-table tri-compare-table">
-                <thead><tr><th>Metric</th><th>4-State Base<br><small>reference</small></th><th>Credit-Cycle<br><small>unweighted</small></th><th>Tangible-Book<br><small>unweighted</small></th></tr></thead>
+                <thead><tr><th>Metric</th><th>4-State Base<br><small>reference</small></th><th>Credit-Cycle<br><small>unweighted</small></th><th>Full-DTA<br><small>sensitivity</small></th></tr></thead>
                 <tbody>
                   <tr><td>2031 value / ADS</td><td><strong id="triBasePrice2b">$45.77</strong></td><td><strong id="triCreditPrice2b">$35.19</strong></td><td><strong id="triBookPrice2b">$35.11</strong></td></tr>
                   <tr><td>5-year IRR from $8.28</td><td id="triBaseIrr2">+47.7%</td><td id="triCreditIrr2">+39.6%</td><td id="triBookIrr2">+39.3%</td></tr>
@@ -1605,9 +1607,9 @@
             </div>
             <div class="tri-diff-grid">
               <div class="tri-diff-card"><div class="tri-diff-label">Base &rarr; Credit-Cycle</div><div class="tri-diff-num"><span id="triCreditMinusBase">−$10.58</span> <em id="triCreditVsBasePct">−23.1%</em></div><p>The <strong>+60 bps credit-cost add-on</strong> reduces 2031E owner net income by about ¥0.79bn, ROTCE from 6.1% to 5.2%, the justified P/TBV from 0.40× to 0.32×, and ending TBV by $4.45/ADS. This is the entire normalized-credit haircut; no probability is assigned.</p></div>
-              <div class="tri-diff-card"><div class="tri-diff-label">Credit-Cycle &rarr; Tangible-Book</div><div class="tri-diff-num"><span id="triBookMinusCredit">−$0.08</span> <em id="triBookVsCreditPct">−0.2%</em></div><p>Writing off the remaining half of DTA cuts the starting book by <strong>$6.54/ADS</strong>, but lower starting equity lifts ROTCE from 5.2% to 5.4% and the justified multiple from 0.32× to 0.34×. The effects nearly cancel: <strong>only $0.08/ADS apart</strong>. This is not double-counted risk; it is the same earnings stream on a smaller prudent book.</p></div>
+              <div class="tri-diff-card"><div class="tri-diff-label">Credit-Cycle &rarr; Full-DTA Sensitivity</div><div class="tri-diff-num"><span id="triBookMinusCredit">−$0.08</span> <em id="triBookVsCreditPct">−0.2%</em></div><p>Writing off the remaining half of DTA cuts starting book by <strong>$6.54/ADS</strong>, but lower starting equity lifts ROTCE from 5.2% to 5.4% and the justified multiple from 0.32× to 0.34×. This is the Gordon mechanical effect: TBV enters (NI &minus; g×TBV)/(CoE&minus;g) only through the small &minus;g×TBV term. <strong>Only $0.08/ADS apart — not independent evidence.</strong></p></div>
             </div>
-            <p class="tri-footnote"><strong>How to read the difference:</strong> The Base reference uses its stated 0.40× exit multiple. The normalized lenses derive P/TBV from their own ROTCE via Gordon growth at 14% cost of equity and 1% terminal growth, then apply it to ending tangible book. Here ROTCE = owner net income ÷ ending tangible book value. The two unweighted values are a sensitivity/triangulation range, <strong>not a fifth scenario and not a price target</strong>. The Q3 tangible-book starting figures are reported facts; the DQ anchors, +60 bps credit-cost add-on, 14% CoE and 1% growth are analyst assumptions.</p>
+            <p class="tri-footnote"><strong>How to read the difference:</strong> The Base reference uses its stated 0.40× exit multiple. Both normalized tabs derive P/TBV from their own ROTCE via the same Gordon growth equation at 14% cost of equity and 1% terminal growth, then apply it to ending tangible book. Here ROTCE = owner net income ÷ ending tangible book value. The two unweighted outputs are a linked sensitivity band, <strong>not two independent valuation methods, not a fifth scenario and not a price target</strong>. The Q3 tangible-book starting figures are reported facts; the DQ anchors, +60 bps credit-cost add-on, 14% CoE and 1% growth are analyst assumptions.</p>
           </div>
         </div>
 
