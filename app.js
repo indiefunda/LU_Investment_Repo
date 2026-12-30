@@ -105,7 +105,7 @@ function initRegExplorer() {
     });
 
     if (countEl) {
-      countEl.textContent = `Showing ${items.length} of ${window.LU_DATA.regulations.length} entries (10 CFC Measures + 10 Loan Facilitation Doc 9 + 6 Microloan & Guarantee + 6 Collection & 2026 Enforcement)`;
+      countEl.textContent = `Showing ${items.length} of ${window.LU_DATA.regulations.length} verified rules & events`;
     }
 
     if (items.length === 0) {
@@ -197,7 +197,7 @@ function initTabs() {
   });
 }
 
-/* 4. Dual-Engine 2031 Valuation Solver (Pure, Deterministic — Round 7.1 Operational Pivot) */
+/* 4. Dual-Engine 2031 Valuation Solver (Pure, Deterministic — 6.67 FX & IFRS 9 Runoff) */
 function computeIrr(cfs) {
   if (cfs.slice(1).every(c => c <= 0)) return -1.0;
   let lo = -0.9999;
@@ -245,9 +245,9 @@ function solveScenario(params) {
   const sboLosses = (params.sboLosses && params.sboLosses.length === 5)
     ? params.sboLosses
     : [
-        Math.min(0.160, sboLossEnd + 0.070),
-        Math.min(0.150, sboLossEnd + 0.040),
-        Math.min(0.140, sboLossEnd + 0.015),
+        Math.min(0.160, sboLossEnd + 0.030),
+        Math.min(0.150, sboLossEnd + 0.020),
+        Math.min(0.140, sboLossEnd + 0.010),
         sboLossEnd + 0.003,
         sboLossEnd
       ];
@@ -518,104 +518,46 @@ function initTriangulationUI() {
   const x = computeNormalizedTriangulation();
   const root = document.getElementById("triangulation");
   if (!x || !root) return;
+  const fx = window.LU_DATA.meta.fxUsdCny;
   const txt = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value; };
   const usd = n => `$${n.toFixed(2)}`;
   const pct = n => `${n >= 0 ? "+" : ""}${n.toFixed(1)}%`;
   const mult = n => `${n.toFixed(2)}x`;
-  const rmb = n => `¥${Math.round(n).toLocaleString("en-US")}M`;
+  const usdM = n => `$${Math.round(n / fx).toLocaleString("en-US")}M`;
   const signedUsd = n => `${n >= 0 ? "+" : "−"}${usd(Math.abs(n))}`;
+
+  txt("triBasePrice", usd(x.base.price));
+  txt("triBaseIrr", pct(x.base.irr * 100));
+  txt("triBaseNi", usdM(x.base.niRmb));
+  txt("triBaseRoe", `${x.base.roePct.toFixed(1)}%`);
+  txt("triBaseTbv", usd(x.base.tbvPerAds));
+  txt("triBaseDivs", usd(x.base.cumDivs));
 
   txt("triCreditPrice", usd(x.credit.price));
   txt("triCreditIrr", pct(x.credit.irr * 100));
   txt("triCreditMoic", mult(x.credit.moic));
-  txt("triCreditNi", rmb(x.credit.niRmb));
+  txt("triCreditNi", usdM(x.credit.niRmb));
   txt("triCreditRoe", `${x.credit.roePct.toFixed(1)}%`);
   txt("triCreditTbv", usd(x.credit.tbvPerAds));
   txt("triCreditPb", mult(x.credit.fairPtbv));
   txt("triCreditPe", `${x.credit.fairPe.toFixed(1)}x`);
   txt("triCreditDivs", usd(x.credit.cumDivs));
-  txt("triCreditStartTbv", usd(x.facts.baseStartTbvPerAds));
+  txt("triCreditDelta", `${signedUsd(x.diff.creditMinusBase)} (${pct(x.diff.creditVsBasePct)})`);
 
   txt("triBookPrice", usd(x.book.price));
   txt("triBookIrr", pct(x.book.irr * 100));
   txt("triBookMoic", mult(x.book.moic));
-  txt("triBookNi", rmb(x.book.niRmb));
+  txt("triBookNi", usdM(x.book.niRmb));
   txt("triBookRoe", `${x.book.roePct.toFixed(1)}%`);
   txt("triBookTbv", usd(x.book.tbvPerAds));
   txt("triBookPb", mult(x.book.fairPtbv));
   txt("triBookPe", `${x.book.fairPe.toFixed(1)}x`);
   txt("triBookDivs", usd(x.book.cumDivs));
-  txt("triBookStartTbv", usd(x.facts.hardTbvPerAds));
-
-  txt("triBasePrice2", usd(x.base.price));
-  txt("triCreditPrice2", usd(x.credit.price));
-  txt("triBookPrice2", usd(x.book.price));
-  txt("triBasePrice2b", usd(x.base.price));
-  txt("triCreditPrice2b", usd(x.credit.price));
-  txt("triBookPrice2b", usd(x.book.price));
-  txt("triBaseIrr2", pct(x.base.irr * 100));
-  txt("triCreditIrr2", pct(x.credit.irr * 100));
-  txt("triBookIrr2", pct(x.book.irr * 100));
-  txt("triBaseNi2", rmb(x.base.niRmb));
-  txt("triCreditNi2", rmb(x.credit.niRmb));
-  txt("triBookNi2", rmb(x.book.niRmb));
-  txt("triBaseRoe2", `${x.base.roePct.toFixed(1)}%`);
-  txt("triCreditRoe2", `${x.credit.roePct.toFixed(1)}%`);
-  txt("triBookRoe2", `${x.book.roePct.toFixed(1)}%`);
-  txt("triBaseTbv2", usd(x.base.tbvPerAds));
-  txt("triCreditTbv2", usd(x.credit.tbvPerAds));
-  txt("triBookTbv2", usd(x.book.tbvPerAds));
-  txt("triCreditVsBasePct", pct(x.diff.creditVsBasePct));
-  txt("triBookVsCreditPct", pct(x.diff.bookVsCreditPct));
-  txt("triBookVsBasePct", pct(x.diff.bookVsBasePct));
-  txt("triCreditMinusBase", signedUsd(x.diff.creditMinusBase));
-  txt("triBookMinusCredit", signedUsd(x.diff.bookMinusCredit));
-  txt("triTriangulatedRange", `${usd(Math.min(x.credit.price, x.book.price))}–${usd(Math.max(x.credit.price, x.book.price))}`);
-  txt("triRangeTab", `${usd(Math.min(x.credit.price, x.book.price))}–${usd(Math.max(x.credit.price, x.book.price))}`);
-  txt("triRangeVsBasePct", `${pct(x.diff.bookVsBasePct)} to ${pct(x.diff.creditVsBasePct)}`);
-  txt("triSboCredit", `${x.dq.sboCredit.toFixed(2)}%`);
-  txt("triPacfCredit", `${x.dq.pacfCredit.toFixed(2)}%`);
-  txt("triSboPbt", `${x.dq.sboPbt.toFixed(2)}%`);
-  txt("triPacfPbt", `${x.dq.pacfPbt.toFixed(2)}%`);
-  txt("triSboNet", `${x.dq.sboNetTake.toFixed(2)}%`);
-  txt("triPacfOwner", `${x.dq.pacfOwnerAllIn.toFixed(2)}%`);
-
-  const btns = Array.from(root.querySelectorAll(".tri-tab"));
-  const panels = Array.from(root.querySelectorAll(".tri-panel"));
-  function activate(name) {
-    btns.forEach(b => {
-      const on = b.dataset.triTab === name;
-      b.classList.toggle("active", on);
-      b.setAttribute("aria-selected", on ? "true" : "false");
-      b.setAttribute("tabindex", on ? "0" : "-1");
-    });
-    panels.forEach(p => {
-      const on = p.dataset.triPanel === name;
-      p.classList.toggle("active", on);
-      p.hidden = !on;
-    });
-  }
-  btns.forEach((b, i) => {
-    const name = b.dataset.triTab;
-    b.setAttribute("role", "tab");
-    b.setAttribute("aria-controls", `triPanel-${name}`);
-    b.addEventListener("click", () => activate(name));
-    b.addEventListener("keydown", e => {
-      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-      e.preventDefault();
-      const next = btns[(i + (e.key === "ArrowRight" ? 1 : -1) + btns.length) % btns.length];
-      activate(next.dataset.triTab);
-      next.focus();
-    });
-  });
-  panels.forEach(p => {
-    p.setAttribute("role", "tabpanel");
-    p.hidden = !p.classList.contains("active");
-  });
-  activate("credit");
+  txt("triBookDelta", `${signedUsd(x.diff.bookMinusCredit)} (${pct(x.diff.bookVsCreditPct)})`);
+  txt("triDiffGap", signedUsd(x.diff.bookMinusCredit));
 }
 
-/* 5. Chart.js Visualizations (7 Charts + Graceful Offline Fallback) */
+/* 5. Chart.js Visualizations (7 USD Charts + Graceful Offline Fallback) */
 function initCharts() {
   if (!window.LU_DATA) return;
   if (typeof Chart === "undefined") {
@@ -625,16 +567,17 @@ function initCharts() {
     return;
   }
 
+  const fx = window.LU_DATA.meta.fxUsdCny;
   Chart.defaults.font.family = "'Inter', sans-serif";
   Chart.defaults.color = "#475569";
 
-  // Chart A: Dual-Engine Loan Book Crossover (FY23-Q3 26 Actuals + 2027E-2031E Base)
+  // Chart A: Dual-Engine Loan Book Crossover ($B USD)
   const mixCtx = document.getElementById("loanMixChart");
   if (mixCtx) {
     const baseProj = solveScenario(window.LU_DATA.presets.base);
     const labels = ["FY23", "FY24", "FY25", "Q3 26", "27E", "28E", "29E", "30E", "31E"];
-    const pacfData = [37.1, 50.1, 59.6, 70.5, ...baseProj.years.map(y => +(y.pacfBal / 1000).toFixed(1))];
-    const sboData  = [278.3, 166.8, 124.3, 96.6, ...baseProj.years.map(y => +(y.sboBal / 1000).toFixed(1))];
+    const pacfData = [37.1 / fx, 50.1 / fx, 59.6 / fx, 70.5 / fx, ...baseProj.years.map(y => y.pacfBal / 1000 / fx)].map(v => +v.toFixed(2));
+    const sboData  = [278.3 / fx, 166.8 / fx, 124.3 / fx, 96.6 / fx, ...baseProj.years.map(y => y.sboBal / 1000 / fx)].map(v => +v.toFixed(2));
     const shareData = labels.map((_, i) => +((pacfData[i] / (pacfData[i] + sboData[i])) * 100).toFixed(1));
 
     new Chart(mixCtx, {
@@ -643,7 +586,7 @@ function initCharts() {
         labels,
         datasets: [
           {
-            label: "Ping An Consumer Finance (CFC, RMB B)",
+            label: "Consumer Finance — PACF ($B)",
             data: pacfData,
             backgroundColor: "#047857",
             borderRadius: 4,
@@ -651,7 +594,7 @@ function initCharts() {
             order: 2
           },
           {
-            label: "SBO / Rongyi Book (RMB B)",
+            label: "Small Business — SBO ($B)",
             data: sboData,
             backgroundColor: "#94A3B8",
             borderRadius: 4,
@@ -659,7 +602,7 @@ function initCharts() {
             order: 2
           },
           {
-            label: "PACF % of Total Book (Right Axis)",
+            label: "PACF Share (Right Axis)",
             data: shareData,
             type: "line",
             yAxisID: "y1",
@@ -682,20 +625,20 @@ function initCharts() {
             callbacks: {
               label: ctx => ctx.dataset.yAxisID === "y1"
                 ? `${ctx.dataset.label}: ${ctx.parsed.y.toFixed(1)}%`
-                : `${ctx.dataset.label}: ¥${ctx.parsed.y.toFixed(1)}B`
+                : `${ctx.dataset.label}: $${ctx.parsed.y.toFixed(1)}B`
             }
           }
         },
         scales: {
           x: { grid: { display: false } },
-          y: { stacked: true, grid: { color: "#E2E8F0" }, ticks: { callback: v => `¥${v}B` } },
+          y: { stacked: true, grid: { color: "#E2E8F0" }, ticks: { callback: v => `$${v}B` } },
           y1: { position: "right", min: 0, max: 100, grid: { display: false }, ticks: { callback: v => `${v}%` } }
         }
       }
     });
   }
 
-  // Chart B: Quarterly P&L & Credit Impairment Squeeze (Q1 25 - Q3 26)
+  // Chart B: Quarterly P&L & Credit Impairment Squeeze (Q1 25 - Q3 26, $M USD)
   const qCtx = document.getElementById("quarterlyChart");
   if (qCtx) {
     const qs = window.LU_DATA.quarterlySeries;
@@ -705,29 +648,29 @@ function initCharts() {
         labels: qs.map(x => x.q),
         datasets: [
           {
-            label: "Total Income (RMB M)",
-            data: qs.map(x => x.inc),
+            label: "Total Income ($M)",
+            data: qs.map(x => +(x.inc / fx).toFixed(1)),
             backgroundColor: "#2563EB",
             borderRadius: 4,
             order: 2
           },
           {
-            label: "Credit Impairment Losses (RMB M)",
-            data: qs.map(x => x.imp),
+            label: "Credit Impairments ($M)",
+            data: qs.map(x => +(x.imp / fx).toFixed(1)),
             backgroundColor: "#DC2626",
             borderRadius: 4,
             order: 2
           },
           {
-            label: "Core Opex ex-Impairment (RMB M)",
-            data: qs.map(x => x.opex),
+            label: "Core OpEx ($M)",
+            data: qs.map(x => +(x.opex / fx).toFixed(1)),
             backgroundColor: "#CBD5E1",
             borderRadius: 4,
             order: 2
           },
           {
-            label: "Net Profit/(Loss) to Owners (RMB M)",
-            data: qs.map(x => x.niOwn),
+            label: "Owner Net Income ($M)",
+            data: qs.map(x => +(x.niOwn / fx).toFixed(1)),
             type: "line",
             borderColor: "#0F172A",
             borderWidth: 2.5,
@@ -745,7 +688,7 @@ function initCharts() {
           legend: { position: "bottom", labels: { boxWidth: 12, padding: 12, font: { size: 11 } } },
           tooltip: {
             callbacks: {
-              label: ctx => `${ctx.dataset.label}: ¥${ctx.parsed.y.toLocaleString(undefined, { maximumFractionDigits: 1 })}M`
+              label: ctx => `${ctx.dataset.label}: ${ctx.parsed.y < 0 ? "-" : ""}$${Math.abs(ctx.parsed.y).toLocaleString(undefined, { maximumFractionDigits: 0 })}M`
             }
           }
         },
@@ -753,14 +696,14 @@ function initCharts() {
           x: { grid: { display: false } },
           y: {
             grid: { color: "#E2E8F0" },
-            ticks: { callback: v => `${v < 0 ? "-" : ""}¥${Math.abs(v).toLocaleString()}M` }
+            ticks: { callback: v => `${v < 0 ? "-" : ""}$${Math.abs(v).toLocaleString()}M` }
           }
         }
       }
     });
   }
 
-  // Chart C: Forensic Tangible Book Value Stress-Test Ladder (USD / ADS)
+  // Chart C: Tangible Book Value Stress Ladder ($ / ADS)
   const tbvCtx = document.getElementById("tbvWaterfallChart");
   if (tbvCtx) {
     const rows = window.LU_DATA.tbvLadder;
@@ -769,7 +712,7 @@ function initCharts() {
       data: {
         labels: rows.map(r => r.label.split("\n")),
         datasets: [{
-          label: "Value per ADS (USD @ 6.7045 FX)",
+          label: "Value per ADS (USD)",
           data: rows.map(r => r.usdAds),
           backgroundColor: rows.map(r => r.color),
           borderRadius: 6
@@ -784,7 +727,7 @@ function initCharts() {
             callbacks: {
               label: ctx => {
                 const r = rows[ctx.dataIndex];
-                return `$${r.usdAds.toFixed(2)}/ADS (¥${r.rmbB.toFixed(2)}B | ${(r.usdAds / window.LU_DATA.meta.priceUsd).toFixed(1)}x stock price)`;
+                return `$${r.usdAds.toFixed(2)}/ADS ($${r.usdB.toFixed(2)}B | ${(r.usdAds / window.LU_DATA.meta.priceUsd).toFixed(1)}x stock price)`;
               }
             }
           }
@@ -797,7 +740,7 @@ function initCharts() {
     });
   }
 
-  // Chart D: IFRS 9 Coverage Ratio Surge (FY23 - Jun 30, 2026)
+  // Chart D: IFRS 9 Coverage Ratio Progression (%)
   const ifrsCtx = document.getElementById("ifrsChart");
   if (ifrsCtx) {
     const d = window.LU_DATA.ifrsCoverage;
@@ -807,7 +750,7 @@ function initCharts() {
         labels: d.labels.map(s => s.split("\n")),
         datasets: [
           {
-            label: "On-BS Loans Blended ECL Coverage (%)",
+            label: "On-BS Loans ECL Coverage (%)",
             data: d.onBsBlended,
             borderColor: "#1D4ED8",
             backgroundColor: "rgba(29,78,216,0.08)",
@@ -817,7 +760,7 @@ function initCharts() {
             tension: 0.2
           },
           {
-            label: "Off-BS Guarantee Reserve Coverage (%)",
+            label: "Off-BS Guarantee Coverage (%)",
             data: d.offBsGuar,
             borderColor: "#047857",
             borderWidth: 2.5,
@@ -825,7 +768,7 @@ function initCharts() {
             tension: 0.2
           },
           {
-            label: "On-BS Stage 2 Coverage (Right Axis, %)",
+            label: "Stage 2 Coverage (Right Axis, %)",
             data: d.stage2OnBs,
             yAxisID: "y1",
             borderColor: "#D97706",
@@ -853,7 +796,7 @@ function initCharts() {
     });
   }
 
-  // Chart E: 2031 Scenario Proceeds on $10,000 Invested at Current Price (Dynamically Computed)
+  // Chart E: 2031 Scenario Proceeds on $10,000 Invested
   const pCtx = document.getElementById("payoffChart");
   if (pCtx) {
     const m = window.LU_DATA.meta;
@@ -876,14 +819,14 @@ function initCharts() {
       type: "bar",
       data: {
         labels: [
-          ["Distressed Lowball", `(Yr 5, ${Math.round(w.downside * 100)}%)`],
-          ["Bear", `(Yr 5, ${Math.round(w.bear * 100)}%)`],
-          ["Expected MOIC", "(4-State Wtd)"],
-          ["Base", `(Yr 5, ${Math.round(w.base * 100)}%)`],
-          ["Bull", `(Yr 5, ${Math.round(w.bull * 100)}%)`]
+          ["Distressed", `(${Math.round(w.downside * 100)}%)`],
+          ["Bear", `(${Math.round(w.bear * 100)}%)`],
+          ["Expected", "(Weighted)"],
+          ["Base", `(${Math.round(w.base * 100)}%)`],
+          ["Bull", `(${Math.round(w.bull * 100)}%)`]
         ],
         datasets: [{
-          label: `Cumulative USD Proceeds on $10,000 Invested at $${m.priceUsd.toFixed(2)}`,
+          label: `2031 Proceeds on $10,000 at $${m.priceUsd.toFixed(2)}`,
           data: vals,
           backgroundColor: ["#B91C1C", "#475569", "#4338CA", "#1D4ED8", "#047857"],
           borderRadius: 6
@@ -908,7 +851,7 @@ function initCharts() {
     });
   }
 
-  // Chart F: Q3 2026 Liquidity / Cost of Funds Divergence (Q2 vs Q3 + 3.0% China 1Y LPR Benchmark)
+  // Chart F: Q3 2026 Cost of Funds Divergence (%)
   const fCtx = document.getElementById("fundingDivergenceChart");
   if (fCtx && window.LU_DATA.fundingDivergence) {
     const fd = window.LU_DATA.fundingDivergence;
@@ -933,7 +876,7 @@ function initCharts() {
             order: 2
           },
           {
-            label: "China 1-Yr LPR Benchmark (3.00%)",
+            label: "China 1-Yr LPR (3.00%)",
             data: rows.map(() => fd.chinaLpr1Y),
             type: "line",
             borderColor: "#0F172A",
@@ -971,7 +914,7 @@ function initCharts() {
     });
   }
 
-  // Chart G: 4-Column Normalized 2029E-2030E Core Operating Net Take Rate vs Q3 2026 Stress (% of Avg Loan Balance)
+  // Chart G: Mature 2031E Net Take Rate vs Q3 2026 Stress (%)
   const trCtx = document.getElementById("takeRateChart");
   if (trCtx && window.LU_DATA.unitEconomics4Col) {
     const ue = window.LU_DATA.unitEconomics4Col;
@@ -989,14 +932,14 @@ function initCharts() {
             order: 2
           },
           {
-            label: "Norm. 2029E–30E Net Take Rate (%)",
+            label: "Mature 2031E Net Take Rate (%)",
             data: cols.map(c => c.coreNetTake),
             backgroundColor: ["#1D4ED8", "#047857", "#D97706", "#B91C1C"],
             borderRadius: 5,
             order: 2
           },
           {
-            label: "Abandoned QFIN 3.0% Target",
+            label: "Former QFIN 3.0% Target",
             data: cols.map(() => ue.abandonedQfinTarget),
             type: "line",
             borderColor: "#475569",
@@ -1036,26 +979,27 @@ function initCharts() {
   }
 }
 
-/* 6. Live Interactive 2031 Dual-Engine & TBV Stress-Test Valuation Sandbox */
+/* 6. Live Interactive 2031 USD Valuation Sandbox */
 function initValuationSandbox() {
   const sl = {
     pacfCagr: document.getElementById("slPacfCagr"),
     pacfRoa: document.getElementById("slPacfRoa"),
     sboLoss: document.getElementById("slSboLoss"),
-    tbvHaircutB: document.getElementById("slHaircut"),
+    tbvHaircutUsdB: document.getElementById("slHaircut"),
     payout: document.getElementById("slPayout"),
     exitPtbv: document.getElementById("slMult"),
     downsideProb: document.getElementById("slDownside")
   };
   if (!sl.pacfCagr || !window.LU_DATA) return;
 
+  const fx = window.LU_DATA.meta.fxUsdCny;
   let currentPresetKey = "base";
   const scenCards = document.querySelectorAll(".scen-card[data-preset]");
   const resetBtn = document.getElementById("resetSandbox");
   const noteEl = document.getElementById("sandboxPresetNote");
 
-  function closeEq(a, b) {
-    return Math.abs(a - b) < 1e-6;
+  function closeEq(a, b, tol = 1e-6) {
+    return Math.abs(a - b) <= tol;
   }
 
   function applyPreset(key) {
@@ -1065,7 +1009,7 @@ function initValuationSandbox() {
     sl.pacfCagr.value = p.pacfCagr;
     sl.pacfRoa.value = p.pacfRoa;
     sl.sboLoss.value = p.sboLoss;
-    sl.tbvHaircutB.value = p.tbvHaircutB;
+    sl.tbvHaircutUsdB.value = (p.tbvHaircutB / fx).toFixed(2);
     sl.payout.value = p.payout;
     sl.exitPtbv.value = p.exitPtbv;
     sl.downsideProb.value = p.downsideProb;
@@ -1078,7 +1022,7 @@ function initValuationSandbox() {
     const pacfCagrVal = parseFloat(sl.pacfCagr.value);
     const pacfRoaVal = parseFloat(sl.pacfRoa.value);
     const sboLossVal = parseFloat(sl.sboLoss.value);
-    const haircutVal = parseFloat(sl.tbvHaircutB.value);
+    const haircutUsdVal = parseFloat(sl.tbvHaircutUsdB.value);
     const payoutVal = parseFloat(sl.payout.value);
     const multVal = parseFloat(sl.exitPtbv.value);
     const downVal = parseFloat(sl.downsideProb.value);
@@ -1087,15 +1031,16 @@ function initValuationSandbox() {
     const usePacfGs = ref && closeEq(pacfCagrVal, ref.pacfCagr);
     const usePacfRoas = ref && closeEq(pacfRoaVal, ref.pacfRoa);
     const useSboLosses = ref && closeEq(sboLossVal, ref.sboLoss);
+    const useExactHaircut = ref && closeEq(haircutUsdVal, ref.tbvHaircutB / fx, 0.015);
     const exactPresetMatch = ref && usePacfGs && usePacfRoas && useSboLosses &&
-      closeEq(haircutVal, ref.tbvHaircutB) && closeEq(payoutVal, ref.payout) &&
+      useExactHaircut && closeEq(payoutVal, ref.payout) &&
       closeEq(multVal, ref.exitPtbv) && closeEq(downVal, ref.downsideProb);
 
     scenCards.forEach(c => c.classList.toggle("selected", exactPresetMatch && c.dataset.preset === currentPresetKey));
     if (noteEl && ref) {
       noteEl.textContent = exactPresetMatch
         ? `${ref.label}: ${ref.note}`
-        : `Custom Scenario (retains ${ref.label} SBO balance, take-rate, OpEx, severance & corporate drag paths) — returning sliders to preset values restores exact preset paths.`;
+        : `Custom scenario based on ${ref.label} cost, runoff, and severance assumptions.`;
     }
 
     const shiftedPacfGs = ref && ref.pacfGs
@@ -1112,7 +1057,7 @@ function initValuationSandbox() {
       pacfCagr: pacfCagrVal,
       pacfRoa: pacfRoaVal,
       sboLoss: sboLossVal,
-      tbvHaircutB: haircutVal,
+      tbvHaircutB: useExactHaircut ? ref.tbvHaircutB : haircutUsdVal * fx,
       payout: payoutVal,
       exitPtbv: multVal,
       downsideProb: downVal,
@@ -1129,7 +1074,7 @@ function initValuationSandbox() {
     document.getElementById("valPacfCagr").textContent = `${params.pacfCagr.toFixed(1)}%`;
     document.getElementById("valPacfRoa").textContent = `${params.pacfRoa.toFixed(2)}%`;
     document.getElementById("valSboLoss").textContent = `${params.sboLoss.toFixed(1)}%`;
-    document.getElementById("valHaircut").textContent = `¥${params.tbvHaircutB.toFixed(1)}B`;
+    document.getElementById("valHaircut").textContent = `$${haircutUsdVal.toFixed(2)}B`;
     document.getElementById("valPayout").textContent = `${params.payout.toFixed(0)}%`;
     document.getElementById("valMult").textContent = `${params.exitPtbv.toFixed(2)}x`;
     document.getElementById("valDownside").textContent = `${params.downsideProb.toFixed(0)}%`;
@@ -1142,8 +1087,9 @@ function initValuationSandbox() {
 
     document.getElementById("outDivs").textContent = `+$${res.cumDivsUsd.toFixed(2)} / ADS`;
     document.getElementById("outMoic").textContent = `${res.moic.toFixed(2)}x ($${Math.round(res.moic * 10000).toLocaleString()})`;
-    document.getElementById("outTbv").textContent = `$${res.y5TbvUsd.toFixed(2)} / ADS (¥${(res.y5TbvRmb / 1000).toFixed(1)}B)`;
-    document.getElementById("outNi").textContent = `¥${res.y5NiRmb.toFixed(0)}M (${res.y5Roe.toFixed(1)}% ROE)`;
+    document.getElementById("outTbv").textContent = `$${res.y5TbvUsd.toFixed(2)} / ADS ($${(res.y5TbvRmb / fx / 1000).toFixed(2)}B)`;
+    const niUsdM = Math.round(res.y5NiRmb / fx);
+    document.getElementById("outNi").textContent = `${niUsdM < 0 ? "-" : ""}$${Math.abs(niUsdM).toLocaleString()}M (${res.y5Roe.toFixed(1)}% ROE)`;
     document.getElementById("outPe").textContent = Number.isFinite(res.impliedPe) ? `${res.impliedPe.toFixed(1)}x P/E` : "N/M (Loss)";
     document.getElementById("outCar").textContent = `${res.y5PacfCar.toFixed(1)}% (min 10.5%)`;
 

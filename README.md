@@ -1,27 +1,33 @@
-# Lufax Holding Ltd (NYSE: LU / HKEX: 6623) — Forensic TBV Stress Test, IFRS 9 Audit & 2031 Post-Pivot Valuation Dossier
+# Lufax Holding Ltd (NYSE: LU / HKEX: 6623) — Investment Thesis & 2031 Valuation
 
-**Created by:** Achilles  
-**Live Site (GitHub Pages):** https://indiefunda.github.io/LU_Investment_Repo/
+**Author:** Achilles | **Updated:** December 30, 2026 | **FX:** All figures in USD at **6.67 CNY/USD**  
+**Live Interactive Site:** https://indiefunda.github.io/LU_Investment_Repo/
 
-Fundamental and forensic equity research website and downloadable dossier for **Lufax Holding Ltd (NYSE: LU / HKEX: 6623)**, updated on **December 30, 2026 (Round 7.1 — Operational Audit & OpEx Lean-Down Recalibration)** to incorporate the **December 22, 2026 EGM Poll Results 6-K** (all 4 Ping An 2027–2028 CCT renewals approved at `94.81%` For; HQ relocated to Ping An Zhangjiang Workplace) and the **December 29, 2026 Profit Warning & Strategic Business Adjustment 6-K** (Q4 net loss RMB `14.8B–17.5B`, clearing `~RMB 9.5B` Goodwill/Intangibles and `~RMB 5.5B` DTA alongside a `-RMB 0.8B to -1.5B` after-recurring-tax Q4 operating loss, while formally exiting unprofitable SBO regions/segments and reallocating capital to PACF):
+Concise equity research site and downloadable dossier examining **Lufax Holding Ltd ($7.22/ADS, $625.8M market cap)** after its December 29, 2026 balance-sheet reset ($2.42B Q4 net loss) and strategic exit from unprofitable small-business (SBO) regions into its 70%-owned nationally licensed consumer lender, **Ping An Consumer Finance (PACF)**.
 
-- **Post-Dec-29 Dual-Engine Pivot & Pure Operational OpEx Audit (FY2023–FY2025 20-F, H1 2026 Interim, Q3 2026 6-K & Dec 22/29 6-Ks):** Separates Lufax's accelerated SBO/Rongyi exit (`76.9% → 67.6% → 57.8%` of outstanding loans; `55.2% → 44.1% → 33.1%` of new originations; modeled down to `~RMB 29.7B` / `16%` of book by 2031E) from its 70%-owned nationally licensed Consumer Finance crown jewel (**Ping An Consumer Finance / PACF**, `+25.2%` YoY Q3 originations, `1.3%` NPL, `14.1%` CAR, `17.8%` FY25 ROE, projected to reach `84%` of loans by 2031E) and HKMA-licensed **Ping An Digital Bank (PAOB)**. Models realistic **2027E OpEx lag (`6.5%` / `¥4,869M`) + front-loaded `¥700M` PRC `N+1` cash severance** followed by **`-¥3.8B+` recurring SBO RMB OpEx savings** (`3.5%` / `¥1,041M` by 2030–31E)—while grounding the Zhangjiang HQ move against audited 20-F Note 26 leases (`¥292M` FY25 total Group lease outflows across 404 offices; `-41.5%` Ping An leasing cap cut; `~¥10M–25M/yr` direct HQ savings vs. `¥6.47B` payroll lever).
-- **Cleaner Post-Write-Down Tangible Book Value (TBV) Stress Test:** Audits why LU trades at `0.068x` YE26E Pro-Forma Owners' Equity / `0.069x` YE26E Standard TBV (`$7.22/ADS` verified Dec 28, 2026 NYSE close; `$625.8M` market cap vs. `$105.54` YE26E reported book and `$104.58` YE26E Standard TBV)—covering the trapped-capital guarantee liquid-asset floor (`72.5%` vs. `70.0%`), China's 1% loan-provision CIT deduction cap, the completed Dec 29 goodwill/DTA kitchen-sink reset (leaving just `¥0.56B` intangibles and `¥2.10B` DTA), RMB `7.78B` past-due Level 3 FVTPL face value, and Ping An's `66.85%` control (with conditional **SFC Takeovers Code Rule 2.10** Scheme blocking math at `$7.22`: `2.63% / ~$16.5M` if Tun Kung is ruled acting in concert vs. `3.315% / ~$20.7M` if not; noting Tun Kung did not abstain at the Dec 22 EGM under HKEX Ch. 14A)—plus an illustrative **`$69.52/ADS`** severe stress-case accounting TBV (`9.6x` market price, explicitly distinguished from an enforceable liquidation floor).
-- **Accelerated SBO Exit & IFRS 9 Provisioning Audit:** Effective-tenor indicators (`21.61 mo` unsecured / `17.01 mo` secured off-BS loans), the **FY2025 1+ DPD SICR policy tightening**, complete Stage 1/2/3 gross & ECL roll-forwards (`10.51%` on-BS / `9.24%` off-BS; `80-DPD` cash indemnity payouts), H1 provision-to-net-write-offs ratio (`115.5%`), and zero modeled IFRS 9 reserve-release windfalls (kept strictly as an unmodeled cushion).
-- **Interactive 32-Entry China Regulatory Explorer, Q3 2026 Liquidity Divergence Visual & 4-Column Normalized Mature 2031E Unit-Economics Framework (7 Interactive Charts):** Source-linked database with verified statutory citations (`NFRA Order [2024] No. 4`, `NFRA 金规〔2025〕9号`, `NFRA 金规〔2024〕26号`, `State Council Decree No. 683` & 2018 Asset Proportion Measures, 2025–2026 collection rules); **Chart F** shows Lufax as the only peer among `LU / QFIN / FINV` reporting falling funding costs in Q3 2026 (`3.6%` SBO `-80 bps` YoY; est. PACF cost of debt `~2.45%→~2.40%` vs. `3.00%` 1Y LPR, cross-checked against PACF's `2.20%–3.08%` / `2.50%` Nov 27 EGM shareholder-deposit rate); **Chart G & 4-column unit economics** compare `Lufax Shrunk Core SBO (+1.88% on 3.50% lean OpEx)`, `Lufax PACF (+2.00% standalone / +1.60% owner)`, `QFIN (+1.42%)`, and `FINV China (+1.68%)`.
-- **Interactive 4-State, 5-Year (2031) Post-Pivot Valuation Sandbox:** Priced at the verified **Dec 28, 2026 NYSE close (`$7.22/ADS`)** under consistent **ordinary statutory 10% PRC dividend withholding** and a strict **recurring cash dividend gate** (holding Base dividends at `$0.00` in both 2027E and 2028E while PACF retains 100% of earnings), realistic 2027E OpEx lag + explicit cash severance (`¥700M` Base), 7 live sliders, `5×3` sensitivity matrix (`0.00x / 0.07x / 0.20x / 0.35x / 0.50x`), and **25% Distressed Lowball** weight (`25/25/35/15`):
-  - **Base Case (35%):** **`$34.94/ADS`** (`+$4.43` net divs) | **`+41.7%` 5-Yr USD IRR** (`5.45x` MOIC) at `0.35x` 2031E TBV (`6.3x` P/E, `5.6%` ROE)
-  - **Bear (25%) / Bull (15%) / Distressed Lowball (25%):** **`$16.06 (+18.5%)`** / **`$54.08 (+58.6%)`** / **`$8.47 (+3.3%)`**
-  - **4-State Weighted Metrics:** **Average Scenario IRR `+28.8%`** | **Expected-CF IRR `+33.7%`** | **Expected MOIC `4.11x` (`+32.7%` ann. MOIC)**
-- **Unweighted Normalized Credit-Cycle & Remaining-DTA Sensitivity (`#triangulation`, excluded from 4-state weights):** Adds `+60 bps` through-cycle credit stress to both engines (`SBO 7.10%` on `3.50%` lean OpEx / `PACF 6.83%`) inside one linked Gordon Growth framework (`14%` CoE, `1%` g): **Normalized Credit-Cycle = `$27.47/ADS`** (`+34.8%` IRR, `4.73%` ROTCE); **Remaining-DTA Write-down (wiping final ¥2.10B DTA to `$94.94` Hard TBV) = `$27.45/ADS`** (`+34.7%` IRR, `4.81%` ROTCE) — only `-$0.02/ADS` apart, confirming the remaining DTA overhang is now negligible.
-- **Synchronized Complete Markdown Dossier** ([`lufax-lu-2031-complete-dossier.md`](./lufax-lu-2031-complete-dossier.md)), **Internal QA & External Review Merge Log** ([`review/qa_and_external_review_log.md`](./review/qa_and_external_review_log.md)), and **Internal Model & Regression QA Suite** ([`review/verify_site.mjs`](./review/verify_site.mjs)).
+## Key Findings
 
-## Reproducible Internal QA & Regression Checks
+- **Deep Discount to Post-Reset Book:** Lufax trades at **0.069x YE26E tangible book ($105.12/ADS; $9.11B)** — less than the **$854M** book value of its 70% PACF stake alone (17.8% FY25 ROE, 1.3% NPL, 14.1% CAR).
+- **IFRS 9 Reserves Cushion 2027 Runoff:** With **$1.84B** (13.5% coverage) already reserved against YE26E SBO ($13.61B), shrinking SBO -35% in 2027 absorbs **$776M** of existing reserves mechanically. A **9.5%** 2027E P&L charge still covers **16.4% net cash charge-offs** while keeping ending coverage at **12.0%**.
+- **Leaner Operating Model:** Moving Shanghai HQ to Zhangjiang saves ~$3M/yr (total FY25 rent across 404 offices was $44M); payroll ($970M in FY25) drives >90% of future savings, cutting SBO OpEx from $730M (2027E) to $156M (2031E) after $105M severance.
+- **Licensed CFC Funding Edge:** In Q3 2026, Lufax was the only major peer reporting falling funding costs (SBO 3.6%, PACF est. 2.4% debt cost), while unlicensed peers QFIN (+15 bps) and FINV China (+60 bps to 4.3%) paid up.
 
-Run the internal valuation, WHT, citation, monotonicity, and cross-file sync test suite locally (LF line endings enforced via `.gitattributes`):
+## 2031 Valuation Summary ($7.22 Entry, Ordinary 10% WHT)
+
+| Scenario | Weight | 2031 Price | Cum. Divs | MOIC | 5-Yr IRR |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Distressed Lowball | 25% | **$8.64** | $0.00 | 1.20x | +3.7% |
+| Bear Case | 25% | **$17.53** | +$0.88 | 2.55x | +20.7% |
+| **Base Case** | **35%** | **$37.28** | **+$5.43** | **5.92x** | **+45.2%** |
+| Bull Case | 15% | **$57.58** | +$10.68 | 9.45x | +62.0% |
+| **Expected (Weighted)** | **100%** | — | — | **4.43x** | **+36.3%** |
+
+Full dossier: [`lufax-lu-2031-complete-dossier.md`](./lufax-lu-2031-complete-dossier.md).
+
+## Verification
 
 ```bash
 node review/verify_site.mjs
 ```
 
-> **Disclaimer:** Created strictly for informational and educational purposes. Not financial, investment, legal, or tax advice.
+> Informational and educational research only — not investment, legal, or tax advice.
