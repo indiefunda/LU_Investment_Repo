@@ -140,21 +140,21 @@ window.LU_DATA = {
     ]
   },
 
-  /* 4-Column Normalized 2029E-2030E Unit Economics & Net Take Rate Comparison (Analyst Framework, % of Avg Loan Balance, Ann.) */
+  /* 4-Column Normalized Mature Unit Economics & Net Take Rate Comparison (Analyst Framework, % of Avg Loan Balance, Ann.) */
   unitEconomics4Col: {
     abandonedQfinTarget: 3.00,
     columns: [
       {
         id: "lu_sbo",
-        label: "Lufax Shrunk SBO\n(Core 2030E)",
+        label: "Lufax Shrunk SBO\n(Core 2031E Mature)",
         apr: 19.00, vatAndPrepay: -2.05, funding: -3.40, acqAnd3p: -1.05,
-        grossTake: 12.50, opex: -3.80, ppop: 8.70, creditLoss: -6.50,
-        pbt: 2.20, tax: -0.55, coreNetTake: 1.65, treasuryUplift: 0.00, allInNetTake: 1.65,
+        grossTake: 12.50, opex: -3.50, ppop: 9.00, creditLoss: -6.50,
+        pbt: 2.50, tax: -0.62, coreNetTake: 1.88, treasuryUplift: 0.00, allInNetTake: 1.88,
         q3StressNetTake: -4.92
       },
       {
         id: "lu_pacf",
-        label: "Lufax PACF (CFC)\n(Norm. 2030E, 100%)",
+        label: "Lufax PACF (CFC)\n(Norm. 2031E, 100%)",
         apr: 16.40, vatAndPrepay: -1.35, funding: -2.05, acqAnd3p: -1.40,
         grossTake: 11.60, opex: -2.70, ppop: 8.90, creditLoss: -6.23,
         pbt: 2.67, tax: -0.67, coreNetTake: 2.00, treasuryUplift: 0.20, allInNetTake: 1.60, // Owner basis: 70%*2.00% + 0.20% servicing = 1.60%
@@ -179,7 +179,7 @@ window.LU_DATA = {
     ]
   },
 
-  /* Round 7 — unweighted, separate from stateWeights / expected-return calculations.
+  /* Round 7.1 — unweighted, separate from stateWeights / expected-return calculations.
      Credit costs are defined add-ons to the Pivot Base normalized loss rates (+60 bps each).
      Anchored to Post-Dec-29 YE26E Standard TBV ($104.58) & Hard TBV ($94.94). */
   normalizedTriangulation: {
@@ -203,8 +203,8 @@ window.LU_DATA = {
     }
   },
 
-  /* 2031 Dual-Engine Presets (Round 7 — $7.22 Dec 28 Close, Post-Dec-29 Profit Warning YE26E TBV ¥60.77B,
-     Explicit SBO Scale-Down & 2027E Cash Severance, Ordinary 10% WHT, Recurring Cash Dividend Gate) */
+  /* 2031 Dual-Engine Presets (Round 7.1 — $7.22 Dec 28 Close, Post-Dec-29 Profit Warning YE26E TBV ¥60.77B,
+     Realistic 2027E OpEx Lag + Forward Lean-Down, Front-Loaded Severance, Strict 5-Yr Monotonicity) */
   presets: {
     downside: {
       label: "Distressed Lowball (Painful Exit, Rising Losses, 0.15x Exit)",
@@ -215,15 +215,15 @@ window.LU_DATA = {
       payout: 0,
       exitPtbv: 0.15,
       downsideProb: 25,
-      severanceRmb: 1500.0,
+      severanceRmb: 1400.0,
       pacfGs: [0.00, 0.00, 0.00, 0.00, 0.00],
       sboGs: [-0.40, -0.35, -0.25, -0.15, -0.10],
       sboTakes: [0.136, 0.130, 0.125, 0.120, 0.120],
-      sboOpexs: [0.065, 0.060, 0.055, 0.050, 0.050],
-      sboLosses: [0.145, 0.150, 0.155, 0.160, 0.160],
+      sboOpexs: [0.072, 0.065, 0.058, 0.052, 0.050],
+      sboLosses: [0.150, 0.152, 0.155, 0.158, 0.160],
       pacfRoas: [0.010, 0.010, 0.010, 0.010, 0.010],
       corpDrags: [-409.4, -350.0, -250.0, -200.0, -150.0],
-      note: "Distressed Lowball (25% stress weight): RMB 12.5B Day-1 TBV haircut on top of Q4's ¥9.5B GW & ¥5.5B DTA write-downs (100% remaining DTA + 100% PD FVTPL + ¥6.9B L3/credit reserve) plus ¥1.5B 2027E severance. PACF flat at 1.0% RoAL; SBO runoff losses worsen 14.5%→16.0%; $0 dividends; 0.15x exit on 2031E TBV."
+      note: "Distressed Lowball (25% stress weight): RMB 12.5B Day-1 TBV haircut on top of Q4's ¥9.5B GW & ¥5.5B DTA write-downs + ¥1.4B 2027E severance. Sticky 7.2%→5.0% SBO OpEx; PACF flat at 1.0% RoAL; SBO runoff losses worsen 15.0%→16.0%; $0 dividends; 0.15x exit on 2031E TBV."
     },
     bear: {
       label: "Bear (Painful SBO Wind-Down & PACF Slowdown)",
@@ -234,18 +234,18 @@ window.LU_DATA = {
       payout: 20,
       exitPtbv: 0.20,
       downsideProb: 25,
-      severanceRmb: 1200.0,
+      severanceRmb: 1100.0,
       pacfGs: [0.10, 0.10, 0.10, 0.10, 0.10],
       sboGs: [-0.38, -0.35, -0.30, -0.25, -0.20],
       sboTakes: [0.138, 0.132, 0.128, 0.125, 0.125],
-      sboOpexs: [0.060, 0.055, 0.050, 0.048, 0.045],
-      sboLosses: [0.150, 0.135, 0.115, 0.095, 0.085],
+      sboOpexs: [0.068, 0.055, 0.048, 0.044, 0.042],
+      sboLosses: [0.145, 0.130, 0.110, 0.095, 0.085],
       pacfRoas: [0.0125, 0.0145, 0.0160, 0.0160, 0.0160],
       corpDrags: [-409.4, -350.0, -250.0, -200.0, -150.0],
-      note: "Bear Case (25% weight): RMB 9.1B Day-1 haircut (100% remaining DTA ¥2.1B + 100% PD FVTPL ¥3.5B + ¥3.5B SBO runoff shock) + ¥1.2B 2027E severance. SBO shrinks to ¥15.4B and loses money through 2031E; PACF slows to 10% CAGR (¥118.7B) at 1.60% RoAL; Gordon-disciplined 0.20x TBV exit (5.7x P/E)."
+      note: "Bear Case (25% weight): RMB 9.1B Day-1 haircut + ¥1.1B 2027E severance; SBO OpEx lags at 6.8% in 2027E before easing to 4.2% as SBO winds down to ¥15.4B (losses 14.5%→8.5%); PACF slows to 10% CAGR (¥118.7B) at 1.60% RoAL; 0.20x TBV exit (5.6x P/E)."
     },
     base: {
-      label: "Base (Dec 29 Pivot: Shrunk Core SBO + PACF Reallocation)",
+      label: "Base (Dec 29 Pivot: Lean Core SBO + PACF Reallocation)",
       pacfCagr: 16.0,
       pacfRoa: 2.00,
       sboLoss: 6.5,
@@ -253,18 +253,18 @@ window.LU_DATA = {
       payout: 35,
       exitPtbv: 0.35,
       downsideProb: 25,
-      severanceRmb: 800.0,
+      severanceRmb: 700.0,
       pacfGs: [0.17, 0.17, 0.16, 0.15, 0.15],
       sboGs: [-0.35, -0.30, -0.20, -0.10, 0.00],
       sboTakes: [0.138, 0.135, 0.130, 0.125, 0.125],
-      sboOpexs: [0.055, 0.048, 0.042, 0.038, 0.038],
+      sboOpexs: [0.065, 0.045, 0.038, 0.035, 0.035],
       sboLosses: [0.135, 0.105, 0.080, 0.068, 0.065],
       pacfRoas: [0.0155, 0.0180, 0.0200, 0.0200, 0.0200],
-      corpDrags: [-240.0, -240.0, -140.0, -80.0, -40.0],
-      note: "Pivot Base Case (35% weight): Starts from post-Q4 YE26E TBV (¥60.77B) less ¥4.5B Day-1 mark (100% PD FVTPL + ~half remaining DTA). 2027E absorbs -¥3,875M loss (13.5% SBO runoff losses, ¥800M cash severance, ¥341M CPN WHT); recurring cash gate keeps dividends at $0 through 2028E before resuming in 2029E. SBO shrinks to ¥29.7B tightened core while PACF scales to ¥154.8B (84% of book) at 2.00% RoAL; Gordon-disciplined 0.35x TBV exit (6.4x P/E)."
+      corpDrags: [-240.0, -210.0, -130.0, -80.0, -40.0],
+      note: "Pivot Base Case (35% weight): Starts from post-Q4 YE26E TBV (¥60.77B) less ¥4.5B Day-1 mark. 2027E absorbs -¥4,524M transition loss (6.5% lagged SBO OpEx = ¥4.87B, 13.5% runoff losses, ¥700M Q1–H1 27 severance, ¥341M CPN WHT); recurring cash gate holds dividends at $0 through 2028E. From 2028E–31E, branch/headcount exits drive lean SBO OpEx down to 3.5% (¥1.04B) while PACF scales to ¥154.8B (84% mix, 2.00% RoAL); 0.35x TBV exit (6.3x P/E)."
     },
     bull: {
-      label: "Bull (Clean Core Pivot & PACF Share Grab)",
+      label: "Bull (Clean Lean Pivot & PACF Share Grab)",
       pacfCagr: 19.0,
       pacfRoa: 2.45,
       sboLoss: 5.5,
@@ -272,15 +272,15 @@ window.LU_DATA = {
       payout: 45,
       exitPtbv: 0.50,
       downsideProb: 25,
-      severanceRmb: 600.0,
+      severanceRmb: 550.0,
       pacfGs: [0.20, 0.20, 0.19, 0.18, 0.18],
       sboGs: [-0.35, -0.25, -0.10, 0.00, 0.03],
       sboTakes: [0.138, 0.135, 0.130, 0.128, 0.128],
-      sboOpexs: [0.052, 0.045, 0.040, 0.038, 0.038],
+      sboOpexs: [0.060, 0.042, 0.036, 0.033, 0.033],
       sboLosses: [0.120, 0.085, 0.065, 0.058, 0.055],
       pacfRoas: [0.0190, 0.0220, 0.0245, 0.0245, 0.0245],
-      corpDrags: [-200.0, -180.0, -100.0, -50.0, -20.0],
-      note: "Bull Case (15% weight): RMB 3.5B Day-1 mark (100% PD FVTPL; remaining ¥2.1B DTA recovered) + ¥600M severance. Unprofitable SBO segments exit cleanly, leaving ¥41.0B prime core at 5.5% loss; PACF reallocates resources to 19% CAGR (¥175.8B) at 2.45% RoAL; Gordon-disciplined 0.50x TBV exit (6.9x P/E)."
+      corpDrags: [-200.0, -160.0, -90.0, -50.0, -20.0],
+      note: "Bull Case (15% weight): RMB 3.5B Day-1 mark + ¥550M severance. Unprofitable SBO exits cleanly (OpEx 6.0%→3.3%), leaving ¥41.0B prime core at 5.5% loss; PACF reaches ¥175.8B (19% CAGR, 2.45% RoAL); 0.50x TBV exit (6.7x P/E)."
     }
   },
 
@@ -316,7 +316,7 @@ window.LU_DATA = {
       impact: "mix", impactLabel: "Capital Anchor",
       rule: "Prudential Capital Adequacy (CAR ≥10.5%), Interbank Ceiling & Liquidity Ratios",
       summary: "Article 60(1)–(3) subjects licensed CFCs to commercial-bank-grade Basel III capital adequacy (min 10.5% CAR), interbank borrowing ≤100% of net capital, and liquidity ratio ≥50%.",
-      luDetail: "PACF reported 14.1% CAR as of June 30, 2026 (360 bps cushion above 10.5%) on an estimated ~RMB 8.0B equity (consolidated-NCI proxy RMB 8.04B at Jun 30 / RMB 8.18B at Sep 30; audited YE25 equity RMB 7.33B; 17.8% FY25 ROE). Retained earnings keep PACF self-funded at ≥13.0% CAR in our Base model while upstreaming surplus dividends to Lufax (70%) and Ping An (30% NCI).",
+      luDetail: "PACF reported 14.1% CAR as of June 30, 2026 (360 bps cushion above 10.5%) on an estimated ~RMB 8.0B equity (consolidated-NCI proxy RMB 8.04B at Jun 30 / RMB 8.18B at Sep 30; audited YE25 equity RMB 7.33B; 17.8% FY25 ROE). Retained earnings keep PACF self-funded at ≥12.9%–13.0% CAR (240+ bps above the 10.5% NFRA floor) in our Base model while upstreaming surplus dividends from 2029E onward to Lufax (70%) and Ping An (30% NCI).",
       players: ["Lufax / PACF (14.1% CAR)", "Under-Capitalized Tail CFCs (Growth Capped)"]
     },
     {

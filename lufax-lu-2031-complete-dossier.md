@@ -1,29 +1,29 @@
 # Lufax Holding Ltd (NYSE: LU / HKEX: 6623) — Complete Forensic Research & 2031 Valuation Dossier
-**Created by:** Achilles | **Updated:** December 30, 2026 (Round 7 — Post-Dec 22 EGM & Dec 29 Pivot) | **Reference Price:** $7.22/ADS (verified Dec 28, 2026 NYSE close) | **ADS Ratio:** 1 ADS = 20 Ordinary Shares (eff. Oct 23, 2026) | **FX Ref:** 6.7045 CNY/USD  
+**Created by:** Achilles | **Updated:** December 30, 2026 (Round 7.1 — Operational Audit & OpEx Lean-Down Recalibration) | **Reference Price:** $7.22/ADS (verified Dec 28, 2026 NYSE close) | **ADS Ratio:** 1 ADS = 20 Ordinary Shares (eff. Oct 23, 2026) | **FX Ref:** 6.7045 CNY/USD  
 **Live Site (GitHub Pages):** https://indiefunda.github.io/LU_Investment_Repo/
 
 > **Editorial Disclaimer:** This dossier was created by Achilles strictly for informational and educational purposes. The author is not a licensed financial advisor, and nothing in this document constitutes investment, tax, or legal advice, or a recommendation to buy or sell any security. Cross-border distressed financial equities carry severe risks, including permanent capital loss, governance/control risk, and credit tail events. Forward-looking projections, probabilities, and normalized margins are analyst assumptions—verify all primary filings independently.
 
 ---
 
-## Executive Snapshot (Post-Dec 22 EGM & Dec 29 Pivot)
+## Executive Snapshot (Post-Dec 22 EGM, Dec 29 Pivot & Round 7.1 Operational Audit)
 
 | Metric | Value | Source / Context |
 | :--- | :--- | :--- |
 | **Quoted Securities** | **NYSE: LU ($7.22/ADS)** / **HKEX: 6623** | Verified Dec 28, 2026 NYSE close. Effective Oct 23, 2026, ADS ratio changed from 1:2 to **1 ADS = 20 ordinary shares** (1-for-10 consolidation) |
 | **Issued & Outstanding Share Count** | **1,733.388M ordinary shares (86.669M ADSs)** | Confirmed Dec 22, 2026 EGM Poll 6-K (excl. 56,294,606 treasury shares); basic count (~0.56% YE25 options/PSUs noted in §6.4) |
 | **Market Capitalization** | **$625.8M** (RMB 4.20B) | $7.22 × 86.6694M ADSs |
-| **Dec 29 Profit Warning & Pivot (6-K)** | **Q4 Net Loss ¥14.8B–¥17.5B** (FY26 **-¥16.99B to -¥19.69B**) | Exact 3-part midpoint (-¥16.15B consol / -¥16.20B owners): **-¥9.5B** non-cash GW/Intang impairment (¥0 TBV impact), **-¥5.5B** non-cash DTA write-down, **-¥1.15B** Q4 operating loss. Board approved exiting unprofitable SBO regions/segments and reallocating capital to PACF |
+| **Dec 29 Profit Warning & Pivot (6-K)** | **Q4 Net Loss ¥14.8B–¥17.5B** (FY26 **-¥16.99B to -¥19.69B**) | Exact 3-part midpoint (-¥16.15B consol / -¥16.20B owners): **-¥9.5B** non-cash GW/Intang impairment (¥0 TBV impact), **-¥5.5B** non-cash DTA write-down, **-¥1.15B** Q4 operating loss *(after recurring entity-level CIT → ~-¥600M to -¥1,300M pre-tax vs. Q3 -¥721M)*. Board approved exiting unprofitable SBO regions/segments and reallocating capital to PACF |
 | **YE26E Pro-Forma Owners' Equity / Std TBV** | **RMB 61.33B ($105.54)** / **RMB 60.77B ($104.58)** | Post-Dec-29 midpoint bridge from Q3 2026 owners' equity (¥77.53B / $133.42); **0.068x P/B** / **0.069x P/TBV** (93.1% discount to cleaner post-write-down TBV) |
-| **Pivot Base Start / Hard TBV / Severe Stress** | **$96.83 / $94.94 / $69.52 per ADS** | Base start strips 100% Past-Due FVTPL (¥3.50B) + ~50% rem. DTA (¥1.00B). Hard TBV strips 100% rem. DTA (¥2.10B). Severe stress strips -10% SBO shock (¥9.08B), ¥1.2B severance & 10% stylized overlay (**9.6x** $7.22; *illustrative stress case, NOT a liquidation floor—see §2.2*) |
+| **Pivot Base Start / Hard TBV / Severe Stress** | **$96.83 / $94.94 / $69.52 per ADS** | Base start strips 100% Past-Due FVTPL (¥3.50B) + ~48% rem. DTA (¥1.00B). Hard TBV strips 100% rem. DTA (¥2.10B). Severe stress strips -10% SBO shock (¥9.08B), ¥1.2B severance & 10% stylized overlay (**9.6x** $7.22; *illustrative stress case, NOT a liquidation floor—see §2.2*) |
 | **Crown Jewel: Ping An Consumer Finance (PACF)** | **70% Lufax / 30% Ping An** (National CFC License) | RMB 70.5B loans (+19.8% YoY; ~¥73.7B YE26E), RMB 39.7B Q3 originations (+25.2% YoY, 68.1% of Lufax total), **1.3% NPL**, **14.1% CAR**, **RMB 1,198.3M FY25 net profit (17.8% ROE / 2.18% RoAL)**. Lufax's 70% share of PACF book equity (**~$849M** ex-Zhongshi proxy; **$854M** total-NCI proxy) is **1.36x** Lufax's entire **$626M** market cap |
-| **Accelerated SBO Exit & Runoff** | **RMB 96.6B (Sep 26) → ~¥90.8B (YE26E) → ~¥29.7B (2031E)** | SBO balance share already dropped `76.9% (YE24) → 67.6% (YE25) → 57.8% (Sep 26)`; new-loan share `55.2% → 44.1% → 33.1%` (9M 26). Dec 29 Pivot accelerates contraction (-35% in 2027E, -30% in 2028E) with explicit cash severance (¥800M Base) |
+| **Accelerated SBO Exit & OpEx Lean-Down** | **RMB 96.6B (Sep 26) → ~¥90.8B (YE26E) → ~¥29.7B (2031E)** | SBO balance share already dropped `76.9% (YE24) → 67.6% (YE25) → 57.8% (Sep 26)`; new-loan share `55.2% → 44.1% → 33.1%` (9M 26). Dec 29 Pivot front-loads **¥700M** cash severance & **6.5%** (¥4,869M) lag OpEx in 2027E before leaning down to **3.5%** (¥1,041M) by 2030–31E (**-¥3.8B+** recurring RMB SBO OpEx reduction) |
 | **IFRS 9 ECL Reserve Buffer (Jun 30, 2026)** | **RMB 17.10B** (**10.10%** blended coverage) | On-BS Loans **10.51%** (Stage 1: 5.20%, Stage 2: **80.11%**, Stage 3: **82.24%**); Off-BS Guarantees **9.24%** (Stage 2: **87.46%**; 80-DPD payout; Q3 guar liab ¥4.98B). FY2025 SICR tightened from >30 DPD to **1+ DPD** |
-| **Dec 22 EGM & Convertible Notes** | **All 4 CCTs Passed (94.81% For)**; **US$508.0M PAOH CPN** due Oct 8, 2027 | Independent shareholders approved 2027–28 Ping An CCTs (0.60% of total shares Against; Tun Kung did not abstain under HKEX Ch. 14A). An Ke's US$468.9M notes redeemed Oct 8, 2026; PAOH converts at **US$46.40/ADS** (6.4x stock price) |
+| **Dec 22 EGM & Convertible Notes** | **All 4 CCTs Passed (94.81% For)**; **US$508.0M PAOH CPN** due Oct 8, 2027 | Independent shareholders approved 2027–28 Ping An CCTs (0.60% of total shares Against; Tun Kung did not abstain under HKEX Ch. 14A). An Ke's US$468.9M notes redeemed Oct 8, 2026; PAOH converts at **US$46.40/ADS** (6.4x stock price; upfront US$29.38M extension fee booked Q4 2026; stated 0.7375% coupon unchanged) |
 | **Ping An Control & SFC Rule 2.10 Blocking Math** | **66.85% Ping An** *(+6.87% Tun Kung if ruled concert party = 73.72%)* | Under **SFC Takeovers Code Rule 2.10**, blocking a Scheme requires **2.63% (~$16.5M at $7.22)** *if* the SFC Executive rules Tun Kung in concert, or **3.315% (~$20.7M)** if not *(does not block NYSE delisting, board replacement, or $0 dividends)* |
-| **Base 2031 Target (35% Analyst Weight)** | **$35.13/ADS** (+$4.29 net divs) | **+41.7% 5-Yr USD IRR** (5.46x MOIC) at **0.35x** Stressed TBV (**6.4x P/E**, 5.5% ROE) under ordinary 10% WHT; absorbs **-¥3,875M** 2027E pivot loss & $0 divs in 2027–28 via recurring cash gate; PACF reaches **84%** of loans |
-| **4-State Return Metrics (Incl. 25% Distressed Lowball)** | **+28.8% Avg Scenario IRR** / **+33.6% Expected-CF IRR** / **4.11x Exp. MOIC (+32.7% ann.)** | Weights: **25% Downside / 25% Bear / 35% Base / 15% Bull**. Solver-derived **Distressed Lowball (25%)**: ¥12.5B extra Day-1 write-down + ¥1.5B severance, 0% PACF growth at 1.0% RoAL, SBO losses 14.5%→16.0%, $0 divs, 0.15x exit → **$8.79/ADS (+4.0% IRR)** |
-| **Unweighted Normalized Credit & Remaining-DTA Check** | **$26.57–$26.60/ADS** (linked sensitivity band) | Unweighted, *linked* Gordon check outside the 4-state weights (+60 bps credit cost in both engines → SBO 7.10% / PACF 6.83%): Credit-Cycle = **$26.60**; Full Remaining-DTA Write-down (wiping final ¥2.10B DTA) = **$26.57** (just -$0.02 gap). See §6.5. |
+| **Base 2031 Target (35% Analyst Weight)** | **$34.94/ADS** (+$4.43 net divs) | **+41.7% 5-Yr USD IRR** (5.45x MOIC) at **0.35x** Stressed TBV (**6.3x P/E**, 5.6% ROE) under ordinary 10% WHT; absorbs **-¥4,524M** 2027E lag+severance loss & $0 divs in 2027–28 via recurring cash gate; PACF reaches **84%** of loans |
+| **4-State Return Metrics (Incl. 25% Distressed Lowball)** | **+28.8% Avg Scenario IRR** / **+33.7% Expected-CF IRR** / **4.11x Exp. MOIC (+32.7% ann.)** | Weights: **25% Downside / 25% Bear / 35% Base / 15% Bull**. Solver-derived **Distressed Lowball (25%)**: ¥12.5B extra Day-1 write-down + ¥1.4B severance, 0% PACF growth at 1.0% RoAL, SBO losses 15.0%→16.0%, $0 divs, 0.15x exit → **$8.47/ADS (+3.3% IRR)** |
+| **Unweighted Normalized Credit & Remaining-DTA Check** | **$27.45–$27.47/ADS** (linked sensitivity band) | Unweighted, *linked* Gordon check outside the 4-state weights (+60 bps credit cost in both engines → SBO 7.10% w/ 3.50% lean OpEx / PACF 6.83%): Credit-Cycle = **$27.47**; Full Remaining-DTA Write-down (wiping final ¥2.10B DTA) = **$27.45** (just -$0.02 gap). See §6.5. |
 
 ---
 
@@ -33,13 +33,13 @@
 1. **Dec 22, 2026 EGM Poll Results & HQ Relocation (Form 6-K Exhibits 99.1–99.2):**
    - Independent shareholders approved all four 2027–2028 Ping An Continuing Connected Transaction renewals by **94.81% For** (~191.26M shares For vs. ~10.47M Against = just **0.60%** of total issued shares).
    - Confirmed share base: **1,733,388,038** issued ordinary shares (excl. 56,294,606 treasury shares). Ping An (`1,158,690,472` = 66.85%) abstained; `574,697,566` (33.15%) were eligible (35.1% turnout). Notably, employee vehicle **Tun Kung (6.87%) was NOT required to abstain under HKEX Chapter 14A** (note: Chapter 14A connected-party rules are distinct from SFC Takeovers Code Rule 2.10 concert-party determinations).
-   - Principal Shanghai headquarters relocated to Building 3, Ping An Zhangjiang Workplace, No. 1158 Shangfeng Road, Pudong.
+   - Principal Shanghai headquarters relocated from **18th Floor, No. 1333 Lujiazui Ring Road** to **Building 3, Ping An Zhangjiang Workplace, No. 1158 Shangfeng Road, Pudong**, consistent with the Nov 6, 2026 CCT 6-K cutting the Ping An Property Leasing Framework cap **-41.5%** (`RMB 432.6M → RMB 253.0M` for 2027; see §3.1 for audited lease-size reality).
 2. **Dec 29, 2026 Profit Warning & Strategic Business Adjustment (Form 6-K, HK date Dec 30):**
    - **Preliminary Q4 2026 Net Loss:** **RMB 14,800M–17,500M** (midpoint **-RMB 16,150M**), bringing FY2026 consolidated net loss to **RMB 16,988M–19,688M** (after 9M 2026 actual `-RMB 2,188M`; vs. FY25 `-RMB 1,712M`).
    - **Exact 3-Part Loss Breakdown:**
      - *(i) Non-Cash DTA Write-Down (IAS 12):* **RMB 5,000M–6,000M** (midpoint **RMB 5,500M**) out of RMB 7,605M Sep 30 DTA (~72% cleared). Signals RMB 20B–24B of previously forecast taxable profits are no longer "probable" under IAS 12—though unrecognized PRC tax losses remain legally usable within statutory carryforward windows if profits return.
      - *(ii) Non-Cash Goodwill & Intangibles Impairment (IAS 36):* **RMB 9,000M–10,000M** (midpoint **RMB 9,500M**), wiping out virtually all of Puhui's RMB 8,911M goodwill and RMB 801M trademarks (**RMB 0 impact on Standard TBV**, which already stripped RMB 10.06B; economically confirms a `≥RMB 13.5B–14.5B` drop in Puhui Value-in-Use relative to 20-F Note 27(c)).
-     - *(iii) Q4 Operating Loss:* **RMB 800M–1,500M** (midpoint **RMB 1,150M**, worse than Q3's `-RMB 721M` pre-tax loss) driven by elevated SBO credit impairments amid the post-Juzi collection shock and regional macro softness.
+     - *(iii) Q4 Operating Loss:* **RMB 800M–1,500M** (midpoint **RMB 1,150M**). Because `5.0 + 9.0 + 0.8 = 14.8` and `6.0 + 10.0 + 1.5 = 17.5` equal the exact Q4 Net Loss bounds, this `-RMB 0.8B to -1.5B` operating loss is **after recurring entity-level PRC CIT** (`~RMB 150M–250M/qtr` on profitable subsidiaries)—implying Q4 **pre-tax** operating loss of **`~-RMB 600M to -1,300M`** (`~-RMB 950M` midpoint vs. Q3 `-RMB 721M` pre-tax), driven by elevated SBO credit impairments amid the post-Juzi collection shock and regional macro softness.
    - **Board-Approved Business Adjustment (Advised by External International Consulting Firm):** Formally exits/scales down SBO lending in unprofitable or elevated-risk regions and segments, tightens admission standards on the surviving SBO core, executes organizational/headcount streamlining, and reallocates capital and group resources to **Ping An Consumer Finance (PACF)**. SBO had already declined from **76.9% (YE24) → 67.6% (YE25) → 57.8% (Sep 26)** of outstanding loans and **55.2% → 44.1% → 33.1% (9M 26)** of new originations.
 
 ### 1.2 Consolidated Financial Evolution (FY2023 Restated – Q4 2026E Midpoint, RMB Millions)
@@ -64,7 +64,7 @@
 | **PACF Consumer Finance Balance (RMB B)** | 37.1 | 50.1 | 59.6 | ~59.4 | 65.4 | **70.5** | +90.0% vs YE23 | **~73.7** |
 | **Total Risk-Bearing Share (%)** | 39.8% | 74.5% | 91.4% | ~92.5% | 93.2% | **95.8%** | ex-CF: 97.2% | ~96.5% |
 
-*Notes:* `*` FY2023 restated by EY in FY2025 20-F. `†` Q1 2026 P&L = H1 Interim minus Q2 6-K; Q1 balances estimated. `‡` FY26E Mid applies Dec 29 6-K midpoints (`-¥16,150M` Q4 net loss, incl. `-¥9,500M` GW/Intang, `-¥5,500M` DTA, `-¥1,150M` operating loss, `+¥50M` est. Q4 NCI profit). Per FY25 20-F Note 52 (F-130), PACF is **99.4% of NCI equity** (`¥2,197.6M / ¥2,210.9M` at YE25) and **93.1% of FY25 NCI profit** (`¥359.5M`; 10%-NCI Zhongshi Credit added `+¥28.8M` in FY25 vs. `-¥33.2M` in FY24).
+*Notes:* `*` FY2023 restated by EY in FY2025 20-F. `†` Q1 2026 P&L = H1 Interim minus Q2 6-K; Q1 balances estimated. `‡` FY26E Mid applies Dec 29 6-K midpoints (`-¥16,150M` Q4 net loss, incl. `-¥9,500M` GW/Intang, `-¥5,500M` DTA, `-¥1,150M` after-recurring-tax operating loss, `+¥50M` est. Q4 NCI profit). Per FY25 20-F Note 52 (F-130), PACF is **99.4% of NCI equity** (`¥2,197.6M / ¥2,210.9M` at YE25) and **93.1% of FY25 NCI profit** (`¥359.5M`; 10%-NCI Zhongshi Credit added `+¥28.8M` in FY25 vs. `-¥33.2M` in FY24).
 
 ### 1.3 Standalone Economics of Ping An Consumer Finance (20-F Item 3 fn 6 & Note 52)
 
@@ -78,11 +78,11 @@
 | **Outstanding Loan Balance / New Sales (RMB B)** | 37.1 / 71.2 | 50.1 / 95.5 | **59.6 / 119.7** | **70.5 (+19.8% YoY) / 105.9 (9M; Q3 ¥39.7B, +25.2%)** |
 | **NPL Ratio (91+ DPD & Restructured)** | 1.5% | 1.2% | **1.2%** | **1.3%** (Jun 26 CAR: **14.1%**) |
 
-*Q3 NCI Slump & Round 7 Calibration:* Consolidated NCI fell from ¥118.9M (Q2) to **¥41.4M (Q3)** (contaminated by 10%-NCI Zhongshi Credit) because PACF's APR dropped to **16.4%** (vs. 19.7% FY23 / 17.2% FY25 / 19.0% Q2 26) while a **+¥5.1B QoQ** loan surge triggered ~¥200–250M of upfront IFRS 9 Day-1 Stage 1 ECL (even as 91+ DPD NPL stayed flat at **1.3%**). To stay conservative post-Dec 29, Round 7 lowers PACF's steady-state Base RoAL by 20 bps from 2.20% to **2.00%** (starting at **1.55%** in 2027E): `16.40% APR − 1.35% VAT/prepay − 2.05% est. funding − 1.40% CAC = 11.60% gross take − 2.70% OpEx = 8.90% PPOP − 6.23% steady-state credit loss = 2.67% PBT − 0.67% tax = 2.00% standalone RoAL`, plus a stylized **20 bps** wholly-owned servicing margin (`1.60%` all-in owner take rate).
+*Q3 NCI Slump & Round 7.1 Calibration:* Consolidated NCI fell from ¥118.9M (Q2) to **¥41.4M (Q3)** (contaminated by 10%-NCI Zhongshi Credit) because PACF's APR dropped to **16.4%** (vs. 19.7% FY23 / 17.2% FY25 / 19.0% Q2 26) while a **+¥5.1B QoQ** loan surge triggered ~¥200–250M of upfront IFRS 9 Day-1 Stage 1 ECL (even as 91+ DPD NPL stayed flat at **1.3%**). To stay conservative post-Dec 29, Round 7.1 models PACF's steady-state Base RoAL at **2.00%** (starting at **1.55%** in 2027E): `16.40% APR − 1.35% VAT/prepay − 2.05% est. funding − 1.40% CAC = 11.60% gross take − 2.70% OpEx (analyst estimate; not separately filed by segment) = 8.90% PPOP − 6.23% steady-state credit loss = 2.67% PBT − 0.67% tax = 2.00% standalone RoAL`, plus a stylized **20 bps** wholly-owned servicing margin (`1.60%` all-in owner take rate).
 
 ### 1.4 Governance Reset & Workforce
 - **Board (Nov 6, 2026 6-K pp. 24, 32):** 6 directors — **5 INEDs (83%)** (Chairman Dicky Peter Yip, Audit Chair Ernest Ip, Internal Control Chair Siu Hong Cheng, Tina Lee, Wai Kin Chim) + CEO Xiang Ji (ex-McKinsey Asia Retail Banking Head). **Zero current Ping An Group employees sit on the Board** after all 3 Ping An NEDs resigned July 25, 2026 *(caveat: 3 INEDs retain historical/affiliate Ping An ties, 20-F pp. 170–172; CCO Xiaodi Wang concurrently holds roles at Ping An Asset Management)*.
-- **Workforce (Jun 30, 2026 H1 Interim p. 10):** **29,136 full-time staff** (-12.1% / -4,027 in 6 months from 33,163 at YE25), including **20,829** S&M (-13.6%) and **4,056** Post-Origination / Collection (-9.9% cut right before Q3's collection crisis). The Dec 29 Business Adjustment explicitly triggers a further wave of offline SBO headcount and branch reductions (modeled with **¥800M** Base / **¥1,200M** Bear / **¥1,500M** Downside cash severance in 2027E).
+- **Workforce & Front-Loaded Severance (20-F Note 10.1 & H1 2026 Interim p. 6, 10):** Full-time headcount fell **-24.8% in 2.5 years** (`38,725` YE23 → `33,163` YE25 → **`29,136`** Jun 30, 2026), including **20,829** S&M (-13.6% in H1 alone) and **4,056** Post-Origination / Collection (-9.9% cut right before Q3's collection crisis). H1 2026 S&M already absorbed initial dismissal payouts (*"compensation for the dismissal of low productivity direct sales employees"*, H1 p. 6), and Q3 G&A jumped `+¥212M` QoQ. Following the Dec 29 Board resolution (and PRC Labor Contract Law Art. 41's 30-day mass-layoff notice plus Art. 47 `N+1` severance on ~¥7.3k–10.2k/mo cash wages), Round 7.1 models **¥700M** Base / **¥1,100M** Bear / **¥1,400M** Downside / **¥550M** Bull of residual cash severance & lease-break charges in Q1–H1 2027, paired with realistic 2027E OpEx lag (`6.5%` / `¥4,869M`) before leaning down to `3.5%` (`¥1,041M`) by 2030–31E.
 
 ---
 
@@ -106,8 +106,8 @@
 | **Q3 2026 Reported Owners' Equity (Sep 30 Actual)** | — | **77,528.0** | **$11,563.6** | **$133.42** | **18.5x (0.054x)** |
 | Less: Dec 29 Midpoint Q4 Loss (¥9.5B GW/Int + ¥5.5B DTA + ¥1.2B Op/NCI) | (16,200.0) | **61,328.0** | **$9,147.3** | **$105.54** | **14.6x (0.068x P/B)** |
 | Less: Residual Goodwill & Intangibles (¥0.56B left post-Dec 29) | (560.0) | **60,768.0** | **$9,063.8** | **$104.58** | **14.5x (0.069x P/TBV)** |
-| Less: 100% Past-Due FVTPL (¥3.50B) + ~50% Rem. DTA (¥1.00B) *[Pivot Base Start]* | (4,500.0) | **56,268.0** | **$8,392.6** | **$96.83** | **13.4x (0.075x)** |
-| Less: Final 50% of Remaining YE26E DTA (¥1.10B) *[Hard TBV — 0% DTA]* | (1,102.9) | **55,165.1** | **$8,228.1** | **$94.94** | **13.1x (0.076x)** |
+| Less: 100% Past-Due FVTPL (¥3.50B) + ~48% Rem. DTA (¥1.00B) *[Pivot Base Start]* | (4,500.0) | **56,268.0** | **$8,392.6** | **$96.83** | **13.4x (0.075x)** |
+| Less: Remaining 52% of YE26E DTA (¥1.10B) *[Hard TBV — 0% DTA]* | (1,102.9) | **55,165.1** | **$8,228.1** | **$94.94** | **13.1x (0.076x)** |
 | Less: Extra -10% SBO Exit Shock (¥9.08B) + ¥1.20B Severance *[Pre-WHT Stress]* | (10,280.0) | **44,885.1** | **$6,694.8** | **$77.24** | **10.7x (0.093x)** |
 | **Less: 10% Stylized Repatriation Overlay *[Severe Stress Accounting TBV]*** | **(4,488.5)** | **40,396.6** | **$6,025.3** | **$69.52** | **9.6x (0.104x)** |
 
@@ -115,11 +115,25 @@
 
 ---
 
-## Part 3: Accelerated SBO Wind-Off & IFRS 9 Provisioning Forensic Audit
+## Part 3: Accelerated SBO Wind-Off, Operational OpEx Lean-Down & IFRS 9 Forensic Audit
 
-### 3.1 Dec 29 Accelerated SBO Exit vs. Cohort Tenors
+### 3.1 Pure Operational Pivot: Front-Loaded Severance, RMB OpEx Lean-Down & HQ Move Reality Check
 - **Audited Effective Tenor (20-F Item 4.B p. 94 & Item 5 p. 154):** Contractual tenor 35.4–35.8 months; **estimated effective tenor for off-BS loans = 21.61 months (unsecured) and 17.01 months (secured)**. Unsatisfied off-BS fee amortization (RMB 4,878M at YE25): 53.0% in 2026, 36.4% in 2027, and 10.6% in 2028.
-- **Why Dec 29 Changes the Trajectory:** Rather than waiting passively for a ~¥70B SBO rebound, management formally elected to exit loss-making SBO regions/segments and cut offline sales capacity. In our Round 7 Base Case, SBO contracts sharply (`¥90.8B YE26E → ¥59.0B [2027E, -35%] → ¥41.3B [2028E, -30%] → ¥33.1B [2029E, -20%] → ¥29.7B [2030–31E]`), front-loading **13.5%** peak credit losses and **¥800M** severance into 2027E (`-¥4,695M` SBO loss) so legacy vintages are extinguished faster and surviving core SBO stabilizes as a small (16% of book), profitable niche.
+- **Pure Operational P&L — Realistic 2027E Lag + Forward OpEx Savings (`2025A → 2031E`):** Stripping out non-cash Q4 2026 write-downs, the Dec 29 Business Adjustment trades **front-loaded 2027E severance (`¥700M` Base) and sticky 2027E exit-year OpEx (`6.5%` / `¥4,869M`)** for a massive structural drop in SBO fixed costs (`-¥3.8B+` recurring RMB OpEx savings by 2030–31E). In FY2025, payroll alone was **RMB 6,471M (`60%` of Group core OpEx; 20-F Note 10.1)** across `33,163` staff (`29,136` by Jun 26 after `-4,027` H1 cuts with dismissal payouts already absorbed in H1 S&M). Exiting unprofitable regional SBO branches under PRC Labor Contract Law Art. 41 (30-day notice) & Art. 47 (`N+1` on `¥7.3k–10.2k/mo` cash wages) front-loads `~¥500M–750M` severance + lease-break charges into Q1–H1 2027 (`¥700M` Base), while SBO's shrinking denominator keeps the % ratio elevated at `6.5%` in 2027E before leaning down to **`3.5%` (`¥1,041M`)** once the surviving Tier-1/2 digital-hybrid SBO core stabilizes at `~¥29.7B` (`16%` of book):
+
+| Operational SBO Bridge (Base Case) | Avg. SBO Book | SBO OpEx (% Avg.) | SBO OpEx (RMB M) | 1-Off Severance | SBO Credit Loss | SBO Net Profit / (Loss) |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **FY2025A (Consolidated Proxy)** | ¥145.6B | ~5.95% | ~¥8,660M | Inside S&M | ~9.07% | *(~-¥2.1B core est.)* |
+| **2027E (Peak Exit & OpEx Lag)** | ¥74.9B | **6.50%** | **¥4,869M** | **¥700M** | **13.50%** | **(¥5,344M)** |
+| **2028E (Post-Exit Lean-Down)** | ¥50.2B | **4.50%** | **¥2,258M** | ¥0 | **10.50%** | **(¥753M)** |
+| **2029E (Core Stabilization)** | ¥37.2B | **3.80%** | **¥1,413M** | ¥0 | **8.00%** | **+¥335M** |
+| **2030E (Mature Core SBO)** | ¥31.4B | **3.50%** | **¥1,099M** | ¥0 | **6.80%** | **+¥518M** |
+| **2031E (Mature Core SBO)** | **¥29.7B** | **3.50%** | **¥1,041M** | **¥0** | **6.50%** | **+¥558M** |
+
+- **Zero-Hallucination HQ Relocation Reality Check (20-F Note 26 p. F-98, Item 4.D p. 146 & Nov 6 CCT 6-K):** Relocating Shanghai HQ from **18th Floor, No. 1333 Lujiazui Ring Road** to **Building 3, Ping An Zhangjiang Workplace, No. 1158 Shangfeng Road** is a real cost-discipline signal, **not a multi-hundred-million-RMB P&L needle-mover**:
+  - Total Group cash outflows for **ALL leases across all 404 offices nationwide** (`273,429 m²`; 17 facilities / `30,243 m²` in Shanghai + 385 branches / `243,186 m²` outside Shanghai) were only **`RMB 549M` (FY23) → `RMB 355M` (FY24) → `RMB 292M` (FY25)** (`2.7%` of Group core OpEx; ROU depreciation `¥209.2M` FY25 → `¥175M/yr` ann. in H1 26; total lease liabilities `¥260M` YE25 → `¥217M` Jun 26).
+  - The Nov 6, 2026 CCT 6-K cut the **2026 Property Leasing Framework Agreement** cap with Ping An **-41.5%** from `RMB 432.6M` (2026) → **`RMB 253.0M` (2027)** / `RMB 274.3M` (2028) *(historical Ping An ROU lease additions: `¥151.2M` FY23, `¥111.0M` FY24, `¥143.3M` FY25, `¥101.0M` H1 26)*.
+  - **Bottom Line on Real Estate vs. Payroll:** The direct Lujiazui → Zhangjiang HQ move realistically saves **`~RMB 10M–25M/yr`** (`<0.3%` of Group OpEx; reflected modestly in Round 7.1's `corpDrags` stepping down from `-¥240M` ex-WHT to `-¥40M` alongside post-ICFR audit normalization), closing regional SBO branches saves **`~RMB 80M–150M/yr`**, and **headcount/payroll restructuring (`¥6,471M` FY25 = `60%` of core OpEx)** accounts for `>90%` of the multi-billion-RMB OpEx savings through 2031E.
 
 ### 3.2 2025 IFRS 9 SICR Tightening (30+ DPD → 1+ DPD) & Staging Table
 Per **FY25 20-F Item 11 (p. 207) & Note 4.1.2(a) (F-58)**, Lufax tightened Stage 2 (SICR) from `>30 DPD` to **`1+ DPD` ("any past due")** in FY25. Reclassifying all Stage 2 balances back to Stage 1 would reduce YE25 combined ECL + guarantee liabilities by **RMB 4,092M (-24%)** (Note 4.1.2(d)(i)), though Item 11 notes the presentation shift had limited net P&L impact due to short effective tenors.
@@ -208,96 +222,97 @@ With PBOC 1-year LPR anchored at **3.00%** for 18 consecutive fixings (7-day rev
 - **Qfin (Nov 24 Q3 Call — CFO Alex Xu):** Funding rose **+15 bps QoQ** (Q4 guided higher; absolute ~3.85%→4.00% in Chart F are analyst estimates). CFO Xu abandoned the 3% target verbatim (*"we believe it is impossible to maintain a 3% take rate going forward"*) and warned that *"our on-balance sheet lending business need to be priced at 4x LPR [~12%] by the end of 2027"*—affecting **RMB 32.63B net (35.0% of RMB 93.19B total balance; ~38% est. gross; 57.2% of Q3 revenue)**.
 - **FinVolution China (Nov 25 Q3 Call — CFO Jiayuan Xu):** China funding **spiked +60 bps QoQ from 3.7% to 4.3%** (Q4 guided slightly higher); pre-opex take rate fell to 2.9% (~1.20% net), vintage loss jumped `2.7% → 3.5%`.
 
-### 5.3 4-Column Normalized 2029E–2030E Unit Economics Framework *(Round 7 Analyst Estimates, % of Avg. Loan Balance, Ann.)*
+### 5.3 4-Column Normalized Mature 2031E Unit Economics Framework *(Round 7.1 Analyst Estimates, % of Avg. Loan Balance, Ann.)*
 
-| Waterfall Step (% of Avg. Loan Balance, Ann.) | 1. Lufax Shrunk Core SBO (Norm. 2030E) | 2. Lufax PACF CFC (Norm. 2030E, 100%) | 3. Qfin (Post-4x LPR 2028–30E) | 4. FinVolution China (Post-Doc 9) |
+| Waterfall Step (% of Avg. Loan Balance, Ann.) | 1. Lufax Shrunk SBO (Core 2031E Mature) | 2. Lufax PACF (CFC) (Norm. 2031E, 100%) | 3. Qfin (Post-4x LPR 2028–30E) | 4. FinVolution China (Post-Doc 9) |
 | :--- | ---: | ---: | ---: | ---: |
-| **1. Contractual Gross Borrower APR** | 18.70% | 16.40% | 15.80% | 18.50% |
-| (−) 6% PRC VAT & Prepay / Non-Accrual | (1.95%) | (1.35%) | (1.30%) | (1.50%) |
+| **1. Contractual Gross Borrower APR** | 19.00% | 16.40% | 15.80% | 18.50% |
+| (−) 6% PRC VAT & Prepay / Non-Accrual | (2.05%) | (1.35%) | (1.30%) | (1.50%) |
 | (−) **Funding / Liquidity Cost** *(vs. 3.00% 1Y LPR)* | **(3.40%)** | **(2.05%)** | **(4.05%)** | **(4.35%)** |
-| (−) Netted CAC (IFRS 9), 3P Ins. & Partner Friction | (0.85%) | (1.40%) | (1.30%) | (1.75%) |
+| (−) Netted CAC (IFRS 9), 3P Ins. & Partner Friction | (1.05%) | (1.40%) | (1.30%) | (1.75%) |
 | **= 2. Normalized Gross Take Rate (Net Rev. Yield)** | **12.50%** | **11.60%** | **9.15%** | **10.90%** |
-| (−) Core Operating Expenses (OpEx) | (3.80%) | (2.70%) | (2.65%) | (3.10%) |
-| **= 3. Pre-Provision Operating Profit (PPOP)** | **8.70%** | **8.90%** | **6.50%** | **7.80%** |
+| (−) Core Operating Expenses (OpEx) | (3.50%) | (2.70%) | (2.65%) | (3.10%) |
+| **= 3. Pre-Provision Operating Profit (PPOP)** | **9.00%** | **8.90%** | **6.50%** | **7.80%** |
 | (−) Normalized Through-Cycle Credit Loss | (6.50%) | (6.23%) | (4.65%) | (5.65%) |
-| **= 4. Operating Pre-Tax Margin (PBT)** | **+2.20%** | **+2.67%** | **+1.85%** | **+2.15%** |
-| (−) Statutory Corporate Income Tax | (0.55%) | (0.67%) | (0.43%) | (0.47%) |
-| **= 5. Core Operating Net Take Rate (Standalone RoAL)** | **+1.65%** | **+2.00%** | **+1.42%** | **+1.68%** |
-| **= 6. All-In Owner Net Take Rate** | **+1.65%** *(core only)* | **+1.60%** *(70% + 20 bps serv.)* | **+1.42%** | **+1.68%** |
+| **= 4. Operating Pre-Tax Margin (PBT)** | **+2.50%** | **+2.67%** | **+1.85%** | **+2.15%** |
+| (−) Statutory Corporate Income Tax | (0.62%) | (0.67%) | (0.43%) | (0.47%) |
+| **= 5. Core Operating Net Take Rate (Standalone RoAL)** | **+1.88%** | **+2.00%** | **+1.42%** | **+1.68%** |
+| **= 6. All-In Owner Net Take Rate** | **+1.88%** *(core only)* | **+1.60%** *(70% + 20 bps serv.)* | **+1.42%** | **+1.68%** |
 | *Memo: Q3 2026 Actual / Trough Operating* | -4.92% *(ext. est.)* | +0.80% *(NCI proxy)* | +1.65% *(Q4E ~1.3%)* | +1.20% *(2.9% pre-opex)* |
 
-*Methodology Notes:* (1) **Why QFIN 15.80% vs. FINV China 18.50%:** QFIN Q3 actual IRR was **18.0%**; applying 4x LPR (~12%) to its **35.0% net (~38% gross)** on-BS microloan book yields `65% × 18.0% + 35% × 12.0% = 15.90%` net-weighted (~15.80% gross). FINV holds `<10%` China on-BS (>90% off-BS bank facilitation), keeping blended China APR near ~18.50% (at ~4.35% funding). Even if QFIN winds down microfinance rather than lending at 12%, shedding 35%–38% of balance and 57% of revenue still caps net take rate near **~1.4%–1.6%**. (2) **Dec 29 Forensic Audit Verdict:** External static Q3 waterfalls showing severe SBO operating losses (-4.92% operating) were **largely vindicated on legacy SBO** by Dec 29's Q4 operating loss warning and strategic exit—whereas back-solving PACF credit cost (7.75%) from noisy consolidated Q3 NCI (¥41.4M) still distorted PACF by ignoring its +¥5.1B QoQ Day-1 ECL growth penalty and wholly-owned servicing fees.
+*Methodology Notes:* (1) **Why QFIN 15.80% vs. FINV China 18.50%:** QFIN Q3 actual IRR was **18.0%**; applying 4x LPR (~12%) to its **35.0% net (~38% gross)** on-BS microloan book yields `65% × 18.0% + 35% × 12.0% = 15.90%` net-weighted (~15.80% gross). FINV holds `<10%` China on-BS (>90% off-BS bank facilitation), keeping blended China APR near ~18.50% (at ~4.35% funding). Even if QFIN winds down microfinance rather than lending at 12%, shedding 35%–38% of balance and 57% of revenue still caps net take rate near **~1.4%–1.6%**. (2) **Dec 29 Forensic Audit Verdict:** External static Q3 waterfalls showing severe SBO operating losses (-4.92% operating) were **largely vindicated on legacy SBO** by Dec 29's Q4 operating loss warning and strategic exit—whereas back-solving PACF credit cost (7.75%) from noisy consolidated Q3 NCI (¥41.4M) still distorted PACF by ignoring its +¥5.1B QoQ Day-1 ECL growth penalty and wholly-owned servicing fees. (3) **Operational OpEx Basis:** PACF's `2.70%` standalone OpEx and SBO's mature `3.50%` lean digital-hybrid OpEx are analyst estimates (Lufax does not file separate IFRS segment OpEx P&Ls for PACF vs. SBO).
 
 ---
 
-## Part 6: 2027E–2031E Post-Pivot Valuation Framework & Sensitivity Matrix (Round 7)
+## Part 6: 2027E–2031E Post-Pivot Valuation Framework & Sensitivity Matrix (Round 7.1)
 
 ### 6.1 Post-Dec-29 YE26E Bridge & Base Case Annual Path (35% Weight)
-- **TBV Bridge:** Q3 2026 Owners' Equity **¥77,528M ($133.42)** − Dec 29 midpoint GW/Intangibles impairment **¥9,500M** − midpoint DTA write-down **¥5,500M** − midpoint Q4 operating loss **¥1,150M** − est. Q4 NCI profit **¥50M** = YE26E Pro-Forma Owners' Equity **¥61,328M ($105.54)** − residual intangibles **¥560M** = YE26E Pro-Forma Standard TBV **¥60,768M ($104.58)** − Base Day-1 mark **¥4,500M** (100% PD FVTPL ¥3.50B + ~50% rem. DTA ¥1.00B) = **¥56,268M ($96.83/ADS) starting TBV**.
-- **Pivot Mechanics & Cash Dividend Gate:** 2027E absorbs **-35% SBO shrinkage**, **13.5% peak SBO credit loss**, **¥800M cash severance**, and stylized **¥341M** Oct 2027 PAOH CPN WHT (`-¥3,875M` owner loss). Our strict **recurring cash dividend gate** holds shareholder dividends at **$0.00 in both 2027E and 2028E** while PACF retains 100% of earnings (12.9% CAR in 2027–28, +240 bps above NFRA's 10.5% floor) before upstreaming ¥295M–¥633M/yr at exact **13.0% CAR** in 2029E–31E. Group dividends apply **ordinary statutory 10% PRC WHT** (TBV falls by declared gross dividend; ADR holders receive 90% minus `$0.05/ADS` ADR fee).
+- **TBV Bridge:** Q3 2026 Owners' Equity **¥77,528M ($133.42)** − Dec 29 midpoint GW/Intangibles impairment **¥9,500M** − midpoint DTA write-down **¥5,500M** − midpoint Q4 operating loss **¥1,150M** *(after recurring entity-level CIT)* − est. Q4 NCI profit **¥50M** = YE26E Pro-Forma Owners' Equity **¥61,328M ($105.54)** − residual intangibles **¥560M** = YE26E Pro-Forma Standard TBV **¥60,768M ($104.58)** − Base Day-1 mark **¥4,500M** (100% PD FVTPL ¥3.50B + ~48% rem. DTA ¥1.00B) = **¥56,268M ($96.83/ADS) starting TBV**.
+- **Pivot Mechanics, OpEx Lag & Cash Dividend Gate:** 2027E absorbs **-35% SBO shrinkage**, **13.5% peak SBO credit loss**, sticky **6.50% (¥4,869M) exit-year SBO OpEx**, **¥700M cash severance** (PRC Art. 47 `N+1` + lease breaks), and stylized **¥341M** Oct 2027 PAOH CPN WHT (**-¥4,524M** owner loss). From 2028E onward, SBO OpEx leans down aggressively (`4.50% → 3.80% → 3.50% / ¥1,041M` by 2031E), lifting mature SBO net profit to `+¥558M` and 2031E owner NI to `+¥3,244M`. Our strict **recurring cash dividend gate** holds shareholder dividends at **$0.00 in both 2027E and 2028E** while PACF retains 100% of earnings (12.9% CAR in 2027–28, +240 bps above NFRA's 10.5% floor) before upstreaming ¥295M–¥633M/yr at exact **13.0% CAR** in 2029E–31E. Group dividends apply **ordinary statutory 10% PRC WHT** (TBV falls by declared gross dividend; ADR holders receive 90% minus `$0.05/ADS` ADR fee).
 
 | Year | PACF Loans | SBO Loans | PACF Mix | PACF Owner NI* | SBO NI | Net Inc (Own.) | Stressed TBV (RMB M) | TBV / ADS (USD) | ROE / PACF CAR | Net Div / ADS |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **2027E** | ¥86.2B | ¥59.0B | 59% | +¥1,028M | (¥4,695M) | **(¥3,875M)** | ¥52,393M | $90.17 | -7.4% / 12.9% | $0.00 |
-| **2028E** | ¥100.9B | ¥41.3B | 71% | +¥1,366M | (¥903M) | **+¥600M** | ¥52,993M | $91.20 | 1.1% / 12.9% | $0.00 *(gated)* |
-| **2029E** | ¥117.0B | ¥33.1B | 78% | +¥1,743M | +¥223M | **+¥2,226M** | ¥54,440M | $93.69 | 4.1% / 13.0% | +$1.16 |
-| **2030E** | ¥134.6B | ¥29.7B | 82% | +¥2,013M | +¥447M | **+¥2,792M** | ¥56,255M | $96.81 | 5.0% / 13.0% | +$1.46 |
-| **2031E** | **¥154.8B** | **¥29.7B** | **84%** | **+¥2,315M** | **+¥491M** | **+¥3,181M** | **¥58,323M** | **$100.37** | **5.5% / 13.0%** | **+$1.67** |
+| **2027E** | ¥86.2B | ¥59.0B | 59% | +¥1,028M | (¥5,344M) | **(¥4,524M)** | ¥51,744M | $89.05 | -8.7% / 12.9% | $0.00 |
+| **2028E** | ¥100.9B | ¥41.3B | 71% | +¥1,366M | (¥753M) | **+¥772M** | ¥52,517M | $90.38 | 1.5% / 12.9% | $0.00 *(gated)* |
+| **2029E** | ¥117.0B | ¥33.1B | 78% | +¥1,743M | +¥335M | **+¥2,342M** | ¥54,039M | $93.00 | 4.3% / 13.0% | +$1.22 |
+| **2030E** | ¥134.6B | ¥29.7B | 82% | +¥2,013M | +¥518M | **+¥2,858M** | ¥55,897M | $96.20 | 5.1% / 13.0% | +$1.50 |
+| **2031E** | **¥154.8B** | **¥29.7B** | **84%** | **+¥2,315M** | **+¥558M** | **+¥3,244M** | **¥58,005M** | **$99.82** | **5.6% / 13.0%** | **+$1.71** |
 
-*\*PACF Owner NI = 70% of 100% standalone PACF profit (1.55% RoAL in 2027E → 2.00% mature) + stylized 20 bps wholly-owned servicing margin. Net Inc includes 1.8% post-tax unencumbered treasury income (~¥374–416M/yr) minus PAOB/Corp/WHT drag (-¥581M in 2027E → -¥40M in 2031E).*
+*\*PACF Owner NI = 70% of 100% standalone PACF profit (1.55% RoAL in 2027E → 2.00% mature) + stylized 20 bps wholly-owned servicing margin. Net Inc includes 1.8% post-tax unencumbered treasury income (~¥369–412M/yr) minus PAOB/Corp/WHT drag (-¥581M in 2027E incl. ¥341M CPN WHT → -¥210M in 2028E → -¥40M in 2031E).*
 
 ### 6.2 4-State Probability-Weighted Summary (Verified Dec 28 Close: $7.22/ADS; Ordinary 10% WHT)
 
 | Scenario | Prob. | Extra Day-1 Haircut + 2027 Sev. | 2031E Stressed TBV | Exit Mult (P/TBV) | 2031E Price (USD) | Cum. Net Divs | MOIC | 5-Yr USD IRR |
 | :--- | ---: | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Distressed Lowball** | **25%** | ¥12.5B + ¥1.5B sev. (0% PACF growth, 1.0% RoAL, SBO 14.5%→16.0%) | $58.61 | 0.15x (N/M loss) | **$8.79** | $0.00 | **1.22x** | **+4.0%** |
-| **Bear** | **25%** | ¥9.1B + ¥1.2B sev. (PACF 10% CAGR, 1.60% RoAL, SBO → ¥15.4B) | $79.61 | 0.20x (5.7x P/E) | **$15.92** | +$0.67 | **2.30x** | **+18.2%** |
-| **Base** | **35%** | ¥4.5B + ¥0.8B sev. (PACF 16% CAGR, 2.00% RoAL, SBO → ¥29.7B) | $100.37 | 0.35x (6.4x P/E) | **$35.13** | +$4.29 | **5.46x** | **+41.7%** |
-| **Bull** | **15%** | ¥3.5B + ¥0.6B sev. (PACF 19% CAGR, 2.45% RoAL, SBO → ¥41.0B) | $108.71 | 0.50x (6.9x P/E) | **$54.35** | +$9.12 | **8.79x** | **+58.1%** |
-| **4-State Weighted** | **100%** | — | — | — | **4.11x Exp. MOIC** | **($41,087 / $10k)** | **+32.7% Ann. MOIC** | **+28.8% Avg Scen IRR / +33.6% Exp-CF IRR** |
+| **Distressed Lowball** | **25%** | ¥12.5B + ¥1.4B sev. (0% PACF growth, 1.0% RoAL, SBO 15.0%→16.0%, OpEx 7.2%→5.0%) | $56.50 | 0.15x (N/M loss) | **$8.47** | $0.00 | **1.17x** | **+3.3%** |
+| **Bear** | **25%** | ¥9.1B + ¥1.1B sev. (PACF 10% CAGR, 1.60% RoAL, SBO → ¥15.4B, OpEx 6.8%→4.2%) | $80.30 | 0.20x (5.6x P/E) | **$16.06** | +$0.78 | **2.33x** | **+18.5%** |
+| **Base** | **35%** | ¥4.5B + ¥0.7B sev. (PACF 16% CAGR, 2.00% RoAL, SBO → ¥29.7B, OpEx 6.5%→3.5%) | $99.82 | 0.35x (6.3x P/E) | **$34.94** | +$4.43 | **5.45x** | **+41.7%** |
+| **Bull** | **15%** | ¥3.5B + ¥0.55B sev. (PACF 19% CAGR, 2.45% RoAL, SBO → ¥41.0B, OpEx 6.0%→3.3%) | $108.16 | 0.50x (6.7x P/E) | **$54.08** | +$9.62 | **8.82x** | **+58.6%** |
+| **4-State Weighted** | **100%** | — | — | — | **4.11x Exp. MOIC** | **($41,084 / $10k)** | **+32.7% Ann. MOIC** | **+28.8% Avg Scen IRR / +33.7% Exp-CF IRR** |
 
 *Return Definitions & Sensitivities:*
 - **Average Scenario IRR (`+28.8%`):** Probability-weighted arithmetic mean of the four scenario IRRs (25/25/35/15; analyst judgments, not empirical probabilities).
-- **Expected-CF IRR (`+33.6%`):** Break-even discount rate on the probability-weighted 5-year cash-flow vector. **Annualized Expected MOIC (`+32.7%`, `4.11x`):** 5th root of undiscounted expected MOIC—not an IRR.
-- **Downside-Probability Sensitivity (±10pp between Downside and Base):** Downside 15% / Base 45% → **+36.4% Exp-CF IRR** (`4.53x` MOIC); Downside 35% / Base 25% → **+30.7% Exp-CF IRR** (`3.68x` MOIC).
+- **Expected-CF IRR (`+33.7%`):** Break-even discount rate on the probability-weighted 5-year cash-flow vector. **Annualized Expected MOIC (`+32.7%`, `4.11x`):** 5th root of undiscounted expected MOIC—not an IRR.
+- **Downside-Probability Sensitivity (±10pp between Downside and Base):** Downside 15% / Base 45% → **+36.5% Exp-CF IRR** (`4.54x` MOIC); Downside 35% / Base 25% → **+30.7% Exp-CF IRR** (`3.68x` MOIC).
 
 ### 6.3 5×3 Exit Multiple Sensitivity Matrix (P / 2031E Stressed TBV @ $7.22 Entry & Ordinary WHT)
 
 | Scenario | 0.00x (Div-Only) | 0.07x (No Re-Rating) | 0.20x (Bear Mult) | 0.35x (Base Mult) | 0.50x (Bull Mult) |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| **Bear** (+$0.67 divs) | $0.00 (-39.6%) | $5.57 (-2.9%) | **$15.92 (+18.2%)** | $27.86 (+31.7%) | $39.81 (+41.2%) |
-| **Base** (+$4.29 divs) | **$0.00 (-11.7%)** | **$7.03 (+10.2%)** | $20.07 (+28.8%) | **$35.13 (+41.7%)** | $50.19 (+51.0%) |
-| **Bull** (+$9.12 divs) | $0.00 (+6.3%) | $7.61 (+21.6%) | $21.74 (+37.5%) | $38.05 (+49.3%) | **$54.35 (+58.1%)** |
+| **Bear** (+$0.78 divs) | $0.00 (-38.0%) | $5.62 (-2.4%) | **$16.06 (+18.5%)** | $28.11 (+32.1%) | $40.15 (+41.6%) |
+| **Base** (+$4.43 divs) | **$0.00 (-11.1%)** | **$6.99 (+10.4%)** | $19.96 (+28.8%) | **$34.94 (+41.7%)** | $49.91 (+51.0%) |
+| **Bull** (+$9.62 divs) | $0.00 (+7.8%) | $7.57 (+22.6%) | $21.63 (+38.2%) | $37.86 (+49.9%) | **$54.08 (+58.6%)** |
 
 ### 6.4 Model Assumptions & Calibration Register
 All 2027E–2031E forecasts are analyst assumptions. Key solver parameters in `app.js` / `data.js`:
-- **Post-Dec-29 Midpoints:** Q4 DTA `-¥5.50B` (range ¥5.0B–¥6.0B), GW/Intang `-¥9.50B` (range ¥9.0B–¥10.0B; ¥0 TBV impact), Q4 operating loss `-¥1.15B` (range ¥0.8B–¥1.5B) + ¥0.05B est. NCI profit. Audited FY26 variance could move YE26E TBV by `±¥0.85B (±$1.46/ADS)`.
-- **Explicit 2027E Severance:** `¥800M` Base, `¥1,200M` Bear, `¥1,500M` Downside, `¥600M` Bull deducted in 2027E SBO P&L.
-- **Ordinary WHT, Annual ADR Fee & Recurring Cash Dividend Gate:** `10%` PRC statutory WHT and `$0.05/ADS` ADR fee deducted from shareholder cash (assuming one annual distribution; semi-annual payments could add `$0.05/ADS/yr`). Declared dividends are strictly capped at recurring distributable owner cash flow (automatically gating Base 2028E dividends to `$0.00`; recurring coverage in Base 2029–31 is `1.16x–1.37x`, and Bear/Bull are actively gated to `1.00x` in early recovery years).
-- **Capital Allocation, Treasury & Tier-2 CAR:** `14% × 70%` of avg. PACF loans + `22%` of avg. SBO loans allocated as operating capital; `65%` of residual TBV earns `1.8%` post-tax yield; PACF Tier-2 lift held constant at `+1.8%` (`CAR = Equity/Loans + 1.8%`); stylized `20 bps` PACF servicing margin; `RMB 340.6M` stylized 2027E PAOH CPN WHT (`~RMB 378.4M` under 1/0.9 gross-up); basic share count `86.6694M` ADSs (excl. `~0.56%` YE25 options/PSUs).
+- **Post-Dec-29 Midpoints:** Q4 DTA `-¥5.50B` (range ¥5.0B–¥6.0B), GW/Intang `-¥9.50B` (range ¥9.0B–¥10.0B; ¥0 TBV impact), Q4 operating loss `-¥1.15B` after recurring entity-level CIT (range ¥0.8B–¥1.5B → `~-¥600M to -¥1,300M` pre-tax) + ¥0.05B est. NCI profit. Audited FY26 variance could move YE26E TBV by `±¥0.85B (±$1.46/ADS)`.
+- **Front-Loaded Severance & Realistic SBO OpEx Lean-Down:** `¥700M` Base, `¥1,100M` Bear, `¥1,400M` Downside, `¥550M` Bull deducted in 2027E SBO P&L (reflecting PRC Labor Contract Law Art. 47 `N+1` on ~¥7.3k–10.2k/mo cash wages + lease breaks, after H1 2026 already absorbed `-4,027` staff cuts in S&M). Strict 5-year monotonic ordering holds across all 4 states (`Bull < Base < Bear < Downside`) on both `sboLosses` and `sboOpexs`. Direct Zhangjiang HQ relocation savings (`~¥10M–25M/yr` out of `¥292M` FY25 Group total lease outflows) are modestly reflected inside `corpDrags` stepping down from `-¥240M` (ex-WHT) in 2027E to `-¥40M` by 2031E.
+- **PAOH CPN Terms (Dec 9, 2026 Schedule 13D/A Amend. 5):** Upfront extension fee was **US$29,377,672.86** (~5.78% 1-year effective cost, booked Q4 2026); the stated **0.7375%** annual coupon (~¥25M/yr) is unchanged through Oct 8, 2027.
+- **Ordinary WHT, Annual ADR Fee & Recurring Cash Dividend Gate:** `10%` PRC statutory WHT and `$0.05/ADS` ADR fee deducted from shareholder cash (assuming one annual distribution; semi-annual payments could add `$0.05/ADS/yr`). Declared dividends are strictly capped at recurring distributable owner cash flow (automatically gating Base 2028E dividends to `$0.00`; recurring coverage in Base 2029–31 is `1.25x–1.48x`, Bear `1.12x+`, and Bull `1.00x+`).
+- **Capital Allocation, Treasury, PACF OpEx & Tier-2 CAR:** `14% × 70%` of avg. PACF loans + `22%` of avg. SBO loans allocated as operating capital; `65%` of residual TBV earns `1.8%` post-tax yield; PACF `2.70%` standalone OpEx is an analyst estimate (not separately disclosed by segment); PACF Tier-2 lift held constant at `+1.8%` (`CAR = Equity/Loans + 1.8%`); stylized `20 bps` PACF servicing margin; `RMB 340.6M` stylized 2027E PAOH CPN WHT (`~RMB 378.4M` under 1/0.9 gross-up); basic share count `86.6694M` ADSs (excl. `~0.56%` YE25 options/PSUs).
 
 ### 6.5 Unweighted Normalized Credit-Cycle & Remaining-DTA Write-down Sensitivity
 **Excluded from the 4-state probability weights. Two linked sensitivities inside the same Gordon Growth framework (14% CoE, 1% terminal growth), not independent valuation models.**
 
-- **Lens 01 — Normalized Credit-Cycle ($26.60/ADS, unweighted):** Starts from Pivot Base TBV (`$96.83/ADS`) and adds **+60 bps** to mature credit cost in both engines: shrunk core SBO `6.50% → 7.10%` (after-tax core net take `1.20%`) and PACF `6.23% → 6.83%` (standalone `1.55%`, owner `1.29%`). Produces 2031E owner NI **¥2,569M** (`$4.42` EPS), **4.59% ROTCE**, ending TBV **$96.36/ADS**, justified P/TBV **0.28x** (`6.0x P/E`) → **$26.60/ADS** (+33.7% IRR, +$3.26 divs, 4.14x MOIC).
-- **Lens 02 — Remaining-DTA Write-down Sensitivity ($26.57/ADS, unweighted):** Wipes 100% of the **remaining ¥2.10B YE26E DTA** (on top of Dec 29's ¥5.50B write-down), starting from Hard TBV (**$94.94/ADS**, just -$1.89 below Base start) and running the identical earnings path. Produces 2031E owner NI **¥2,556M**, **4.66% ROTCE**, ending TBV **$94.39/ADS**, justified P/TBV **0.28x** (`6.0x P/E`) → **$26.57/ADS** (+33.6% IRR, +$3.22 divs, 4.13x MOIC).
+- **Lens 01 — Normalized Credit-Cycle ($27.47/ADS, unweighted):** Starts from Pivot Base TBV (`$96.83/ADS`) and adds **+60 bps** to mature credit cost in both engines: shrunk core SBO `6.50% → 7.10%` on `3.50%` lean OpEx (`1.90%` PBT / `1.43%` after-tax core net take) and PACF `6.23% → 6.83%` (`2.07%` PBT / `1.55%` standalone / `1.29%` owner). Produces 2031E owner NI **¥2,631M** (`$4.53` EPS), **4.73% ROTCE**, ending TBV **$95.68/ADS**, justified P/TBV **0.29x** (`6.1x P/E`) → **$27.47/ADS** (+34.8% IRR, +$3.51 divs, 4.29x MOIC).
+- **Lens 02 — Remaining-DTA Write-down Sensitivity ($27.45/ADS, unweighted):** Wipes 100% of the **remaining ¥2.10B YE26E DTA** (on top of Dec 29's ¥5.50B write-down), starting from Hard TBV (**$94.94/ADS**, just -$1.89 below Base start) and running the identical earnings path. Produces 2031E owner NI **¥2,618M** (`$4.51` EPS), **4.81% ROTCE**, ending TBV **$93.71/ADS**, justified P/TBV **0.29x** (`6.1x P/E`) → **$27.45/ADS** (+34.7% IRR, +$3.47 divs, 4.28x MOIC).
 
 | Lens | 2031E Value / ADS | vs 4-State Base | 2031E Owner NI | ROTCE | Ending TBV / ADS |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| 4-State Base (reference, 35% weight) | **$35.13** | — | ¥3,181M | 5.45% | $100.37 |
-| Normalized Credit-Cycle (unweighted) | **$26.60** | −$8.53 / −24.3% | ¥2,569M | 4.59% | $96.36 |
-| Remaining-DTA Write-down Sensitivity (unweighted) | **$26.57** | −$8.56 / −24.4% | ¥2,556M | 4.66% | $94.39 |
+| 4-State Base (reference, 35% weight) | **$34.94** | — | ¥3,244M | 5.59% | $99.82 |
+| Normalized Credit-Cycle (unweighted) | **$27.47** | −$7.47 / −21.4% | ¥2,631M | 4.73% | $95.68 |
+| Remaining-DTA Write-down Sensitivity (unweighted) | **$27.45** | −$7.49 / −21.4% | ¥2,618M | 4.81% | $93.71 |
 
-*Takeaway:* The **+60 bps** credit stress trims Base value by `-24.3%` (`-$8.53`)—yet still sits **3.7x** today's `$7.22` price. Meanwhile, because Dec 29 already eliminated ~72% of DTA, wiping the remaining DTA moves Gordon value by just **`-$0.02/ADS` (`-0.1%`)**—confirming the remaining DTA overhang is now negligible.
+*Takeaway:* The **+60 bps** credit stress trims Base value by `-21.4%` (`-$7.47`)—yet still sits **3.8x** today's `$7.22` price. Meanwhile, because Dec 29 already eliminated ~72% of DTA, wiping the remaining DTA moves Gordon value by just **`-$0.02/ADS` (`-0.1%`)**—confirming the remaining DTA overhang is now negligible.
 
 ---
 
 ## Part 7: Post-Pivot Catalysts, Four Kill-Switch Risks & QA Log
 
-- **COMPLETED — Dec 22, 2026 EGM:** All 4 Ping An 2027–28 CCT renewals passed at **94.81% For** (locking in PACF General Services headroom & cutting WM daily caps -66%); HQ relocated to Zhangjiang, Pudong.
+- **COMPLETED — Dec 22, 2026 EGM:** All 4 Ping An 2027–28 CCT renewals passed at **94.81% For** (locking in PACF General Services headroom, cutting WM daily caps -66%, and cutting Ping An Property Leasing caps -41.5%); HQ relocated to Ping An Zhangjiang Workplace, Pudong.
 - **COMPLETED — Dec 29, 2026 Kitchen-Sink Reset & SBO Pivot:** Board approved exiting loss-making SBO regions/segments and reallocating capital to PACF while clearing ~¥9.5B GW/Intangibles and ~¥5.5B DTA in Q4 2026.
-- **Spring 2027 (Mar–Apr) — Audited FY2026 20-F:** Verify (1) audited Q4 operating loss & remaining DTA/GW vs. Dec 29 ranges; (2) concrete 2027 SBO exit targets & severance budget; (3) PACF +15%–20% growth & ≤1.4% NPL (plus compliance closure on Dec 8 Shanghai NFRA RMB 1.0M post-loan penalty); and (4) EY ICFR remediation (adverse → clean).
-- **H1–H2 2027 — SBO Exit Execution:** Track SBO balance shrinking toward ~¥59B and offline S&M OpEx reductions so peak exit losses stay contained within 2027E.
+- **Spring 2027 (Mar–Apr) — Audited FY2026 20-F:** Verify (1) audited Q4 operating loss & remaining DTA/GW vs. Dec 29 ranges; (2) concrete 2027 SBO exit targets, severance accruals & headcount reduction cadence; (3) PACF +15%–20% growth & ≤1.4% NPL (plus compliance closure on Dec 8 Shanghai NFRA RMB 1.0M post-loan penalty); and (4) EY ICFR remediation (adverse → clean).
+- **H1–H2 2027 — SBO Exit Execution & OpEx Lean-Down:** Track SBO balance shrinking toward ~¥59B, Q1–H1 2027 severance containment (~¥700M Base), and offline S&M payroll stepping down so 2028E reaches GAAP profitability.
 - **Oct 8, 2027 — PAOH US$508M CPN Cash Redemption:** Eliminates final parent convertible debt overhang and opens the path for 2028E GAAP profitability and 2029E dividend restoration (20%–40% Board policy).
 - **Four Kill-Switch Risks:** (1) **PACF NPL > 1.8%** or SBO exit losses exceeding **¥12B** across 2027–28 (eroding real cash equity now that accounting goodwill is gone); (2) **Lowball Ping An take-private below 0.15x TBV** (conditional SFC Rule 2.10 Scheme blocking: **2.63% / ~$16.5M** if Tun Kung ruled in concert, or **3.315% / ~$20.7M** if not—does not stop NYSE delisting, board replacement, or $0 dividends); (3) **Adverse ICFR repeats** or new RPT leakage; (4) **Regulatory rate compression** extending 4x LPR (~12%) guidance onto licensed CFCs.
-- **Internal QA & External Review Merge Log (Rounds 5–7):** Full record archived in [`review/qa_and_external_review_log.md`](review/qa_and_external_review_log.md).
+- **Internal QA & External Review Merge Log (Rounds 5–7.1):** Full record archived in [`review/qa_and_external_review_log.md`](review/qa_and_external_review_log.md).

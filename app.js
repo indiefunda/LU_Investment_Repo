@@ -197,7 +197,7 @@ function initTabs() {
   });
 }
 
-/* 4. Dual-Engine 2031 Valuation Solver (Pure, Deterministic, Matches model_r2.py) */
+/* 4. Dual-Engine 2031 Valuation Solver (Pure, Deterministic — Round 7.1 Operational Pivot) */
 function computeIrr(cfs) {
   if (cfs.slice(1).every(c => c <= 0)) return -1.0;
   let lo = -0.9999;
@@ -241,7 +241,7 @@ function solveScenario(params) {
     : [0.138, 0.135, 0.130, 0.125, 0.125];
   const sboOpexs = (params.sboOpexs && params.sboOpexs.length === 5)
     ? params.sboOpexs
-    : [0.055, 0.048, 0.042, 0.038, 0.038];
+    : [0.065, 0.045, 0.038, 0.035, 0.035];
   const sboLosses = (params.sboLosses && params.sboLosses.length === 5)
     ? params.sboLosses
     : [
@@ -264,11 +264,11 @@ function solveScenario(params) {
   // Base corporate/PAOB drag ex-PAOH CPN WHT (m.paohCpnWhtRmb is charged explicitly in 2027E)
   const corpDrags = (params.corpDrags && params.corpDrags.length === 5)
     ? params.corpDrags
-    : [-240.0, -240.0, -140.0, -80.0, -40.0];
+    : [-240.0, -210.0, -130.0, -80.0, -40.0];
   // Explicit 2027E cash restructuring/severance cost from Dec 29, 2026 Business Adjustment (100% owner cost, 0% tax shield)
   const severanceRmb = (params.severanceRmb !== undefined && params.severanceRmb !== null)
     ? params.severanceRmb
-    : 800.0;
+    : 700.0;
 
   const reqEqRatio = (m.pacfTargetCar - m.pacfT2Lift) / 100; // 11.2% equity/loans -> 13.0% CAR (250 bps above 10.5% statutory floor)
   const years = [];
@@ -1095,7 +1095,7 @@ function initValuationSandbox() {
     if (noteEl && ref) {
       noteEl.textContent = exactPresetMatch
         ? `${ref.label}: ${ref.note}`
-        : `Custom Scenario (anchored to ${ref.label} SBO balance & corporate drag path) — returning sliders to preset values restores exact preset paths.`;
+        : `Custom Scenario (retains ${ref.label} SBO balance, take-rate, OpEx, severance & corporate drag paths) — returning sliders to preset values restores exact preset paths.`;
     }
 
     const shiftedPacfGs = ref && ref.pacfGs
@@ -1123,7 +1123,7 @@ function initValuationSandbox() {
       sboTakes: ref ? ref.sboTakes : null,
       sboOpexs: ref ? ref.sboOpexs : null,
       corpDrags: ref ? ref.corpDrags : null,
-      severanceRmb: ref ? ref.severanceRmb : 800.0
+      severanceRmb: ref ? ref.severanceRmb : 700.0
     };
 
     document.getElementById("valPacfCagr").textContent = `${params.pacfCagr.toFixed(1)}%`;
