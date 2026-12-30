@@ -250,7 +250,8 @@ assert.ok(gitattributes.includes("eol=lf"), ".gitattributes must enforce LF");
 assert.ok(html.includes('integrity="sha384-JUh163oCRItcbPme8pYnROHQMC6fNKTBWtRG3I3I0erJkzNgL7uxKlNwcrcFKeqF"'), "Chart.js SRI required");
 assert.ok(html.includes("0cff25d78a764c1798922cf1e3013d28"), "Dedicated Lufax Cloudflare token required");
 assert.ok(!html.includes("e15e107ba81c4c93921c1ec0ed02f362"), "Yuanbao token must not be reused");
-assert.ok(html.includes("styles.css?v=8.2") && html.includes("data.js?v=8.2") && html.includes("app.js?v=8.2"), "Cache-busters must be ?v=8.2");
+assert.ok(html.includes("styles.css?v=8.3") && html.includes("data.js?v=8.3") && html.includes("app.js?v=8.3"), "Cache-busters must be ?v=8.3");
+assert.ok(css.includes("margin-block: 1.5rem;") && css.includes(".wide-wrap.three-col"), "styles.css must preserve horizontal auto-centering on multi-column .wide-wrap grids");
 assert.ok(html.includes('id="slHaircut"') && html.includes('max="3.00"'), "Haircut slider must be in USD Billions ($0-$3B)");
 for (const sel of ['id="regList"', 'class="pill-btn', 'class="tab-bar"', 'class="scenario-grid"', 'class="sandbox-box"', 'class="sandbox-output"', 'id="pingan"', 'id="qfin"', 'id="finv"', 'id="lx"', 'id="ant"']) {
   assert.ok(html.includes(sel), `index.html must include styles.css/app.js selector: ${sel}`);
