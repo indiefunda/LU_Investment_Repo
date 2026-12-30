@@ -8,8 +8,8 @@ Concise equity research site and downloadable dossier examining **Lufax Holding 
 ## Key Findings
 
 - **Deep Discount to Post-Reset Book:** Lufax trades at **0.069x YE26E tangible book ($105.12/ADS; $9.11B)** — less than the **$854M** book value of its 70% PACF stake alone (17.8% FY25 ROE, 1.3% NPL, 14.1% CAR).
-- **IFRS 9 Reserves Cushion 2027 Runoff:** With **$1.84B** (13.5% coverage) already reserved against YE26E SBO ($13.61B), shrinking SBO -35% in 2027 absorbs **$776M** of existing reserves mechanically. A **9.5%** 2027E P&L charge still covers **16.4% net cash charge-offs** while keeping ending coverage at **12.0%**.
-- **Leaner Operating Model:** Moving Shanghai HQ to Zhangjiang saves ~$3M/yr (total FY25 rent across 404 offices was $44M); payroll ($970M in FY25) drives >90% of future savings, cutting SBO OpEx from $730M (2027E) to $156M (2031E) after $105M severance.
+- **IFRS 9 Reserves Cushion Runoff:** Full staging runs through H1 2026 ($2.56B total; 47% Stage 2/3), and Sep 30 guarantee reserves dipped just -2.3% to $746M — supporting an **est. $1.84B (13.5%)** YE26E SBO reserve. If C-M3 inflows ease, -35% runoff in 2027 absorbs **$776M** mechanically (9.5% P&L charge covers 16.4% net charge-offs at 12.0% end coverage).
+- **Leaner OpEx & H2 2027 Breakeven:** Total FY25 rent across 404 offices was $44M (~$3M/yr HQ savings); payroll ($970M) drives >90% of cuts. H1 2026 already buried severance (Q2 Core OpEx hit $296M/qtr); cutting ~10k–12k SBO staff ($105M; 4–5 month payback) pulls clean OpEx near **~$255M/qtr** — breakeven once impairments drop below **~$485M/qtr** (vs. $676M Q3).
 - **Licensed CFC Funding Edge:** In Q3 2026, Lufax was the only major peer reporting falling funding costs (SBO 3.6%, PACF est. 2.4% debt cost), while unlicensed peers QFIN (+15 bps) and FINV China (+60 bps to 4.3%) paid up.
 
 ## 2031 Valuation Summary ($7.22 Entry, Ordinary 10% WHT)

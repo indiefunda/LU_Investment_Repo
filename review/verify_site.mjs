@@ -271,7 +271,8 @@ assert.ok(readmeWords < 500, `README.md words must stay lean (<500), got ${readm
 const forbiddenClutter = [
   "Round 7", "Round 6", "Round 5", "QA log", "qa_and_external_review_log",
   "External static", "Fact-Checking Static", "Zero-Hallucination", "stylized",
-  "HKEX Rule 2.10", "PwC withdrew", "Nuclear TBV Floor", "¥", "RMB "
+  "HKEX Rule 2.10", "PwC withdrew", "Nuclear TBV Floor", "confirms legacy SBO cash burn",
+  "¥", "RMB "
 ];
 for (const [name, text] of [["index.html", visibleHtml], ["dossier.md", dossier], ["README.md", readme]]) {
   for (const bad of forbiddenClutter) {
@@ -284,7 +285,8 @@ for (const [name, text] of [["index.html", html], ["dossier.md", dossier]]) {
   for (const needle of [
     "6.67 CNY/USD", "$7.22", "$105.12", "$106.09", "$69.88", "$854M",
     "$37.28", "$17.53", "$57.58", "$8.64", "+45.2%", "+36.3%", "4.43x",
-    "$27.70", "$27.67", "$1,838", "$776", "16.4%", "9.5%", "$105", "$44M", "$3M/yr", "94.81%"
+    "$27.70", "$27.67", "$1,838", "$776", "16.4%", "9.5%", "$105", "$44M", "$3M/yr", "94.81%",
+    "4–5 month payback", "$485M/qtr"
   ]) {
     assert.ok(text.includes(needle), `${name} must contain verified USD anchor: ${needle}`);
   }
