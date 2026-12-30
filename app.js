@@ -15,6 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initCharts();
   initValuationSandbox();
   initTriangulationUI();
+  initGlossaryTooltips();
 });
 
 /* 1. Reading Progress Bar & Active Section Highlight */
@@ -141,6 +142,10 @@ function initRegExplorer() {
       </article>
     `;
     }).join("");
+
+    if (typeof annotateGlossary === "function") {
+      annotateGlossary(listEl);
+    }
   }
 
   render();
@@ -1111,4 +1116,371 @@ function initValuationSandbox() {
   }
 
   applyPreset("base");
+}
+
+/* 7. Plain-English Glossary Annotator & Hover/Focus/Tap Pop-Up Controller */
+let _glossaryIndex = null;
+
+function getGlossaryIndex() {
+  if (_glossaryIndex) return _glossaryIndex;
+  const entries = (window.LU_DATA && Array.isArray(window.LU_DATA.glossary))
+    ? window.LU_DATA.glossary
+    : [];
+  const byId = new Map();
+  const patternToId = new Map();
+  const allPatterns = [];
+
+  for (const entry of entries) {
+    byId.set(entry.id, entry);
+    const pats = Array.isArray(entry.patterns) ? entry.patterns : [entry.term];
+    for (const p of pats) {
+      if (!p || patternToId.has(p)) continue;
+      patternToId.set(p, entry.id);
+      allPatterns.push(p);
+    }
+  }
+
+  // Sort longest-first so compound terms (P/TBV, 90+ DPD, IFRS 9, Rule 2.10) win over shorter tokens
+  allPatterns.sort((a, b) => b.length - a.length);
+
+  const escaped = allPatterns.map(p => p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  const regex = escaped.length
+    ? new RegExp(`(?<![A-Za-z0-9_])(${escaped.join("|")})(?![A-Za-z0-9_])`, "g")
+    : null;
+
+  _glossaryIndex = { byId, patternToId, regex };
+  return _glossaryIndex;
+}
+
+const GLOSSARY_SKIP_SELECTOR = [
+  "script", "style", "canvas", "input", "textarea", "select", "option",
+  "a", "button", "summary", "h1", "h2",
+  ".brand", ".nav-links", ".person-avatar", ".scen-card",
+  ".chart-canvas-wrap", ".glossary-term", ".glossary-popover",
+  "#sandboxPresetNote", "#outPrice", "#outIrr", "#outDivs",
+  "#outMoic", "#outTbv", "#outNi", "#outPe", "#outCar", "#outExpIrr", "#triDiffGap"
+].join(",");
+
+function annotateGlossary(rootEl) {
+  if (!rootEl || typeof document === "undefined" || !document.createTreeWalker) return 0;
+  const { patternToId, regex } = getGlossaryIndex();
+  if (!regex) return 0;
+
+  const walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT, {
+    acceptNode(node) {
+      if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+      const parent = node.parentElement;
+      if (!parent) return NodeFilter.FILTER_REJECT;
+      if (parent.closest(GLOSSARY_SKIP_SELECTOR)) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    }
+  });
+
+  const nodes = [];
+  let current;
+  while ((current = walker.nextNode())) {
+    nodes.push(current);
+  }
+
+  let wrappedCount = 0;
+  for (const textNode of nodes) {
+    const text = textNode.nodeValue;
+    regex.lastIndex = 0;
+    if (!regex.test(text)) continue;
+
+    regex.lastIndex = 0;
+    const frag = document.createDocumentFragment();
+    let lastIdx = 0;
+    let match;
+
+    while ((match = regex.exec(text)) !== null) {
+      const matched = match[1];
+      const id = patternToId.get(matched);
+      if (!id) continue;
+
+      if (match.index > lastIdx) {
+        frag.appendChild(document.createTextNode(text.slice(lastIdx, match.index)));
+      }
+
+      const span = document.createElement("span");
+      span.className = "glossary-term";
+      span.tabIndex = 0;
+      span.setAttribute("role", "button");
+      span.setAttribute("aria-haspopup", "true");
+      span.setAttribute("aria-expanded", "false");
+      span.setAttribute("data-glossary-id", id);
+      span.textContent = matched;
+      frag.appendChild(span);
+
+      wrappedCount++;
+      lastIdx = match.index + matched.length;
+    }
+
+    if (lastIdx === 0) continue;
+    if (lastIdx < text.length) {
+      frag.appendChild(document.createTextNode(text.slice(lastIdx)));
+    }
+    textNode.parentNode.replaceChild(frag, textNode);
+  }
+
+  return wrappedCount;
+}
+
+function initGlossaryTooltips() {
+  if (!window.LU_DATA || !Array.isArray(window.LU_DATA.glossary) || !window.LU_DATA.glossary.length) return;
+  const { byId } = getGlossaryIndex();
+
+  let pop = document.getElementById("glossaryPopover");
+  if (!pop) {
+    pop = document.createElement("div");
+    pop.id = "glossaryPopover";
+    pop.className = "glossary-popover placement-top";
+    pop.setAttribute("role", "tooltip");
+    pop.setAttribute("aria-hidden", "true");
+
+    const header = document.createElement("div");
+    header.className = "gp-header";
+
+    const badges = document.createElement("div");
+    badges.className = "gp-badges";
+    const catEl = document.createElement("span");
+    catEl.className = "gp-cat";
+    const termEl = document.createElement("span");
+    termEl.className = "gp-term";
+    badges.append(catEl, termEl);
+
+    const closeBtn = document.createElement("button");
+    closeBtn.type = "button";
+    closeBtn.className = "gp-close";
+    closeBtn.setAttribute("aria-label", "Close explanation");
+    closeBtn.textContent = "\u00D7";
+
+    header.append(badges, closeBtn);
+
+    const titleEl = document.createElement("div");
+    titleEl.className = "gp-title";
+    const plainEl = document.createElement("p");
+    plainEl.className = "gp-plain";
+    const ctxEl = document.createElement("p");
+    ctxEl.className = "gp-context";
+    const ctxLabel = document.createElement("strong");
+    ctxLabel.textContent = "In Lufax: ";
+    const ctxText = document.createElement("span");
+    ctxEl.append(ctxLabel, ctxText);
+
+    const arrowEl = document.createElement("div");
+    arrowEl.className = "gp-arrow";
+
+    pop.append(header, titleEl, plainEl, ctxEl, arrowEl);
+    document.body.appendChild(pop);
+  }
+
+  const catEl = pop.querySelector(".gp-cat");
+  const termEl = pop.querySelector(".gp-term");
+  const titleEl = pop.querySelector(".gp-title");
+  const plainEl = pop.querySelector(".gp-plain");
+  const ctxEl = pop.querySelector(".gp-context");
+  const ctxText = ctxEl.querySelector("span");
+  const closeBtn = pop.querySelector(".gp-close");
+
+  let activeTarget = null;
+  let pinned = false;
+  let openScrollY = 0;
+  let closeTimer = null;
+
+  function clearCloseTimer() {
+    if (closeTimer) {
+      clearTimeout(closeTimer);
+      closeTimer = null;
+    }
+  }
+
+  function scheduleClose() {
+    if (pinned) return;
+    clearCloseTimer();
+    closeTimer = setTimeout(() => closePopover(), 160);
+  }
+
+  function positionPopover(target) {
+    if (!target || !target.isConnected) return;
+    const rect = target.getBoundingClientRect();
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const pad = 12;
+    const gap = 10;
+
+    // Measure popover size at current viewport width
+    const popRect = pop.getBoundingClientRect();
+    const popW = popRect.width || Math.min(340, vw - pad * 2);
+    const popH = popRect.height || 160;
+
+    const anchorCenterX = rect.left + rect.width / 2;
+    let left = anchorCenterX - popW / 2;
+    left = Math.max(pad, Math.min(vw - popW - pad, left));
+
+    const spaceAbove = rect.top - 64; // keep clear of sticky masthead
+    const placeBottom = spaceAbove < popH + gap && (vh - rect.bottom) >= spaceAbove;
+
+    let top;
+    if (placeBottom) {
+      top = Math.min(vh - popH - pad, rect.bottom + gap);
+      pop.classList.remove("placement-top");
+      pop.classList.add("placement-bottom");
+    } else {
+      top = Math.max(pad, rect.top - popH - gap);
+      pop.classList.remove("placement-bottom");
+      pop.classList.add("placement-top");
+    }
+
+    const arrowLeft = Math.max(18, Math.min(popW - 18, anchorCenterX - left));
+    pop.style.left = `${Math.round(left)}px`;
+    pop.style.top = `${Math.round(top)}px`;
+    pop.style.setProperty("--arrow-left", `${Math.round(arrowLeft)}px`);
+  }
+
+  function openPopover(target, shouldPin = false) {
+    const id = target.getAttribute("data-glossary-id");
+    const entry = byId.get(id);
+    if (!entry) return;
+
+    clearCloseTimer();
+    if (activeTarget && activeTarget !== target) {
+      activeTarget.classList.remove("is-active");
+      activeTarget.setAttribute("aria-expanded", "false");
+      activeTarget.removeAttribute("aria-describedby");
+    }
+
+    activeTarget = target;
+    pinned = shouldPin;
+    openScrollY = window.scrollY;
+
+    catEl.textContent = entry.category;
+    termEl.textContent = entry.term;
+    titleEl.textContent = entry.title;
+    plainEl.textContent = entry.plain;
+    if (entry.context) {
+      ctxText.textContent = entry.context;
+      ctxEl.hidden = false;
+    } else {
+      ctxEl.hidden = true;
+    }
+
+    target.classList.add("is-active");
+    target.setAttribute("aria-expanded", "true");
+    target.setAttribute("aria-describedby", "glossaryPopover");
+
+    pop.setAttribute("aria-hidden", "false");
+    pop.classList.add("open");
+    positionPopover(target);
+  }
+
+  function closePopover() {
+    clearCloseTimer();
+    if (activeTarget) {
+      activeTarget.classList.remove("is-active");
+      activeTarget.setAttribute("aria-expanded", "false");
+      activeTarget.removeAttribute("aria-describedby");
+      activeTarget = null;
+    }
+    pinned = false;
+    pop.classList.remove("open");
+    pop.setAttribute("aria-hidden", "true");
+  }
+
+  // Initial pass over main content (regList was already populated by initRegExplorer)
+  const mainEl = document.querySelector("main") || document.body;
+  annotateGlossary(mainEl);
+
+  // Desktop hover (delegated so dynamically filtered regList cards work)
+  document.addEventListener("mouseover", e => {
+    const term = e.target.closest && e.target.closest(".glossary-term");
+    if (term) {
+      if (pinned && activeTarget !== term) {
+        // Hovering another term while not actively locked? Keep pinned until clicked/closed on touch,
+        // or switch seamlessly if using a fine pointer.
+        if (window.matchMedia && window.matchMedia("(hover: hover)").matches) {
+          openPopover(term, false);
+        }
+        return;
+      }
+      openPopover(term, pinned && activeTarget === term);
+    } else if (e.target.closest && e.target.closest("#glossaryPopover")) {
+      clearCloseTimer();
+    }
+  });
+
+  document.addEventListener("mouseout", e => {
+    const fromTerm = e.target.closest && e.target.closest(".glossary-term");
+    const fromPop = e.target.closest && e.target.closest("#glossaryPopover");
+    if (!fromTerm && !fromPop) return;
+    const to = e.relatedTarget;
+    if (to && to.closest && (to.closest(".glossary-term") === activeTarget || to.closest("#glossaryPopover"))) {
+      return;
+    }
+    scheduleClose();
+  });
+
+  // Keyboard accessibility
+  document.addEventListener("focusin", e => {
+    const term = e.target.closest && e.target.closest(".glossary-term");
+    if (term) openPopover(term, false);
+  });
+
+  document.addEventListener("focusout", e => {
+    const term = e.target.closest && e.target.closest(".glossary-term");
+    if (!term) return;
+    const to = e.relatedTarget;
+    if (to && to.closest && to.closest("#glossaryPopover")) return;
+    scheduleClose();
+  });
+
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && activeTarget) {
+      closePopover();
+    } else if ((e.key === "Enter" || e.key === " ") && e.target.closest) {
+      const term = e.target.closest(".glossary-term");
+      if (term) {
+        e.preventDefault();
+        if (activeTarget === term && pinned) {
+          closePopover();
+        } else {
+          openPopover(term, true);
+        }
+      }
+    }
+  });
+
+  // Click / mobile tap toggle
+  document.addEventListener("click", e => {
+    if (e.target === closeBtn || closeBtn.contains(e.target)) {
+      e.preventDefault();
+      closePopover();
+      return;
+    }
+    const term = e.target.closest && e.target.closest(".glossary-term");
+    if (term) {
+      e.stopPropagation();
+      if (activeTarget === term && pinned) {
+        closePopover();
+      } else {
+        openPopover(term, true);
+      }
+      return;
+    }
+    if (e.target.closest && e.target.closest("#glossaryPopover")) return;
+    if (activeTarget) closePopover();
+  });
+
+  // Keep viewport clean on scroll / resize
+  window.addEventListener("scroll", () => {
+    if (activeTarget && Math.abs(window.scrollY - openScrollY) > 80) {
+      closePopover();
+    }
+  }, { passive: true });
+
+  window.addEventListener("resize", () => {
+    if (activeTarget) {
+      positionPopover(activeTarget);
+    }
+  }, { passive: true });
 }

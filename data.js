@@ -570,5 +570,674 @@ window.LU_DATA = {
       luDetail: "Because Lufax's loans sit under 24%, delinquent accounts remain legally enforceable via PRC courts and arbitration.",
       players: ["Lufax (Enforceable)", "36% Grey Lenders"]
     }
+  ],
+
+  glossary: [
+    // --- Lufax Entities & Engines ---
+    {
+      id: "sbo",
+      term: "SBO",
+      patterns: ["SBO"],
+      category: "Lufax Engine",
+      title: "Small Business Owner Lending",
+      plain: "Lufax's older, shrinking business that makes larger loans to small business owners — often through offline sales teams across China.",
+      context: "Lufax is exiting unprofitable SBO regions and shrinking this book from $14.48B (Q3 2026) toward $4.46B by 2031E."
+    },
+    {
+      id: "pacf",
+      term: "PACF",
+      patterns: ["PACF"],
+      category: "Lufax Engine",
+      title: "Ping An Consumer Finance",
+      plain: "Lufax's fast-growing, profitable consumer lending unit that makes small personal loans online across China using a scarce national banking-style license.",
+      context: "Lufax owns 70% (Ping An owns 30%). PACF already drives 68% of new loans, and its $854M book value exceeds Lufax's entire $626M market cap."
+    },
+    {
+      id: "cfc",
+      term: "CFC",
+      patterns: ["CFCs", "CFC"],
+      category: "Lufax Engine",
+      title: "Consumer Finance Company (Licensed)",
+      plain: "A special national lending license issued by China's banking regulator. Only 31 exist nationwide, letting holders borrow cheaply from big banks like a regulated financial institution.",
+      context: "Unlicensed online loan apps lack a CFC license, which is why they saw funding costs jump while PACF borrows at an estimated ~2.4% debt cost."
+    },
+    {
+      id: "paoh",
+      term: "PAOH",
+      patterns: ["PAOH"],
+      category: "Lufax Engine",
+      title: "Ping An Overseas Holdings",
+      plain: "A Hong Kong subsidiary of Ping An Group (China's insurance giant and Lufax's controlling shareholder) that holds Lufax shares and convertible bonds.",
+      context: "PAOH holds Lufax's last $508M convertible note maturing Oct 8, 2027 (convertible only if the stock hits $46.40/ADS)."
+    },
+    {
+      id: "paob",
+      term: "PAOB",
+      patterns: ["PAOB", "PAObank"],
+      category: "Lufax Engine",
+      title: "Ping An OneConnect Bank (Hong Kong)",
+      plain: "A licensed digital bank in Hong Kong owned by Lufax that focuses on serving small and medium businesses.",
+      context: "Small relative to Lufax's mainland lending books; corporate/PAOB drag eases from -$87M in 2027E to -$6M by 2031E in the Base Case."
+    },
+    {
+      id: "puhui",
+      term: "Puhui",
+      patterns: ["Puhui"],
+      category: "Lufax Engine",
+      title: "Ping An Puhui (Legacy SBO Brand)",
+      plain: "The operating subsidiary acquired by Lufax in 2016 that runs its traditional small-business loan business (also called Ping An Rongyi).",
+      context: "Most of the $1.42B non-cash goodwill and trademark write-down announced on Dec 29, 2026 came from scaling down Puhui."
+    },
+
+    // --- Shares, Valuation & Returns ---
+    {
+      id: "ads",
+      term: "ADS",
+      patterns: ["ADSs", "ADS"],
+      category: "Valuation",
+      title: "American Depositary Share",
+      plain: "A U.S.-listed stock certificate that lets investors buy shares of a foreign company in dollars on the NYSE. One certificate bundles multiple underlying ordinary shares.",
+      context: "For Lufax (ticker LU), 1 ADS represents 20 ordinary shares traded in Hong Kong (6623.HK), with 86.67M ADSs outstanding."
+    },
+    {
+      id: "adr",
+      term: "ADR",
+      patterns: ["ADRs", "ADR"],
+      category: "Valuation",
+      title: "American Depositary Receipt",
+      plain: "Another name for an ADS — the U.S. bank program that holds a foreign company's home-market shares and handles currency conversion and dividend payouts for U.S. investors.",
+      context: "The depositary bank charges a small annual fee ($0.05/ADS) deducted directly from cash dividends paid to LU shareholders."
+    },
+    {
+      id: "tbv",
+      term: "TBV",
+      patterns: ["TBV"],
+      category: "Valuation",
+      title: "Tangible Book Value",
+      plain: "What a company's owners would theoretically have left after paying all debts and throwing away 'non-physical' accounting items like goodwill and trademarks.",
+      context: "After the Dec 29 reset, Lufax's YE26E TBV is $9.11B ($105.12/ADS) — roughly 14.6x its $7.22 stock price."
+    },
+    {
+      id: "ptbv",
+      term: "P/TBV",
+      patterns: ["P/TBV", "P / TBV"],
+      category: "Valuation",
+      title: "Price-to-Tangible-Book Ratio",
+      plain: "Stock price divided by tangible book value per share. Below 1.0x means you are buying the company's hard net assets for less than 100 cents on the dollar.",
+      context: "Lufax trades at just 0.069x TBV (~7 cents on the dollar); our 2031 Base Case assumes it re-rates to a still-modest 0.35x."
+    },
+    {
+      id: "pb",
+      term: "P/B",
+      patterns: ["P/B"],
+      category: "Valuation",
+      title: "Price-to-Book Ratio",
+      plain: "Stock price divided by total reported shareholders' equity per share (including goodwill and intangible assets).",
+      context: "Post-reset, Lufax's reported book value is $106.09/ADS — putting the $7.22 stock at 0.068x P/B."
+    },
+    {
+      id: "pe",
+      term: "P/E",
+      patterns: ["P/E"],
+      category: "Valuation",
+      title: "Price-to-Earnings Ratio",
+      plain: "How many dollars investors pay for every $1 of annual net profit. Lower numbers generally mean a cheaper stock relative to its earnings.",
+      context: "Our 2031 Base target of $37.28/ADS equals just 6.6x projected 2031 earnings ($493M)."
+    },
+    {
+      id: "irr",
+      term: "IRR",
+      patterns: ["IRR"],
+      category: "Valuation",
+      title: "Internal Rate of Return",
+      plain: "Your average yearly compounded return (like an annual interest rate) including both stock price changes and cash dividends received along the way.",
+      context: "The Base Case projects a +45.2% annual IRR from $7.22; the 4-state probability-weighted expected IRR is +36.3%."
+    },
+    {
+      id: "moic",
+      term: "MOIC",
+      patterns: ["MOIC"],
+      category: "Valuation",
+      title: "Multiple on Invested Capital",
+      plain: "Total cash you get back (final share value plus all dividends) divided by the cash you put in. 2.0x means you doubled your money; 5.0x means five times back.",
+      context: "Base Case delivers 5.92x ($59,200 per $10,000 invested); the probability-weighted average across all 4 states is 4.43x."
+    },
+    {
+      id: "roe",
+      term: "ROE",
+      patterns: ["ROE"],
+      category: "Valuation",
+      title: "Return on Equity",
+      plain: "Annual net profit divided by shareholders' equity — showing how much profit a lender earns on every $100 of its own capital.",
+      context: "PACF earned a strong 17.8% standalone ROE in FY25; consolidated Lufax recovers to 5.3% ROE by 2031E in the Base Case."
+    },
+    {
+      id: "rotce",
+      term: "ROTCE",
+      patterns: ["ROTCE"],
+      category: "Valuation",
+      title: "Return on Tangible Common Equity",
+      plain: "Same as ROE, but strips out goodwill and intangible assets from equity so you measure profit against hard capital only.",
+      context: "In our downside stress checks (+60 bps credit / zero DTA), Lufax's 2031E ROTCE lands near 4.5%–4.6%."
+    },
+    {
+      id: "roal",
+      term: "RoAL",
+      patterns: ["RoAL"],
+      category: "Valuation",
+      title: "Return on Average Loans",
+      plain: "Annual net profit divided by the average size of the loan book — showing how many pennies a lender keeps per $1 of loans after paying funding, costs, losses, and tax.",
+      context: "PACF earned 2.18% RoAL in FY25 (~$2.18 profit per $100 lent); our model conservatively uses 2.00% long-term."
+    },
+    {
+      id: "cagr",
+      term: "CAGR",
+      patterns: ["CAGR"],
+      category: "Valuation",
+      title: "Compound Annual Growth Rate",
+      plain: "The steady year-over-year growth rate that would take a number from its starting size to its ending size over several years.",
+      context: "Our Base Case assumes PACF's loan book grows at a 16.0% CAGR from 2026 to 2031 ($10.57B Q3 2026 to $23.2B)."
+    },
+    {
+      id: "coe",
+      term: "CoE",
+      patterns: ["CoE"],
+      category: "Valuation",
+      title: "Cost of Equity",
+      plain: "The minimum yearly return stock investors demand to take on the risk of owning a company — used to decide what price/book multiple a bank deserves.",
+      context: "We use a conservative 14% CoE for our downside stress checks (far above typical U.S. banks, reflecting China/governance risk)."
+    },
+    {
+      id: "bps",
+      term: "bps",
+      patterns: ["bps"],
+      category: "Valuation",
+      title: "Basis Points (0.01% Each)",
+      plain: "Finance shorthand for hundredths of a percent. 100 bps equals 1.00%, so +60 bps means +0.60% and -80 bps means -0.80%.",
+      context: "Used for rate moves — for example, FINV China's funding cost jumped +60 bps (+0.60%) in Q3 2026 while Lufax SBO dropped -80 bps YoY."
+    },
+
+    // --- Financials, Cash Flow & Taxes ---
+    {
+      id: "pl",
+      term: "P&L",
+      patterns: ["P&L"],
+      category: "Accounting & Tax",
+      title: "Profit & Loss Statement (Income Statement)",
+      plain: "The report card showing revenue coming in, expenses and bad-loan charges going out, and the resulting profit or loss over a quarter or year.",
+      context: "Crucial for Lufax because large non-cash write-downs can push the P&L deeply negative even when tangible cash equity is barely changed."
+    },
+    {
+      id: "opex",
+      term: "OpEx",
+      patterns: ["OpEx"],
+      category: "Accounting & Tax",
+      title: "Operating Expenses",
+      plain: "Day-to-day running costs such as staff salaries, office rent, tech systems, and customer servicing — excluding bad-loan losses and interest paid on debt.",
+      context: "Payroll was 60% of Lufax's FY25 OpEx ($970M). Exiting SBO regions cuts SBO OpEx from $730M (2027E) to $156M (2031E)."
+    },
+    {
+      id: "sm",
+      term: "S&M",
+      patterns: ["S&M"],
+      category: "Accounting & Tax",
+      title: "Sales & Marketing Expenses",
+      plain: "Costs spent finding new borrowers — offline sales-team pay, commissions, and marketing campaigns.",
+      context: "Lufax's H1 2026 S&M line already included severance paid to dismissed low-productivity sales staff."
+    },
+    {
+      id: "ppop",
+      term: "PPOP",
+      patterns: ["PPOP"],
+      category: "Accounting & Tax",
+      title: "Pre-Provision Operating Profit",
+      plain: "Core profit earned before subtracting bad-loan losses and income taxes. It measures how much earnings power a lender has to absorb loan defaults.",
+      context: "In our Base Case, clean OpEx pulls PPOP near ~$565M/qtr by H2 2027 — comfortably covering impairments below ~$485M/qtr."
+    },
+    {
+      id: "ni",
+      term: "NI",
+      patterns: ["NI"],
+      category: "Accounting & Tax",
+      title: "Net Income (Bottom-Line Profit)",
+      plain: "What's left after every expense, bad-loan charge, interest bill, and income tax is subtracted from revenue.",
+      context: "Tables separate 'Owner NI' (the portion belonging to LU shareholders) from PACF's 30% minority-partner share."
+    },
+    {
+      id: "nci",
+      term: "NCI",
+      patterns: ["NCI"],
+      category: "Accounting & Tax",
+      title: "Non-Controlling Interest (Minority Interest)",
+      plain: "The slice of a subsidiary's profit and equity owned by outside partners rather than the parent company's shareholders.",
+      context: "Ping An owns 30% of PACF, so 30% of PACF's profit appears as Minority Interest / NCI (~93% of Lufax's total NCI in FY25)."
+    },
+    {
+      id: "dta",
+      term: "DTA",
+      patterns: ["DTA"],
+      category: "Accounting & Tax",
+      title: "Deferred Tax Asset",
+      plain: "A future tax credit on the balance sheet — created when accounting losses or bad-loan reserves haven't yet been deducted on the company's actual tax return.",
+      context: "Lufax wrote down $825M of DTA on Dec 29 because a smaller SBO business may not earn enough profit to use it. Zero cash left the bank."
+    },
+    {
+      id: "ias12",
+      term: "IAS 12",
+      patterns: ["IAS 12"],
+      category: "Accounting & Tax",
+      title: "International Accounting Standard 12 (Income Taxes)",
+      plain: "The global accounting rule requiring companies to write down future tax credits (DTAs) if they can no longer prove they'll make enough future profit to use them.",
+      context: "Explains the Dec 29 DTA write-down: shrinking SBO reduces future taxable profit — it does not automatically mean ongoing cash burn."
+    },
+    {
+      id: "wht",
+      term: "WHT",
+      patterns: ["WHT"],
+      category: "Accounting & Tax",
+      title: "Dividend Withholding Tax",
+      plain: "A tax China charges whenever cash profits are sent from a mainland Chinese subsidiary up to an offshore holding company (like Cayman Islands / Hong Kong).",
+      context: "Our model deducts the full 10% ordinary WHT from shareholder dividends and models $50.8M WHT on the Oct 2027 CPN repayment."
+    },
+    {
+      id: "vat",
+      term: "VAT",
+      patterns: ["VAT"],
+      category: "Accounting & Tax",
+      title: "Value-Added Tax (China's 6% Financial Tax)",
+      plain: "A sales-style tax China charges directly on interest and loan service fees before the lender counts its net revenue.",
+      context: "China's 6% VAT trims roughly 0.9%–1.2% off every lender's headline borrower APR right off the top."
+    },
+    {
+      id: "cac",
+      term: "CAC",
+      patterns: ["CAC"],
+      category: "Accounting & Tax",
+      title: "Customer Acquisition Cost",
+      plain: "Fees paid to online platforms, apps, or brokers to bring in a new borrower.",
+      context: "Under IFRS 9, PACF subtracts online traffic fees straight out of interest income instead of putting them in S&M OpEx."
+    },
+    {
+      id: "gaap",
+      term: "GAAP",
+      patterns: ["GAAP"],
+      category: "Accounting & Tax",
+      title: "Generally Accepted Accounting Principles",
+      plain: "Official standardized accounting profit (reported headline earnings), as opposed to adjusted or 'cash-only' metrics.",
+      context: "Used loosely in the memo for standard headline earnings breakeven (alongside IFRS, the formal rulebook Lufax files under)."
+    },
+    {
+      id: "fx",
+      term: "FX",
+      patterns: ["FX"],
+      category: "Accounting & Tax",
+      title: "Foreign Exchange Rate",
+      plain: "The conversion rate between two currencies — here, how many Chinese yuan (CNY) equal one U.S. dollar (USD).",
+      context: "Every number in this report is converted at 6.67 CNY per USD (Dec 30, 2026 spot) so U.S. readers see one consistent currency."
+    },
+    {
+      id: "yoy",
+      term: "YoY",
+      patterns: ["YoY"],
+      category: "Accounting & Tax",
+      title: "Year-over-Year",
+      plain: "Comparing a period to the exact same period one year earlier (e.g., Q3 2026 vs. Q3 2025) to strip out seasonal swings.",
+      context: "In Q3 2026, PACF's new loan volume jumped +25.2% YoY while unlicensed peers plunged -41% to -87% YoY."
+    },
+    {
+      id: "qoq",
+      term: "QoQ",
+      patterns: ["QoQ"],
+      category: "Accounting & Tax",
+      title: "Quarter-over-Quarter",
+      plain: "Comparing one quarter directly against the quarter right before it (e.g., Q3 2026 vs. Q2 2026) to spot sudden trends.",
+      context: "Shows the immediate mid-2026 funding squeeze: FINV China's funding cost spiked +60 bps QoQ from Q2 to Q3 2026."
+    },
+    {
+      id: "gw",
+      term: "GW",
+      patterns: ["GW"],
+      category: "Accounting & Tax",
+      title: "Goodwill",
+      plain: "The extra price paid above net hard assets when buying another company in the past. It sits on the balance sheet but isn't cash or a real asset you can sell separately.",
+      context: "Lufax is wiping out almost all its legacy Puhui goodwill on Dec 29 (~$1.42B with trademarks), with zero impact on tangible book value."
+    },
+    {
+      id: "fi",
+      term: "FI",
+      patterns: ["FI"],
+      category: "Accounting & Tax",
+      title: "Financial Institutions (Reporting Group)",
+      plain: "Lufax's 20-F bucket for loans originated directly by its regulated financial entities (PACF, microloan units, and digital bank).",
+      context: "FY25 interest expense divided by average FI loans was 1.89% — a group proxy showing PACF's funding is much cheaper than peers'."
+    },
+
+    // --- Lending, Credit & IFRS 9 ---
+    {
+      id: "ifrs9",
+      term: "IFRS 9",
+      patterns: ["IFRS 9"],
+      category: "Credit & IFRS 9",
+      title: "International Financial Reporting Standard 9",
+      plain: "The accounting rule that forces lenders to set aside money for expected future bad loans upfront (Day 1) rather than waiting for borrowers to actually default.",
+      context: "Because Lufax already holds ~$1.84B in SBO reserves, shrinking SBO by 35% in 2027 mechanically absorbs $776M of existing cushion."
+    },
+    {
+      id: "ecl",
+      term: "ECL",
+      patterns: ["ECL"],
+      category: "Credit & IFRS 9",
+      title: "Expected Credit Loss (Loan-Loss Reserve)",
+      plain: "The rainy-day piggy bank deducted from a lender's loan book to cover loans expected to go unpaid in the future.",
+      context: "At Jun 30, 2026, Lufax held $2.56B in combined ECL reserves — 10.1% of its entire $25.4B loan and guarantee portfolio."
+    },
+    {
+      id: "stage1",
+      term: "Stage 1",
+      patterns: ["Stage 1"],
+      category: "Credit & IFRS 9",
+      title: "IFRS 9 Stage 1 (Performing / On-Time)",
+      plain: "Healthy loans where the borrower hasn't missed a payment. Lenders still set aside an upfront reserve for the next 12 months of possible defaults.",
+      context: "Lufax reserves 5.2% on Stage 1 on-BS loans and 6.7% on Stage 1 off-BS guarantees — already quite conservative for current loans."
+    },
+    {
+      id: "stage2",
+      term: "Stage 2",
+      patterns: ["Stage 2"],
+      category: "Credit & IFRS 9",
+      title: "IFRS 9 Stage 2 (Watchlist / Early Warning)",
+      plain: "Loans showing early trouble (even a single day late at Lufax). Lenders must immediately reserve expected losses over the entire remaining life of the loan.",
+      context: "Lufax covers 80.1% of Stage 2 on-BS loans and 87.5% of Stage 2 off-BS guarantees — leaving very little unreserved surprise."
+    },
+    {
+      id: "stage3",
+      term: "Stage 3",
+      patterns: ["Stage 3"],
+      category: "Credit & IFRS 9",
+      title: "IFRS 9 Stage 3 (Defaulted / Credit-Impaired)",
+      plain: "Loans that are seriously overdue (90+ days late) or considered defaulted.",
+      context: "Lufax already covers 82.2% of Stage 3 on-BS loans. Off-BS guarantees show zero Stage 3 because Lufax pays banks in cash at day 80."
+    },
+    {
+      id: "sicr",
+      term: "SICR",
+      patterns: ["SICR"],
+      category: "Credit & IFRS 9",
+      title: "Significant Increase in Credit Risk",
+      plain: "The trigger that bumps a loan from healthy Stage 1 into heavily reserved Stage 2.",
+      context: "In FY25, Lufax tightened SICR from 30+ days late down to 1+ day late — adding ~$613M to YE25 reserves ahead of today's stress."
+    },
+    {
+      id: "dpd",
+      term: "DPD",
+      patterns: ["90+ DPD", "30+ DPD", "80 DPD", "1+ DPD", "1–89 DPD", "1–79 DPD", "0 DPD", "DPD"],
+      category: "Credit & IFRS 9",
+      title: "Days Past Due",
+      plain: "How many calendar days a borrower is late on a scheduled payment. '0 DPD' is on time; '90+ DPD' means more than 3 months overdue.",
+      context: "Lufax flags loans at 1+ DPD, pays partner banks on guarantees at 80 DPD, and Q3 90+ DPD actually improved to 3.2%."
+    },
+    {
+      id: "cm3",
+      term: "C-M3",
+      patterns: ["C-M3"],
+      category: "Credit & IFRS 9",
+      title: "Current-to-Month-3 Roll Rate",
+      plain: "A monthly flow gauge showing what % of healthy, on-time loans slip past due and eventually become 90 days late. Lower is better.",
+      context: "SBO C-M3 ticked from 1.0% to 1.2% in Q3 2026 during China's debt-collection freeze (~14.4% annualized gross inflow before recoveries)."
+    },
+    {
+      id: "npl",
+      term: "NPL",
+      patterns: ["NPL"],
+      category: "Credit & IFRS 9",
+      title: "Non-Performing Loan Ratio",
+      plain: "The percentage of a lender's active loans that are 91+ days overdue (or restructured) and haven't been written off yet.",
+      context: "PACF's NPL was just 1.3% in Q3 2026. Note: small consumer loans turn over quickly, so actual annual charge-offs exceed the point-in-time NPL."
+    },
+    {
+      id: "netco",
+      term: "Net CO",
+      patterns: ["Net CO"],
+      category: "Credit & IFRS 9",
+      title: "Net Charge-Offs (Actual Cash Loan Losses)",
+      plain: "Loans written off as uncollectible minus any cash recovered later from delinquent borrowers. This is the real cash credit loss, distinct from accounting reserves.",
+      context: "In our 2027E Base Case, a 9.5% P&L charge still absorbs 16.4% Net CO because $776M comes out of existing reserves."
+    },
+    {
+      id: "onbs",
+      term: "On-BS",
+      patterns: ["On-BS", "on-BS"],
+      category: "Credit & IFRS 9",
+      title: "On-Balance-Sheet Loans",
+      plain: "Loans funded using the lender's own money or borrowed debt, sitting directly as assets on its balance sheet — the lender earns the interest and takes the loss.",
+      context: "PACF loans sit on-BS. QFIN's on-BS microloan book (35% net of total balance) is the part facing China's 12% pricing guidance."
+    },
+    {
+      id: "offbs",
+      term: "Off-BS",
+      patterns: ["Off-BS", "off-BS"],
+      category: "Credit & IFRS 9",
+      title: "Off-Balance-Sheet (Bank-Facilitated) Loans",
+      plain: "Loans where a partner bank puts up the cash, while the platform finds the borrower and often guarantees the loan if the borrower defaults.",
+      context: "Over 90% of FINV China's book is off-BS facilitation — exposing it directly when partner banks hike funding rates."
+    },
+    {
+      id: "apr",
+      term: "APR",
+      patterns: ["APRs", "APR"],
+      category: "Credit & IFRS 9",
+      title: "Annual Percentage Rate (Borrower Interest Rate)",
+      plain: "The total yearly cost a borrower pays on a loan, combining interest and mandatory fees (like guarantee or service fees).",
+      context: "PACF charges ~16.4% APR (well under China's 24% judicial reference), keeping its loans legally enforceable and regulator-friendly."
+    },
+    {
+      id: "lpr",
+      term: "LPR",
+      patterns: ["LPR"],
+      category: "Credit & IFRS 9",
+      title: "China Loan Prime Rate (1-Year Benchmark)",
+      plain: "China's main benchmark interest rate set monthly for prime bank loans — currently 3.00%. Regulators cap certain loans at '4x LPR' (12%).",
+      context: "Both PACF (~2.4% est. debt cost) and Lufax SBO (3.6%) borrow near or below peers paying 4.0%–4.3%."
+    },
+    {
+      id: "car",
+      term: "CAR",
+      patterns: ["CAR"],
+      category: "Credit & IFRS 9",
+      title: "Capital Adequacy Ratio",
+      plain: "A bank safety score measuring a lender's capital cushion divided by its risk-weighted loans. Regulators require CFCs to stay at or above 10.5%.",
+      context: "PACF stood at a strong 14.1% CAR in Q3 2026 and stays at ≥12.9% every year in our Base Case — even while doubling its loan book."
+    },
+    {
+      id: "tier2",
+      term: "Tier-2",
+      patterns: ["Tier-2"],
+      category: "Credit & IFRS 9",
+      title: "Tier-2 Supplementary Capital",
+      plain: "Secondary safety cushion (like subordinated long-term bonds or excess bad-loan reserves) that regulators let lenders count alongside equity for CAR.",
+      context: "Our model assumes a flat +1.8% Tier-2 add-on on top of PACF's equity-to-loans ratio."
+    },
+    {
+      id: "abs",
+      term: "ABS",
+      patterns: ["ABS"],
+      category: "Credit & IFRS 9",
+      title: "Asset-Backed Securities",
+      plain: "Bonds backed by a bundle of thousands of customer loans. Lenders sell them to institutional investors to get cheap, long-term funding cash.",
+      context: "Licensed CFCs like PACF can tap China's interbank and ABS markets — senior tranches have priced far below non-bank funding."
+    },
+    {
+      id: "fvtpl",
+      term: "FVTPL",
+      patterns: ["FVTPL"],
+      category: "Credit & IFRS 9",
+      title: "Fair Value Through Profit or Loss",
+      plain: "Investments (like bonds, funds, or trust products) whose market value is re-priced every quarter, with gains or losses hitting the P&L right away.",
+      context: "Lufax holds $524M carrying value of past-due FVTPL trust/debt assets ($1.17B face), which our Base Case writes down 100% on Day 1."
+    },
+    {
+      id: "level3",
+      term: "Level 3",
+      patterns: ["Level 3"],
+      category: "Credit & IFRS 9",
+      title: "Level 3 (Hard-to-Value / Illiquid) Assets",
+      plain: "The least transparent accounting bucket — assets with no active market price, so management estimates their value using internal models.",
+      context: "Lufax held $785M of Level 3 FVTPL investments at Jun 30, 2026 ($524M past-due plus $261M performing/other)."
+    },
+    {
+      id: "repo",
+      term: "Repo",
+      patterns: ["Repo", "repo"],
+      category: "Credit & IFRS 9",
+      title: "Repurchase Agreement (Collateralized Short-Term Loan)",
+      plain: "Borrowing cash short-term by temporarily handing over bonds or investments as collateral, with an agreement to buy them back later.",
+      context: "About $570M of Lufax's investment portfolio is pledged as collateral against repo borrowings — meaning that slice isn't freely spendable."
+    },
+
+    // --- Governance, Filings & China Rules ---
+    {
+      id: "6k",
+      term: "6-K",
+      patterns: ["6-Ks", "6-K"],
+      category: "Regulation & Governance",
+      title: "Form 6-K (Foreign Company Current Report)",
+      plain: "The SEC filing used by foreign companies listed in the U.S. to report quarterly earnings, board votes, profit warnings, and major news between annual reports.",
+      context: "Lufax's Dec 22 EGM vote and Dec 29 profit warning / strategic pivot were both filed via Form 6-K."
+    },
+    {
+      id: "20f",
+      term: "20-F",
+      patterns: ["20-F"],
+      category: "Regulation & Governance",
+      title: "Form 20-F (Foreign Company Annual Report)",
+      plain: "The foreign equivalent of a U.S. company's 10-K — the full audited yearly report with detailed financial notes, risk factors, and staff counts.",
+      context: "Lufax's FY25 20-F gives the audited PACF balance sheet, lease totals ($44M across 404 offices), and payroll ($970M)."
+    },
+    {
+      id: "13da",
+      term: "13D/A",
+      patterns: ["13D/A"],
+      category: "Regulation & Governance",
+      title: "Schedule 13D Amendment (Major Owner Filing)",
+      plain: "A U.S. filing that major shareholders owning 5%+ of a stock must update whenever their stake, voting power, or financing agreements change.",
+      context: "Ping An's Dec 9, 2026 13D/A confirmed its 66.85% voting stake and the PAOH convertible-note extension terms."
+    },
+    {
+      id: "egm",
+      term: "EGM",
+      patterns: ["EGM"],
+      category: "Regulation & Governance",
+      title: "Extraordinary General Meeting",
+      plain: "A special shareholder vote held outside the regular annual meeting to approve major deals, mergers, or related-party agreements.",
+      context: "At the Dec 22, 2026 EGM, independent shareholders passed Ping An's 2027–2028 service & guarantee renewals at 94.81% For."
+    },
+    {
+      id: "cct",
+      term: "CCT",
+      patterns: ["CCT"],
+      category: "Regulation & Governance",
+      title: "Continuing Connected Transaction",
+      plain: "Ongoing business contracts between a listed company and its controlling shareholder — under Hong Kong rules, independent minority shareholders must vote to approve dollar caps.",
+      context: "Covers PACF's use of Ping An tech, traffic, and guarantees ($0.83B–$1.05B service cap; $4.65B–$5.45B guarantee cap for 2027–28)."
+    },
+    {
+      id: "cpn",
+      term: "CPN",
+      patterns: ["CPN"],
+      category: "Regulation & Governance",
+      title: "Convertible Promissory Note",
+      plain: "A loan/IOU that can either be paid back in cash at maturity or swapped into company shares if the stock price rises above a preset conversion price.",
+      context: "Lufax's final $508M CPN (held by PAOH) converts at $46.40/ADS and matures Oct 8, 2027 — likely paid off in cash unless LU rockets 6x+."
+    },
+    {
+      id: "icfr",
+      term: "ICFR",
+      patterns: ["ICFR"],
+      category: "Regulation & Governance",
+      title: "Internal Control over Financial Reporting",
+      plain: "The safety checks and approval processes that stop accounting mistakes or unauthorized deals. An 'adverse' opinion means the auditor found a material weakness.",
+      context: "EY issued an adverse ICFR opinion at YE25 following the prior PwC/trust-deal crisis; lifting it in FY26 would be a major trust catalyst."
+    },
+    {
+      id: "ineds",
+      term: "INEDs",
+      patterns: ["INEDs", "INED"],
+      category: "Regulation & Governance",
+      title: "Independent Non-Executive Directors",
+      plain: "Outside board members who aren't company executives and are meant to represent minority shareholders objectively.",
+      context: "Five of Lufax's six directors (83%) are INEDs, chaired by Dicky Peter Yip, with zero current Ping An employees on the board."
+    },
+    {
+      id: "cro",
+      term: "CRO",
+      patterns: ["CRO"],
+      category: "Regulation & Governance",
+      title: "Chief Risk Officer",
+      plain: "The top executive in charge of deciding who gets approved for a loan and managing default risk across the portfolio.",
+      context: "Lufax's CRO Jianbo Cheng previously worked at Ant Group, JD, and FICO — leading PACF's in-house credit models."
+    },
+    {
+      id: "psus",
+      term: "PSUs",
+      patterns: ["PSUs", "PSU"],
+      category: "Regulation & Governance",
+      title: "Performance Share Units",
+      plain: "Bonus shares promised to executives and staff that vest only if the company hits specific targets or stays employed for a set period.",
+      context: "Lufax's unvested PSUs and options represent tiny potential dilution (~0.56% of total shares as of YE25)."
+    },
+    {
+      id: "nfra",
+      term: "NFRA",
+      patterns: ["NFRA"],
+      category: "Regulation & Governance",
+      title: "National Financial Regulatory Administration",
+      plain: "China's main federal banking and insurance watchdog (created in 2023), which regulates CFCs, banks, insurers, and loan facilitation apps.",
+      context: "The NFRA sets the tough 2024–2026 rules squeezing unlicensed loan apps while preserving bank-grade funding for licensed CFCs like PACF."
+    },
+    {
+      id: "pboc",
+      term: "PBOC",
+      patterns: ["PBOC"],
+      category: "Regulation & Governance",
+      title: "People's Bank of China",
+      plain: "China's central bank — equivalent to the U.S. Federal Reserve. It sets monetary policy, guides benchmark interest rates (LPR), and oversees credit bureaus.",
+      context: "Co-issued guidance steering microloan rates toward 4x LPR (12%), pressuring unlicensed peers' margins."
+    },
+    {
+      id: "sfc",
+      term: "SFC",
+      patterns: ["SFC"],
+      category: "Regulation & Governance",
+      title: "Securities and Futures Commission (Hong Kong)",
+      plain: "Hong Kong's stock-market regulator (like the U.S. SEC) that enforces takeover rules to protect minority shareholders.",
+      context: "Enforces Rule 2.10 of the Takeovers Code, which governs whether Ping An can privatize Lufax at a low price."
+    },
+    {
+      id: "rule210",
+      term: "Rule 2.10",
+      patterns: ["Rule 2.10"],
+      category: "Regulation & Governance",
+      title: "Hong Kong Takeovers Code Rule 2.10",
+      plain: "A minority-protection rule: to take a company private by scheme of arrangement, no more than 10% of independent (non-controlling) shareholders can vote 'No'.",
+      context: "Blocking a Ping An lowball privatization takes 2.63% of shares ($16.5M) if Tun Kung is ruled in concert, or 3.315% ($20.7M) if not."
+    },
+    {
+      id: "doc9",
+      term: "Doc 9",
+      patterns: ["Doc 9"],
+      category: "Regulation & Governance",
+      title: "NFRA Loan Facilitation Notice [2025] No. 9",
+      plain: "China's landmark Oct 2025 rule forcing banks to publicly whitelist approved loan-app partners, manage credit risk directly, and disclose all-in borrower fees.",
+      context: "Doc 9 crushed high-APR unlicensed peers (QFIN, FINV, LX, XYF) in 2026 while pushing borrower volume toward licensed CFCs like PACF."
+    },
+    {
+      id: "kol",
+      term: "KOL",
+      patterns: ["KOL"],
+      category: "Regulation & Governance",
+      title: "Key Opinion Leader (Social-Media Influencer)",
+      plain: "Popular online creators or finance influencers paid to promote products — here, apps pitching consumer loans on short-video platforms.",
+      context: "China's Sept 2026 8-Ministry Marketing Rule bans KOL loan pitches and teaser ads, hurting lead-gen brokers more than PACF."
+    }
   ]
 };
