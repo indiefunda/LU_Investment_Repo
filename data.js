@@ -1,25 +1,26 @@
 /* ==========================================================================
-   LUFAX HOLDING LTD (NYSE: LU / HKEX: 6623) — Structured Forensic Dataset
-   - Valuation Date: 2026-12-16 | Market Price Date: 2026-12-15 ($8.28/ADS Close)
+   LUFAX HOLDING LTD (NYSE: LU / HKEX: 6623) — Structured Forensic Dataset (Round 7)
+   - Valuation Date: 2026-12-30 | Market Price Date: 2026-12-28 ($7.22/ADS NYSE Close, pre-Dec-29 6-K)
+   - Incorporates: Dec 22, 2026 EGM Poll 6-K (94.81% CCT approval) & Dec 29, 2026 Profit Warning & Business Adjustment 6-K
    - ADS Ratio: 1 ADS = 20 Ordinary Shares (eff. Oct 23, 2026)
-   - Share Count: 1,733,388,038 ordinary shares -> 86.6694019M ADSs (Nov 30, 2026 6-K)
-   - Spot FX: 6.7045 CNY/USD (Q3 2026 SEC 6-K H.10; Dec 15 CFETS ref 6.7035)
+   - Share Count: 1,733,388,038 ordinary shares -> 86.6694019M ADSs (Dec 22, 2026 EGM 6-K Note b)
+   - Spot FX: 6.7045 CNY/USD (Q3 2026 SEC 6-K H.10)
    - 32-Entry China Consumer Finance, Loan Facilitation & Collection Regulatory DB
    ========================================================================== */
 
 window.LU_DATA = {
   meta: {
-    valuationDate: "2026-12-16",
-    marketPriceDate: "2026-12-15",
-    priceUsd: 8.28,
+    valuationDate: "2026-12-30",
+    marketPriceDate: "2026-12-28",
+    priceUsd: 7.22,
     fxUsdCny: 6.7045,
     fxCnyUsd: 1 / 6.7045,
     ordSharesM: 1733.388038,
     adsRatio: 20,
     adsM: 1733.388038 / 20, // 86.6694019M ADSs
-    mcapUsd: 8.28 * (1733.388038 / 20), // $717.623M
+    mcapUsd: 7.22 * (1733.388038 / 20), // $625.753M
 
-    // Q3 2026 Balance Sheet Anchors (Sep 30, 2026, RMB Millions)
+    // Q3 2026 Reported Balance Sheet Anchors (Sep 30, 2026, RMB Millions)
     q3EquityOwnersRmb: 77528.011,
     q3NciRmb: 2453.718,
     q3TotalEquityRmb: 79981.729,
@@ -30,13 +31,23 @@ window.LU_DATA = {
     q3Lvl3FvtplRmb: 5235.559,
     q3TbvOwnersRmb: 67468.018, // 77,528.011 - 9,156.255 - 903.738 ($116.11/ADS)
 
-    // Pro-forma YE2026E Baseline (Q3 2026 Standard TBV ¥67,468.02M minus est. Q4 2026 loss to owners of ¥1,450M
-    // incl. US$29.38M / ¥197M PAOH CPN extension fee, Q4 SBO impairments & residual WHT/DTA adj.)
-    estQ4OwnerLossRmb: 1450.0,
-    ye26TbvOwnersRmb: 66018.018, // $113.61/ADS (66,018.018 / 6.7045 / 86.6694019 = $113.6136)
-    ye26PacfLoansRmb: 74000.0,   // RMB 74.0B (up from RMB 70.5B Sep 30, 2026)
-    ye26SboLoansRmb: 91500.0,    // RMB 91.5B (down from RMB 96.6B Sep 30, 2026)
-    ye26PacfEquityRmb: 8350.0,   // 100% PACF equity est. (up from ~RMB 8,135M ex-Zhongshi / ¥8,179M total-NCI proxy Sep 30, 2026)
+    // Dec 29, 2026 Form 6-K Profit Warning — Unaudited Q4 2026 Midpoint Bridge (RMB Millions)
+    // Guidance: Q4 Net Loss RMB 14,800M–17,500M = (i) DTA write-down 5,000–6,000M + (ii) GW/Intang impairment 9,000–10,000M + (iii) Operating loss 800–1,500M
+    q4DtaWritedownMidRmb: 5500.0,
+    q4GwIntangImpairMidRmb: 9500.0, // Zero impact on Standard TBV (GW & intangibles already stripped!)
+    q4OperatingLossMidRmb: 1150.0,
+    q4EstNciProfitRmb: 50.0,        // PACF NCI profit est.; owners absorb 100% of GW, DTA & SBO op losses
+    estQ4OwnerLossRmb: 16200.0,     // Total Q4 owners' net loss midpoint (5,500 + 9,500 + 1,150 + 50)
+    estQ4TbvHitRmb: 6700.0,         // Q4 TBV hit ex-GW/intangibles (5,500 DTA + 1,150 op loss + 50 NCI)
+
+    // Pro-Forma YE2026E Baseline (Post-Dec-29 Kitchen-Sink Write-Down Midpoint)
+    ye26EquityOwnersRmb: 61328.011, // $105.54/ADS (0.0684x Reported P/B at $7.22)
+    ye26RemGwIntangRmb: 559.993,    // Remaining GW+intangibles after ¥9.5B Puhui impairment
+    ye26TbvOwnersRmb: 60768.018,    // $104.58/ADS (0.0690x Standard P/TBV at $7.22)
+    ye26RemDtaRmb: 2104.925,        // Remaining Group DTA after ¥5.5B write-down ($3.62/ADS)
+    ye26PacfLoansRmb: 73700.0,      // RMB 73.7B est. (~+4.5% QoQ from RMB 70.5B Sep 30)
+    ye26SboLoansRmb: 90800.0,       // RMB 90.8B est. (~-6.0% QoQ from RMB 96.6B Sep 30)
+    ye26PacfEquityRmb: 8300.0,      // 100% PACF equity est. (up from ~RMB 8,135M ex-Zhongshi Sep 30)
 
     // Structural & Capital Constants (Analyst Calibration — see Assumptions Register in Part 06)
     pacfLuShare: 0.70,
@@ -46,12 +57,12 @@ window.LU_DATA = {
     corpDivWht: 0.10,            // Ordinary statutory PRC dividend WHT (deducted from gross dividend cash flow; TBV falls by gross dividend)
     adrFee: 0.05,
     paohCpnUsd: 507.988,
-    paohCpnWhtRmb: 340.6        // Stylized 10% WHT on $508M CPN upstreaming in 2027E (~RMB 378.4M if 100% grossed-up from onshore profits)
+    paohCpnWhtRmb: 340.6         // Stylized 10% WHT on $508M CPN upstreaming in 2027E (~RMB 378.4M if 100% grossed-up from onshore profits)
   },
 
-  /* Explicit, judgmental state weights (not empirical probabilities). Round 6.2 replaces
-     the unsupported fixed-$2.50 tail payoff with a solver-derived Distressed Lowball. */
-  stateWeights: { downside: 0.20, bear: 0.25, base: 0.40, bull: 0.15 },
+  /* Explicit, judgmental state weights (not empirical probabilities). Round 7 shifts 5pp
+     from Base (40%->35%) into Distressed Lowball (20%->25%) following the Dec 29 operating loss warning. */
+  stateWeights: { downside: 0.25, bear: 0.25, base: 0.35, bull: 0.15 },
 
   layerSources: {
     cfc2024: {
@@ -97,15 +108,16 @@ window.LU_DATA = {
     { q: "Q3 26", inc: 6179.7, nii: 3676.5, opex: 2262.3, imp: 4511.5, niOwn: -1535.4, nci: 41.4  }
   ],
 
-  /* Forensic Tangible Book Value Stress-Test Ladder (Q3 2026 Actuals, RMB Billions & USD/ADS) */
+  /* Forensic Tangible Book Value Stress-Test Ladder (Post-Dec-29 YE26E Pro-Forma Midpoint, RMB Billions & USD/ADS) */
   tbvLadder: [
-    { label: "Reported Equity\n(Owners, Q3 26)", rmbB: 77.53, usdAds: 133.42, color: "#1D4ED8" },
-    { label: "Standard TBV\n(ex-GW & Intang.)", rmbB: 67.47, usdAds: 116.11, color: "#2563EB" },
-    { label: "Base Stressed TBV\n(-50% DTA -100% PD FVTPL)", rmbB: 60.17, usdAds: 103.55, color: "#0284C7" },
-    { label: "Bear Stressed TBV\n(-100% DTA -PD -SBO Shock)", rmbB: 52.47, usdAds: 90.29, color: "#D97706" },
-    { label: "Severe Stress TBV\n(-100% DTA/PD -10% SBO)", rmbB: 46.71, usdAds: 80.38, color: "#EA580C" },
-    { label: "Severe Stress TBV\n(-10% Stylized Overlay)", rmbB: 41.84, usdAds: 72.00, color: "#B91C1C" },
-    { label: "Current Market Price\n(Dec 15, 2026 Close)", rmbB: 4.81, usdAds: 8.28, color: "#047857" }
+    { label: "Q3 26 Reported\nOwners' Equity", rmbB: 77.53, usdAds: 133.42, color: "#1D4ED8" },
+    { label: "YE26E Reported Eq.\n(Post-Q4 Warning)", rmbB: 61.33, usdAds: 105.54, color: "#2563EB" },
+    { label: "YE26E Std. TBV\n(ex-Rem. GW/Intang.)", rmbB: 60.77, usdAds: 104.58, color: "#0284C7" },
+    { label: "Pivot Base Start\n(-PD FVTPL -½ Rem DTA)", rmbB: 56.27, usdAds: 96.83, color: "#0891B2" },
+    { label: "Hard TBV\n(0% DTA, 0% PD FVTPL)", rmbB: 55.17, usdAds: 94.94, color: "#D97706" },
+    { label: "Severe Stress\n(-10% SBO & ¥1.2B Sev.)", rmbB: 44.89, usdAds: 77.24, color: "#EA580C" },
+    { label: "Severe Stress TBV\n(-10% Stylized Overlay)", rmbB: 40.40, usdAds: 69.52, color: "#B91C1C" },
+    { label: "Market Price\n(Dec 28, 2026 Close)", rmbB: 4.20, usdAds: 7.22, color: "#047857" }
   ],
 
   /* IFRS 9 Coverage Progression (%) — Audited 20-F & Reviewed H1 2026 Interim */
@@ -121,7 +133,7 @@ window.LU_DATA = {
   fundingDivergence: {
     chinaLpr1Y: 3.00, // PBOC 1-Yr LPR held at 3.00% for 18 consecutive monthly fixings since May 2025 (7-day reverse repo 1.40%)
     entries: [
-      { label: "Lufax PACF\n(CFC Debt Est.*)", q2Pct: 2.45, q3Pct: 2.40, qoqBps: -5,  yoyNote: "Analyst est. (~2.40%–2.50% cost of debt; ~2.05% of avg loans after equity funding). Cross-check: PACF shareholder-deposit rate 2.20%–3.08% historically and 2.50% expected in the Nov 27 circular. Group FI proxy 1.89% is not standalone PACF debt cost.", color: "#047857" },
+      { label: "Lufax PACF\n(CFC Debt Est.*)", q2Pct: 2.45, q3Pct: 2.40, qoqBps: -5,  yoyNote: "Analyst est. (~2.40%–2.50% cost of debt; ~2.05% of avg loans after equity funding). Cross-check: PACF shareholder-deposit rate 2.20%–3.08% historically and 2.50% expected in the Nov 27 circular (approved Dec 22 EGM). Group FI proxy 1.89% is directional only.", color: "#047857" },
       { label: "Lufax SBO\n(Ex-CF Book)",    q2Pct: 3.80, q3Pct: 3.60, qoqBps: -20, yoyNote: "Only peer among LU/QFIN/FINV reporting falling cost of funds: -20 bps QoQ, -80 bps YoY (Q3 Call)", color: "#1D4ED8" },
       { label: "Qfin (QFIN)\n(Est. Level*)", q2Pct: 3.85, q3Pct: 4.00, qoqBps: +15, yoyNote: "+15 bps QoQ & +9 bps ABS disclosed; absolute levels (~3.85%->4.00%) are illustrative estimates (Nov 24 Call)", color: "#D97706" },
       { label: "FinVolution\n(FINV China)",  q2Pct: 3.70, q3Pct: 4.30, qoqBps: +60, yoyNote: "+60 bps QoQ disclosed (3.7%->4.3%); guided slightly higher in Q4 (Nov 25 Call)", color: "#B91C1C" }
@@ -134,18 +146,18 @@ window.LU_DATA = {
     columns: [
       {
         id: "lu_sbo",
-        label: "Lufax Core SBO\n(Norm. 2030E)",
-        apr: 19.00, vatAndPrepay: -1.95, funding: -3.40, acqAnd3p: -0.85,
-        grossTake: 12.80, opex: -4.00, ppop: 8.80, creditLoss: -6.40,
-        pbt: 2.40, tax: -0.60, coreNetTake: 1.80, treasuryUplift: 0.55, allInNetTake: 2.35,
+        label: "Lufax Shrunk SBO\n(Core 2030E)",
+        apr: 19.00, vatAndPrepay: -2.05, funding: -3.40, acqAnd3p: -1.05,
+        grossTake: 12.50, opex: -3.80, ppop: 8.70, creditLoss: -6.50,
+        pbt: 2.20, tax: -0.55, coreNetTake: 1.65, treasuryUplift: 0.00, allInNetTake: 1.65,
         q3StressNetTake: -4.92
       },
       {
         id: "lu_pacf",
         label: "Lufax PACF (CFC)\n(Norm. 2030E, 100%)",
         apr: 16.40, vatAndPrepay: -1.35, funding: -2.05, acqAnd3p: -1.40,
-        grossTake: 11.60, opex: -2.70, ppop: 8.90, creditLoss: -5.97,
-        pbt: 2.93, tax: -0.73, coreNetTake: 2.20, treasuryUplift: 0.20, allInNetTake: 1.74, // Owner basis: 70%*2.20% + 0.20% servicing = 1.74%
+        grossTake: 11.60, opex: -2.70, ppop: 8.90, creditLoss: -6.23,
+        pbt: 2.67, tax: -0.67, coreNetTake: 2.00, treasuryUplift: 0.20, allInNetTake: 1.60, // Owner basis: 70%*2.00% + 0.20% servicing = 1.60%
         q3StressNetTake: 0.80
       },
       {
@@ -167,9 +179,9 @@ window.LU_DATA = {
     ]
   },
 
-  /* Round 6.3 — unweighted, separate from stateWeights / expected-return calculations.
-     Credit costs are defined add-ons to the model's normalized loss rates (+60 bps each).
-     The DQ anchors are conservative calibration levels, not a mechanical DPD × LGD model. */
+  /* Round 7 — unweighted, separate from stateWeights / expected-return calculations.
+     Credit costs are defined add-ons to the Pivot Base normalized loss rates (+60 bps each).
+     Anchored to Post-Dec-29 YE26E Standard TBV ($104.58) & Hard TBV ($94.94). */
   normalizedTriangulation: {
     label: "Unweighted Normalized Credit-Cycle & Full-DTA Sensitivity",
     unweighted: true,
@@ -181,8 +193,8 @@ window.LU_DATA = {
         dpd30Pct: 5.0,
         dpd90Pct: 3.0,
         m3FlowPct: 0.9,
-        observedRange: "Q3 2026 stress: DPD 30+ 5.5%, DPD 90+ 3.2%, total C-M3 1.2%. Period-end total C-M3 FY2023–25: 1.1%, 0.9%, 1.1% (DPD 30+ 4.8%–6.9%, DPD 90+ 2.9%–4.1%). The 20-F separately reports general-unsecured flow 1.3%, 1.0%, 1.0% and secured 0.6%, 0.8%, 1.0%; those segment series are not a consolidated weighted average.",
-        definitionNote: "C-M3 is the monthly cohort entering a three-month roll to NPL, not a quarterly default probability. Sustained 1.2% C-M3 implies roughly 14.4% annualized gross NPL inflow (12 × 1.2%) before recoveries, consistent with DPD 90+ of 3.2%–3.7% being about 3 × C-M3. Stage 3 coverage of 82.24% is a defaulted-loan allowance/LGD proxy, not applied mechanically to all exposure. This normalized lens instead assumes post-runoff C-M3 0.9%, DPD 30+ 5.0%, DPD 90+ 3.0% and 7.00% credit loss after recoveries."
+        observedRange: "Q3 2026 stress: DPD 30+ 5.5%, DPD 90+ 3.2%, total C-M3 1.2% (Dec 29 profit warning implies further Q4 credit-impairment escalation prior to Business Adjustment exits). Period-end total C-M3 FY2023–25: 1.1%, 0.9%, 1.1% (DPD 30+ 4.8%–6.9%, DPD 90+ 2.9%–4.1%). The 20-F separately reports general-unsecured flow 1.3%, 1.0%, 1.0% and secured 0.6%, 0.8%, 1.0%; those segment series are not a consolidated weighted average.",
+        definitionNote: "C-M3 is the monthly cohort entering a three-month roll to NPL, not a quarterly default probability. Sustained 1.2% C-M3 implies roughly 14.4% annualized gross NPL inflow (12 × 1.2%) before recoveries, consistent with DPD 90+ of 3.2%–3.7% being about 3 × C-M3. Stage 3 coverage of 82.24% is a defaulted-loan allowance/LGD proxy, not applied mechanically to all exposure. This normalized lens assumes post-exit core SBO C-M3 0.9%, DPD 30+ 5.0%, DPD 90+ 3.0% and 7.10% annual credit cost after recoveries."
       },
       pacf: {
         nplPct: 1.5,
@@ -191,80 +203,84 @@ window.LU_DATA = {
     }
   },
 
-  /* 2031 Dual-Engine Presets (Round 6.6 — $8.28 Dec 15 Close, Ordinary Statutory WHT,
-     CAR-Constrained PACF Upstreaming, Solver-Derived Distressed Lowball) */
+  /* 2031 Dual-Engine Presets (Round 7 — $7.22 Dec 28 Close, Post-Dec-29 Profit Warning YE26E TBV ¥60.77B,
+     Explicit SBO Scale-Down & 2027E Cash Severance, Ordinary 10% WHT, Recurring Cash Dividend Gate) */
   presets: {
     downside: {
-      label: "Distressed Lowball (DTA Reset, Rising Credit Losses, 0.15x Exit)",
+      label: "Distressed Lowball (Painful Exit, Rising Losses, 0.15x Exit)",
       pacfCagr: 0.0,
-      pacfRoa: 1.0,
+      pacfRoa: 1.00,
       sboLoss: 16.0,
-      tbvHaircutB: 18.0,
+      tbvHaircutB: 12.5,
       payout: 0,
       exitPtbv: 0.15,
-      downsideProb: 20,
+      downsideProb: 25,
+      severanceRmb: 1500.0,
       pacfGs: [0.00, 0.00, 0.00, 0.00, 0.00],
-      sboGs: [-0.18, -0.14, -0.08, -0.04, 0.00],
-      sboTakes: [0.136, 0.133, 0.130, 0.128, 0.128],
-      sboOpexs: [0.045, 0.043, 0.041, 0.040, 0.040],
-      sboLosses: [0.120, 0.130, 0.140, 0.150, 0.160],
+      sboGs: [-0.40, -0.35, -0.25, -0.15, -0.10],
+      sboTakes: [0.136, 0.130, 0.125, 0.120, 0.120],
+      sboOpexs: [0.065, 0.060, 0.055, 0.050, 0.050],
+      sboLosses: [0.145, 0.150, 0.155, 0.160, 0.160],
       pacfRoas: [0.010, 0.010, 0.010, 0.010, 0.010],
       corpDrags: [-409.4, -350.0, -250.0, -200.0, -150.0],
-      note: "Distressed Lowball (20% stress weight): RMB 18.0B additional Day-1 TBV write-down (full remaining DTA, residual L3 FVTPL, added credit/equity-reset reserve; goodwill/intangibles already removed). PACF loans flat at 1.0% RoAL; SBO credit losses rise 12.0%→16.0% through 2031E; payout 0%; exit at 0.15x 2031E Stressed TBV."
+      note: "Distressed Lowball (25% stress weight): RMB 12.5B Day-1 TBV haircut on top of Q4's ¥9.5B GW & ¥5.5B DTA write-downs (100% remaining DTA + 100% PD FVTPL + ¥6.9B L3/credit reserve) plus ¥1.5B 2027E severance. PACF flat at 1.0% RoAL; SBO runoff losses worsen 14.5%→16.0%; $0 dividends; 0.15x exit on 2031E TBV."
     },
     bear: {
-      label: "Bear (Prolonged SBO Drag & Heavy Haircut)",
-      pacfCagr: 8.0,
-      pacfRoa: 1.60, // PACF 100% standalone mature post-tax RoAL (vs 2.18% FY25 audited)
-      sboLoss: 8.6,
-      tbvHaircutB: 15.0,
+      label: "Bear (Painful SBO Wind-Down & PACF Slowdown)",
+      pacfCagr: 10.0,
+      pacfRoa: 1.60,
+      sboLoss: 8.5,
+      tbvHaircutB: 9.1,
       payout: 20,
       exitPtbv: 0.20,
-      downsideProb: 20,
-      pacfGs: [0.08, 0.08, 0.08, 0.08, 0.08],
-      sboGs: [-0.18, -0.14, -0.08, -0.04, 0.00],
-      sboTakes: [0.136, 0.133, 0.130, 0.128, 0.128],
-      sboOpexs: [0.045, 0.043, 0.041, 0.040, 0.040],
-      sboLosses: [0.120, 0.105, 0.092, 0.086, 0.086],
+      downsideProb: 25,
+      severanceRmb: 1200.0,
+      pacfGs: [0.10, 0.10, 0.10, 0.10, 0.10],
+      sboGs: [-0.38, -0.35, -0.30, -0.25, -0.20],
+      sboTakes: [0.138, 0.132, 0.128, 0.125, 0.125],
+      sboOpexs: [0.060, 0.055, 0.050, 0.048, 0.045],
+      sboLosses: [0.150, 0.135, 0.115, 0.095, 0.085],
       pacfRoas: [0.0125, 0.0145, 0.0160, 0.0160, 0.0160],
-      corpDrags: [-409.4, -350.0, -250.0, -200.0, -150.0], // ex-PAOH WHT (-340.6M added dynamically in 2027E)
-      note: "Bear Case (25% weight): RMB 15.0B Day-1 TBV haircut (100% DTA RMB 7.6B + 100% Past-Due FVTPL RMB 3.5B + RMB 3.9B extra SBO shock). SBO loses money through 2029E; PACF slows to 8% CAGR (RMB 108.7B) at 1.60% standalone RoAL (14.7% CAR after upstreaming dividends); exits at 0.20x 2031E Stressed TBV (6.3x P/E)."
+      corpDrags: [-409.4, -350.0, -250.0, -200.0, -150.0],
+      note: "Bear Case (25% weight): RMB 9.1B Day-1 haircut (100% remaining DTA ¥2.1B + 100% PD FVTPL ¥3.5B + ¥3.5B SBO runoff shock) + ¥1.2B 2027E severance. SBO shrinks to ¥15.4B and loses money through 2031E; PACF slows to 10% CAGR (¥118.7B) at 1.60% RoAL; Gordon-disciplined 0.20x TBV exit (5.7x P/E)."
     },
     base: {
-      label: "Base (SBO Runoff + CFC Compounding)",
-      pacfCagr: 15.0,
-      pacfRoa: 2.20, // PACF 100% standalone mature post-tax RoAL (matches 2.18% FY25 audited; 2027E starts at 1.75% on 16.4% APR & Day-1 ECL drag)
-      sboLoss: 6.4,
-      tbvHaircutB: 7.3,
+      label: "Base (Dec 29 Pivot: Shrunk Core SBO + PACF Reallocation)",
+      pacfCagr: 16.0,
+      pacfRoa: 2.00,
+      sboLoss: 6.5,
+      tbvHaircutB: 4.5,
       payout: 35,
-      exitPtbv: 0.40,
-      downsideProb: 20,
-      pacfGs: [0.16, 0.16, 0.15, 0.14, 0.14],
-      sboGs: [-0.15, -0.09, -0.02, 0.02, 0.03],
-      sboTakes: [0.136, 0.133, 0.130, 0.128, 0.128],
-      sboOpexs: [0.045, 0.043, 0.041, 0.040, 0.040],
-      sboLosses: [0.090, 0.075, 0.067, 0.064, 0.064],
-      pacfRoas: [0.0175, 0.0200, 0.0220, 0.0220, 0.0220],
-      corpDrags: [-239.4, -240.0, -140.0, -80.0, -40.0], // ex-PAOH WHT (-340.6M added dynamically in 2027E)
-      note: "Base Case (40% weight): RMB 7.3B Day-1 TBV haircut (50% DTA + 100% Past-Due FVTPL). Q4 2026 transition/cleanup loss (¥1,450M) → Q1–Q2 2027 quarterly operating breakeven → full-year 2027 modest owner GAAP profit (~¥1.0B after ¥341M stylized Oct 2027 CPN WHT). SBO credit losses normalize 9.0%→7.5%→6.7%→6.4%. 2027 dividends remain $0 to prioritize offshore cash for the Oct 8, 2027 US$508M PAOH CPN redemption; 2028 resumes payout. PACF scales to RMB 148.8B (67% of book, 13.0% CAR); exits at 0.40x Stressed TBV (6.7x P/E)."
+      exitPtbv: 0.35,
+      downsideProb: 25,
+      severanceRmb: 800.0,
+      pacfGs: [0.17, 0.17, 0.16, 0.15, 0.15],
+      sboGs: [-0.35, -0.30, -0.20, -0.10, 0.00],
+      sboTakes: [0.138, 0.135, 0.130, 0.125, 0.125],
+      sboOpexs: [0.055, 0.048, 0.042, 0.038, 0.038],
+      sboLosses: [0.135, 0.105, 0.080, 0.068, 0.065],
+      pacfRoas: [0.0155, 0.0180, 0.0200, 0.0200, 0.0200],
+      corpDrags: [-240.0, -240.0, -140.0, -80.0, -40.0],
+      note: "Pivot Base Case (35% weight): Starts from post-Q4 YE26E TBV (¥60.77B) less ¥4.5B Day-1 mark (100% PD FVTPL + ~half remaining DTA). 2027E absorbs -¥3,875M loss (13.5% SBO runoff losses, ¥800M cash severance, ¥341M CPN WHT); recurring cash gate keeps dividends at $0 through 2028E before resuming in 2029E. SBO shrinks to ¥29.7B tightened core while PACF scales to ¥154.8B (84% of book) at 2.00% RoAL; Gordon-disciplined 0.35x TBV exit (6.4x P/E)."
     },
     bull: {
-      label: "Bull (CFC Share Grab + ECL Normalization)",
-      pacfCagr: 21.0,
-      pacfRoa: 2.70, // PACF 100% standalone mature post-tax RoAL (high end of licensed CFC peer band)
-      sboLoss: 4.9,
+      label: "Bull (Clean Core Pivot & PACF Share Grab)",
+      pacfCagr: 19.0,
+      pacfRoa: 2.45,
+      sboLoss: 5.5,
       tbvHaircutB: 3.5,
       payout: 45,
-      exitPtbv: 0.70,
-      downsideProb: 20,
-      pacfGs: [0.22, 0.22, 0.21, 0.20, 0.20],
-      sboGs: [-0.12, -0.05, 0.03, 0.05, 0.06],
-      sboTakes: [0.136, 0.133, 0.130, 0.128, 0.128],
-      sboOpexs: [0.045, 0.043, 0.041, 0.040, 0.040],
-      sboLosses: [0.080, 0.065, 0.053, 0.049, 0.049],
-      pacfRoas: [0.0215, 0.0245, 0.0270, 0.0270, 0.0270],
-      corpDrags: [-139.4, -120.0, -60.0, -20.0, 0.0], // ex-PAOH WHT (-340.6M added dynamically in 2027E)
-      note: "Bull Case (15% weight): RMB 3.5B Day-1 TBV haircut (Past-Due FVTPL only; DTA recovered). PACF captures displaced loan-facilitation share to RMB 191.9B (still <65% of Ant CF, holding 13.0% CAR while upstreaming surplus dividends); SBO loss steps down from 8.0% in 2027 to 4.9% by 2030; exits at 0.70x Stressed TBV (8.1x P/E)."
+      exitPtbv: 0.50,
+      downsideProb: 25,
+      severanceRmb: 600.0,
+      pacfGs: [0.20, 0.20, 0.19, 0.18, 0.18],
+      sboGs: [-0.35, -0.25, -0.10, 0.00, 0.03],
+      sboTakes: [0.138, 0.135, 0.130, 0.128, 0.128],
+      sboOpexs: [0.052, 0.045, 0.040, 0.038, 0.038],
+      sboLosses: [0.120, 0.085, 0.065, 0.058, 0.055],
+      pacfRoas: [0.0190, 0.0220, 0.0245, 0.0245, 0.0245],
+      corpDrags: [-200.0, -180.0, -100.0, -50.0, -20.0],
+      note: "Bull Case (15% weight): RMB 3.5B Day-1 mark (100% PD FVTPL; remaining ¥2.1B DTA recovered) + ¥600M severance. Unprofitable SBO segments exit cleanly, leaving ¥41.0B prime core at 5.5% loss; PACF reallocates resources to 19% CAGR (¥175.8B) at 2.45% RoAL; Gordon-disciplined 0.50x TBV exit (6.9x P/E)."
     }
   },
 
@@ -284,7 +300,7 @@ window.LU_DATA = {
       impact: "pos", impactLabel: "Interbank Funding Edge",
       rule: "Direct Access to Interbank Borrowing, Financial Bonds, ABS & Shareholder Deposits",
       summary: "Authorizes licensed CFCs to take deposits from domestic shareholder group subsidiaries, borrow directly in China's national interbank market, issue non-capital financial bonds, and securitize loans via interbank ABS—funding channels barred to unlicensed loan-facilitation platforms.",
-      luDetail: "In Q3 2026, while FinVolution's China funding cost jumped +60 bps QoQ to 4.3% and QFIN rose +15 bps, Lufax's funding cost ex-CF fell -80 bps YoY to 3.6%—and CEO Xiang Ji confirmed PACF's interbank funding cost was stable and lower than Rongyi. Our Chart F basis is an analyst-estimated ~2.40%–2.50% PACF cost of debt (~2.05% of avg loans after ~13%–14% equity funding), cross-checked against the Nov 27 EGM circular: PACF's shareholder-deposit rate ranged 2.20%–3.08% historically and its 2027–28 annual cap implies 2.50% (peak deposit RMB 6.0B at Sep 30, 2026; one funding component). The FY25 Group FI proxy (1.89% on ¥65.96B average loans, 20-F p.155/Note22) is directional only: consolidation eliminates intra-group deposit interest and the FI pool includes other, partly equity-funded microloan balances. Lufax also places up to RMB 10B in shareholder deposits at PACF under the Nov 2026 CCT agreement.",
+      luDetail: "In Q3 2026, while FinVolution's China funding cost jumped +60 bps QoQ to 4.3% and QFIN rose +15 bps, Lufax's funding cost ex-CF fell -80 bps YoY to 3.6%—and CEO Xiang Ji confirmed PACF's interbank funding cost was stable and lower than Rongyi. Our Chart F basis is an analyst-estimated ~2.40%–2.50% PACF cost of debt (~2.05% of avg loans after ~13%–14% equity funding), cross-checked against the Nov 27 EGM circular (approved Dec 22 EGM at 94.81% For): PACF's shareholder-deposit rate ranged 2.20%–3.08% historically and its 2027–28 annual cap implies 2.50% (peak deposit RMB 6.0B at Sep 30, 2026; one funding component). The FY25 Group FI proxy (1.89% on ¥65.96B average loans, 20-F p.155/Note 22) is directional only: consolidation eliminates intra-group deposit interest and the FI pool includes other, partly equity-funded microloan balances. Lufax also places up to RMB 10B in shareholder deposits at PACF under the renewed CCT agreement.",
       players: ["Lufax / PACF (~2.40% Est. Cost of Debt)", "QFIN / FINV / LX (Bank-Dependent)", "Small Regional Banks (Pulling Back)"]
     },
     {

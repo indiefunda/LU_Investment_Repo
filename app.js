@@ -235,28 +235,28 @@ function solveScenario(params) {
     : [pacfCagr, pacfCagr, pacfCagr, pacfCagr, pacfCagr];
   const sboGs = (params.sboGs && params.sboGs.length === 5)
     ? params.sboGs
-    : [-0.15, -0.09, -0.02, 0.02, 0.03];
+    : [-0.35, -0.30, -0.20, -0.10, 0.00];
   const sboTakes = (params.sboTakes && params.sboTakes.length === 5)
     ? params.sboTakes
-    : [0.136, 0.133, 0.130, 0.128, 0.128];
+    : [0.138, 0.135, 0.130, 0.125, 0.125];
   const sboOpexs = (params.sboOpexs && params.sboOpexs.length === 5)
     ? params.sboOpexs
-    : [0.045, 0.043, 0.041, 0.040, 0.040];
+    : [0.055, 0.048, 0.042, 0.038, 0.038];
   const sboLosses = (params.sboLosses && params.sboLosses.length === 5)
     ? params.sboLosses
     : [
-        Math.min(0.140, sboLossEnd + 0.026),
-        Math.min(0.120, sboLossEnd + 0.011),
+        Math.min(0.160, sboLossEnd + 0.070),
+        Math.min(0.150, sboLossEnd + 0.040),
+        Math.min(0.140, sboLossEnd + 0.015),
         sboLossEnd + 0.003,
-        sboLossEnd,
         sboLossEnd
       ];
   // PACF 100% Standalone Post-Tax ROA path (reflecting Q3 2026 16.4% APR & Day-1 Stage 1 ECL growth drag in 2027E-2028E)
   const pacfRoas = (params.pacfRoas && params.pacfRoas.length === 5)
     ? params.pacfRoas
     : [
-        Math.max(0.0110, pacfRoa - 0.0045),
-        Math.max(0.0125, pacfRoa - 0.0020),
+        Math.max(0.0100, pacfRoa - 0.0045),
+        Math.max(0.0115, pacfRoa - 0.0020),
         pacfRoa,
         pacfRoa,
         pacfRoa
@@ -264,7 +264,11 @@ function solveScenario(params) {
   // Base corporate/PAOB drag ex-PAOH CPN WHT (m.paohCpnWhtRmb is charged explicitly in 2027E)
   const corpDrags = (params.corpDrags && params.corpDrags.length === 5)
     ? params.corpDrags
-    : [-239.4, -240.0, -140.0, -80.0, -40.0];
+    : [-240.0, -240.0, -140.0, -80.0, -40.0];
+  // Explicit 2027E cash restructuring/severance cost from Dec 29, 2026 Business Adjustment (100% owner cost, 0% tax shield)
+  const severanceRmb = (params.severanceRmb !== undefined && params.severanceRmb !== null)
+    ? params.severanceRmb
+    : 800.0;
 
   const reqEqRatio = (m.pacfTargetCar - m.pacfT2Lift) / 100; // 11.2% equity/loans -> 13.0% CAR (250 bps above 10.5% statutory floor)
   const years = [];
@@ -290,8 +294,8 @@ function solveScenario(params) {
     pacfEq100 = preDivEq100 - pacfDiv100;
     const pacfDivOwner = m.pacfLuShare * pacfDiv100;
 
-    // Engine B: SBO / Rongyi (100% Lufax owned; 0% tax shield on losses -> conservative)
-    const sboPt = avgSbo * (sboTakes[t] - sboOpexs[t] - sboLosses[t]);
+    // Engine B: SBO / Rongyi (100% Lufax owned; explicit 2027E severance/exit cash cost; 0% tax shield on losses -> conservative)
+    const sboPt = avgSbo * (sboTakes[t] - sboOpexs[t] - sboLosses[t]) - (t === 0 ? severanceRmb : 0);
     const sboNi = sboPt > 0 ? sboPt * 0.75 : sboPt;
 
     // Engine C: Net treasury yield on unencumbered excess capital (1.8% post-tax)
@@ -303,7 +307,7 @@ function solveScenario(params) {
 
     const niOwners = pacfNi + sboNi + treasuryNi + corpDrag;
 
-    // Group dividends resume in 2028E (t >= 1) only if profitable AND funded by recurring distributable owner cash flow
+    // Group dividends resume in 2028E+ (t >= 1) only if profitable AND funded by recurring distributable owner cash flow
     // (PACF CAR-constrained upstream dividend * 70% + wholly-owned servicing + SBO NI + unencumbered treasury + corp drag).
     // Ordinary statutory withholding convention: TBV decreases by declared gross dividend;
     // 10% PRC WHT is withheld from the gross distribution before shareholders receive net USD cash minus $0.05 ADR fee.
@@ -365,7 +369,6 @@ function solveScenario(params) {
   const moic = totProc / m.priceUsd;
 
   // Live 2-State Downside Blend (active path + the solver-derived Distressed Lowball preset).
-  // This replaces the prior unsupported fixed-$2.50, Year-3 tail payoff.
   let expIrr = irr;
   let expMoic = moic;
   const downsidePreset = window.LU_DATA.presets && window.LU_DATA.presets.downside;
@@ -401,7 +404,7 @@ function solveScenario(params) {
   };
 }
 
-/* 4b. UNWEIGHTED triangulation — Normalized Credit-Cycle and Tangible-Book lenses.
+/* 4b. UNWEIGHTED triangulation — Normalized Credit-Cycle and Full Remaining DTA lenses.
       This block never enters stateWeights, expected MOIC or expected-CF IRR. */
 function computeNormalizedTriangulation() {
   const tri = window.LU_DATA.normalizedTriangulation;
@@ -424,8 +427,9 @@ function computeNormalizedTriangulation() {
     sboLosses: b.sboLosses.map(v => v + add / 100),
     downsideProb: 0
   };
-  // Full remaining DTA write-down: Base already marks half the DTA. Add the other half.
-  const fullDtaHaircutB = b.tbvHaircutB + (m.q3DtaRmb / 2) / 1000;
+  // Full remaining DTA write-down on top of Q4's ¥5.5B DTA write-down:
+  // strips 100% of remaining ¥2.105B DTA + 100% of ¥3.498B past-due FVTPL -> Hard TBV ($94.94/ADS).
+  const fullDtaHaircutB = (m.ye26RemDtaRmb + m.q3PastDueFvtplRmb) / 1000;
   const bookParams = { ...creditParams, tbvHaircutB: fullDtaHaircutB };
 
   const coe = tri.coePct / 100;
@@ -457,13 +461,16 @@ function computeNormalizedTriangulation() {
   const fxAds = m.fxUsdCny * m.adsM;
   const facts = {
     reportedBookPerAds: m.q3EquityOwnersRmb / fxAds,
-    standardTbvPerAds: m.q3TbvOwnersRmb / fxAds,
+    ye26ReportedBookPerAds: m.ye26EquityOwnersRmb / fxAds,
+    q3StandardTbvPerAds: m.q3TbvOwnersRmb / fxAds,
+    standardTbvPerAds: m.ye26TbvOwnersRmb / fxAds,
     goodwillIntangiblesPerAds: (m.q3EquityOwnersRmb - m.q3TbvOwnersRmb) / fxAds,
     q3DtaPerAds: m.q3DtaRmb / fxAds,
+    ye26RemDtaPerAds: m.ye26RemDtaRmb / fxAds,
     pastDuePerAds: m.q3PastDueFvtplRmb / fxAds,
-    q4LossPerAds: m.estQ4OwnerLossRmb / fxAds,
-    baseStartTbvPerAds: (m.q3TbvOwnersRmb - b.tbvHaircutB * 1000 - m.estQ4OwnerLossRmb) / fxAds,
-    hardTbvPerAds: (m.q3TbvOwnersRmb - m.q3DtaRmb - m.q3PastDueFvtplRmb - m.estQ4OwnerLossRmb) / fxAds,
+    q4TbvHitPerAds: m.estQ4TbvHitRmb / fxAds,
+    baseStartTbvPerAds: (m.ye26TbvOwnersRmb - b.tbvHaircutB * 1000) / fxAds,
+    hardTbvPerAds: (m.ye26TbvOwnersRmb - m.ye26RemDtaRmb - m.q3PastDueFvtplRmb) / fxAds,
     baseHaircutB: b.tbvHaircutB,
     fullDtaHaircutB
   };
@@ -869,11 +876,11 @@ function initCharts() {
       type: "bar",
       data: {
         labels: [
-          ["Distressed Lowball", "(Yr 5, 20%)"],
-          ["Bear", "(Yr 5, 25%)"],
+          ["Distressed Lowball", `(Yr 5, ${Math.round(w.downside * 100)}%)`],
+          ["Bear", `(Yr 5, ${Math.round(w.bear * 100)}%)`],
           ["Expected MOIC", "(4-State Wtd)"],
-          ["Base", "(Yr 5, 40%)"],
-          ["Bull", "(Yr 5, 15%)"]
+          ["Base", `(Yr 5, ${Math.round(w.base * 100)}%)`],
+          ["Bull", `(Yr 5, ${Math.round(w.bull * 100)}%)`]
         ],
         datasets: [{
           label: `Cumulative USD Proceeds on $10,000 Invested at $${m.priceUsd.toFixed(2)}`,
@@ -1115,7 +1122,8 @@ function initValuationSandbox() {
       sboGs: ref ? ref.sboGs : null,
       sboTakes: ref ? ref.sboTakes : null,
       sboOpexs: ref ? ref.sboOpexs : null,
-      corpDrags: ref ? ref.corpDrags : null
+      corpDrags: ref ? ref.corpDrags : null,
+      severanceRmb: ref ? ref.severanceRmb : 800.0
     };
 
     document.getElementById("valPacfCagr").textContent = `${params.pacfCagr.toFixed(1)}%`;
