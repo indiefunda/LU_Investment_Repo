@@ -250,7 +250,7 @@ assert.ok(gitattributes.includes("eol=lf"), ".gitattributes must enforce LF");
 assert.ok(html.includes('integrity="sha384-JUh163oCRItcbPme8pYnROHQMC6fNKTBWtRG3I3I0erJkzNgL7uxKlNwcrcFKeqF"'), "Chart.js SRI required");
 assert.ok(html.includes("0cff25d78a764c1798922cf1e3013d28"), "Dedicated Lufax Cloudflare token required");
 assert.ok(!html.includes("e15e107ba81c4c93921c1ec0ed02f362"), "Yuanbao token must not be reused");
-assert.ok(html.includes("styles.css?v=8.1") && html.includes("data.js?v=8.1") && html.includes("app.js?v=8.1"), "Cache-busters must be ?v=8.1");
+assert.ok(html.includes("styles.css?v=8.2") && html.includes("data.js?v=8.2") && html.includes("app.js?v=8.2"), "Cache-busters must be ?v=8.2");
 assert.ok(html.includes('id="slHaircut"') && html.includes('max="3.00"'), "Haircut slider must be in USD Billions ($0-$3B)");
 for (const sel of ['id="regList"', 'class="pill-btn', 'class="tab-bar"', 'class="scenario-grid"', 'class="sandbox-box"', 'class="sandbox-output"', 'id="pingan"', 'id="qfin"', 'id="finv"', 'id="lx"', 'id="ant"']) {
   assert.ok(html.includes(sel), `index.html must include styles.css/app.js selector: ${sel}`);
@@ -259,15 +259,18 @@ for (const sel of ['id="regList"', 'class="pill-btn', 'class="tab-bar"', 'class=
 // 7b. Plain-English Glossary Integrity Guards
 assert.ok(Array.isArray(LU.glossary) && LU.glossary.length >= 55, `Glossary must have >=55 entries, got ${LU.glossary && LU.glossary.length}`);
 const glossIds = new Set();
+const forbiddenGlossaryRe = /\b(2027E|2028E|2029E|2030E|2031E|Base Case|Bear Case|Bull Case|our model|assumes|projected|rockets|RMB)\b|¥/i;
 for (const g of LU.glossary) {
   assert.ok(g.id && !glossIds.has(g.id), `Duplicate or empty glossary id: ${g.id}`);
   glossIds.add(g.id);
-  assert.ok(g.term && g.category && g.title && g.plain && g.context, `Missing required glossary fields on ${g.id}`);
+  assert.ok(g.term && g.category && g.title && g.plain, `Missing required glossary fields on ${g.id}`);
+  assert.equal(g.context, undefined, `Glossary entry ${g.id} must NOT contain a context field`);
   assert.ok(Array.isArray(g.patterns) && g.patterns.length > 0, `Glossary entry ${g.id} must define non-empty patterns`);
-  assert.ok(!/RMB|¥/.test(`${g.term} ${g.title} ${g.plain} ${g.context}`), `Glossary entry ${g.id} must be USD-only`);
+  assert.ok(!forbiddenGlossaryRe.test(`${g.term} ${g.title} ${g.plain}`), `Glossary entry ${g.id} must be pure plain-English (no forecasts/assumptions/RMB)`);
 }
 assert.ok(css.includes(".glossary-term") && css.includes(".glossary-popover"), "styles.css must define glossary classes");
 assert.ok(appCode.includes("initGlossaryTooltips") && appCode.includes("annotateGlossary"), "app.js must define glossary functions");
+assert.ok(!appCode.includes("In Lufax:"), "app.js must NOT render 'In Lufax:' commentary in glossary pop-ups");
 
 const visibleHtml = html
   .replace(/<!--[\s\S]*?-->/g, " ")

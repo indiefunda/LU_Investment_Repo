@@ -1261,17 +1261,11 @@ function initGlossaryTooltips() {
     titleEl.className = "gp-title";
     const plainEl = document.createElement("p");
     plainEl.className = "gp-plain";
-    const ctxEl = document.createElement("p");
-    ctxEl.className = "gp-context";
-    const ctxLabel = document.createElement("strong");
-    ctxLabel.textContent = "In Lufax: ";
-    const ctxText = document.createElement("span");
-    ctxEl.append(ctxLabel, ctxText);
 
     const arrowEl = document.createElement("div");
     arrowEl.className = "gp-arrow";
 
-    pop.append(header, titleEl, plainEl, ctxEl, arrowEl);
+    pop.append(header, titleEl, plainEl, arrowEl);
     document.body.appendChild(pop);
   }
 
@@ -1279,8 +1273,6 @@ function initGlossaryTooltips() {
   const termEl = pop.querySelector(".gp-term");
   const titleEl = pop.querySelector(".gp-title");
   const plainEl = pop.querySelector(".gp-plain");
-  const ctxEl = pop.querySelector(".gp-context");
-  const ctxText = ctxEl.querySelector("span");
   const closeBtn = pop.querySelector(".gp-close");
 
   let activeTarget = null;
@@ -1358,12 +1350,6 @@ function initGlossaryTooltips() {
     termEl.textContent = entry.term;
     titleEl.textContent = entry.title;
     plainEl.textContent = entry.plain;
-    if (entry.context) {
-      ctxText.textContent = entry.context;
-      ctxEl.hidden = false;
-    } else {
-      ctxEl.hidden = true;
-    }
 
     target.classList.add("is-active");
     target.setAttribute("aria-expanded", "true");

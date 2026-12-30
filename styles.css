@@ -1406,18 +1406,6 @@ footer.site-footer p { margin: 0 0 0.75rem; line-height: 1.62; }
   color: #E2E8F0;
   margin: 0;
 }
-.gp-context {
-  margin: 0.55rem 0 0;
-  padding-top: 0.5rem;
-  border-top: 1px solid rgba(148, 163, 184, 0.2);
-  font-size: 0.76rem;
-  line-height: 1.48;
-  color: #94A3B8;
-}
-.gp-context strong {
-  color: #93C5FD;
-  font-weight: 600;
-}
 
 .gp-arrow {
   position: absolute;
