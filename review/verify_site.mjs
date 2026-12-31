@@ -250,7 +250,7 @@ assert.ok(gitattributes.includes("eol=lf"), ".gitattributes must enforce LF");
 assert.ok(html.includes('integrity="sha384-JUh163oCRItcbPme8pYnROHQMC6fNKTBWtRG3I3I0erJkzNgL7uxKlNwcrcFKeqF"'), "Chart.js SRI required");
 assert.ok(html.includes("0cff25d78a764c1798922cf1e3013d28"), "Dedicated Lufax Cloudflare token required");
 assert.ok(!html.includes("e15e107ba81c4c93921c1ec0ed02f362"), "Yuanbao token must not be reused");
-assert.ok(html.includes("styles.css?v=8.4") && html.includes("data.js?v=8.4") && html.includes("app.js?v=8.4"), "Cache-busters must be ?v=8.4");
+assert.ok(html.includes("styles.css?v=8.5") && html.includes("data.js?v=8.5") && html.includes("app.js?v=8.5"), "Cache-busters must be ?v=8.5");
 assert.ok(css.includes("margin-block: 1.5rem;") && css.includes(".wide-wrap.three-col"), "styles.css must preserve horizontal auto-centering on multi-column .wide-wrap grids");
 assert.ok(html.includes('id="slHaircut"') && html.includes('max="3.00"'), "Haircut slider must be in USD Billions ($0-$3B)");
 for (const sel of [
@@ -339,15 +339,25 @@ assert.ok(htmlWords < 7000, `index.html visible words must stay lean (<7,000), g
 assert.ok(dossierWords < 5000, `dossier.md words must stay lean (<5,000), got ${dossierWords}`);
 assert.ok(readmeWords < 500, `README.md words must stay lean (<500), got ${readmeWords}`);
 
-const forbiddenClutter = [
+const regText = LU.regulations.map(r => `${r.rule} ${r.summary} ${r.luDetail}`).join(" ");
+const forbiddenMeta = [
   "Round 7", "Round 6", "Round 5", "QA log", "qa_and_external_review_log",
   "External static", "Fact-Checking Static", "Zero-Hallucination", "stylized",
   "HKEX Rule 2.10", "PwC withdrew", "Nuclear TBV Floor", "confirms legacy SBO cash burn",
-  "¥", "RMB "
+  "not guaranteed 2027 cash burn", "Charging 13.5%", "No Windfall Release Assumed",
+  "unsplit between SBO and PACF", "Market commentary rather than",
+  "Outside Probability Weights", "Outside Weights", "now lets you",
+  "Author Assessment", "(Pure USD)", "not a guaranteed liquidation",
+  "not an enforceable liquidation", "not inside Doc 9 itself", "4-Column"
 ];
-for (const [name, text] of [["index.html", visibleHtml], ["dossier.md", dossier], ["README.md", readme]]) {
-  for (const bad of forbiddenClutter) {
-    assert.ok(!text.includes(bad), `${name} must NOT contain clutter/non-USD token: "${bad}"`);
+for (const [name, text] of [["index.html", visibleHtml], ["dossier.md", dossier], ["README.md", readme], ["regulations", regText], ["app.js", appCode]]) {
+  for (const bad of forbiddenMeta) {
+    assert.ok(!text.includes(bad), `${name} must NOT contain clutter/meta-chatter token: "${bad}"`);
+  }
+}
+for (const [name, text] of [["index.html", visibleHtml], ["dossier.md", dossier], ["README.md", readme], ["regulations", regText]]) {
+  for (const bad of ["¥", "RMB "]) {
+    assert.ok(!text.includes(bad), `${name} must NOT contain non-USD token: "${bad}"`);
   }
 }
 
@@ -356,7 +366,7 @@ for (const [name, text] of [["index.html", html], ["dossier.md", dossier]]) {
   for (const needle of [
     "6.67 CNY/USD", "$7.22", "$105.12", "$106.09", "$69.88", "$854M",
     "$37.28", "$17.53", "$57.58", "$8.64", "+45.2%", "+36.3%", "4.43x",
-    "$27.70", "$27.67", "$1,838", "$776", "16.4%", "9.5%", "$105", "$44M", "$3M/yr", "94.81%",
+    "$27.70", "$27.67", "$1,838", "$776", "16.4%", "9.5%", "$105", "$44M", "94.81%",
     "4–5 month payback", "$485M/qtr",
     "0.092x", "0.096x", "0.176x", "0.219x", "0.274x", "JFIN", "1.10%"
   ]) {

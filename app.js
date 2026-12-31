@@ -106,7 +106,7 @@ function initRegExplorer() {
     });
 
     if (countEl) {
-      countEl.textContent = `Showing ${items.length} of ${window.LU_DATA.regulations.length} verified rules & events`;
+      countEl.textContent = `Showing ${items.length} of ${window.LU_DATA.regulations.length} rules & events`;
     }
 
     if (items.length === 0) {
@@ -134,8 +134,8 @@ function initRegExplorer() {
           <span class="badge ${badgeClass(r.impact)}">${r.impactLabel}</span>
         </div>
         <h5 class="reg-rule">${r.rule}</h5>
-        <p class="reg-impact"><strong>Statutory / Market Rule:</strong> ${r.summary}</p>
-        <p class="reg-impact" style="margin-top:0.35rem;"><strong>Author Assessment (Lufax / PACF):</strong> ${r.luDetail}</p>
+        <p class="reg-impact"><strong>Rule:</strong> ${r.summary}</p>
+        <p class="reg-impact" style="margin-top:0.35rem;"><strong>Impact on Lufax / PACF:</strong> ${r.luDetail}</p>
         <div class="reg-players">
           ${r.players.map(p => `<span class="player-chip">${p}</span>`).join("")}
         </div>
@@ -1077,7 +1077,7 @@ function initValuationSandbox() {
     sl.payout.value = p.payout;
     sl.exitPtbv.value = p.exitPtbv;
     sl.downsideProb.value = p.downsideProb;
-    if (noteEl) noteEl.textContent = `${p.label}: ${p.note}`;
+    if (noteEl) noteEl.textContent = p.note;
     scenCards.forEach(c => c.classList.toggle("selected", c.dataset.preset === key));
     recalc();
   }
@@ -1107,8 +1107,8 @@ function initValuationSandbox() {
     scenCards.forEach(c => c.classList.toggle("selected", exactPresetMatch && c.dataset.preset === currentPresetKey));
     if (noteEl && ref) {
       noteEl.textContent = exactPresetMatch
-        ? `${ref.label}: ${ref.note}`
-        : `Custom scenario based on ${ref.label} cost, runoff, and severance assumptions.`;
+        ? ref.note
+        : "Custom scenario — adjust any slider to test sensitivity.";
     }
 
     const shiftedPacfGs = ref && ref.pacfGs

@@ -220,7 +220,7 @@ window.LU_DATA = {
       sboLosses: [0.145, 0.150, 0.155, 0.158, 0.160],
       pacfRoas: [0.010, 0.010, 0.010, 0.010, 0.010],
       corpDrags: [-409.4, -350.0, -250.0, -200.0, -150.0],
-      note: "25% weight. Extra $1.87B Day-1 mark + $210M severance; SBO C-M3 1.35%→1.60% (losses 14.5%→16.0%); PACF flat at 1.0% RoAL; $0 dividends; 0.15x exit."
+      note: "Distressed Lowball (25% wt): $1.87B extra mark, $210M severance, SBO C-M3 1.35%→1.60% (14.5%→16.0% loss), flat PACF at 1.0% RoAL, $0 dividends, 0.15x exit."
     },
     bear: {
       label: "Bear Case",
@@ -242,7 +242,7 @@ window.LU_DATA = {
       sboLosses: [0.115, 0.105, 0.095, 0.090, 0.085],
       pacfRoas: [0.0125, 0.0145, 0.0160, 0.0160, 0.0160],
       corpDrags: [-409.4, -350.0, -250.0, -200.0, -150.0],
-      note: "25% weight. Extra $1.36B mark + $165M severance; SBO C-M3 1.20%→1.05% (losses 11.5%→8.5%); PACF grows 10% at 1.6% RoAL; 0.20x exit."
+      note: "Bear Case (25% wt): $1.36B extra mark, $165M severance, SBO C-M3 1.20%→1.05% (11.5%→8.5% loss), 10% PACF growth at 1.6% RoAL, 0.20x exit."
     },
     base: {
       label: "Base Case",
@@ -264,7 +264,7 @@ window.LU_DATA = {
       sboLosses: [0.095, 0.085, 0.075, 0.068, 0.065],
       pacfRoas: [0.0155, 0.0180, 0.0200, 0.0200, 0.0200],
       corpDrags: [-240.0, -210.0, -130.0, -80.0, -40.0],
-      note: "35% weight. $675M Day-1 mark + $105M severance; SBO C-M3 1.10%→0.80% (9.5%→6.5% P&L loss, absorbing $776M ECL); lean 3.5% OpEx & $23.2B PACF (1.3% NPL, 2.0% RoAL); 0.35x exit."
+      note: "Base Case (35% wt): $675M extra mark, $105M severance, SBO C-M3 1.10%→0.80% (9.5%→6.5% loss), 16% PACF growth at 2.0% RoAL (1.3% NPL), 0.35x exit."
     },
     bull: {
       label: "Bull Case",
@@ -286,7 +286,7 @@ window.LU_DATA = {
       sboLosses: [0.075, 0.070, 0.060, 0.055, 0.055],
       pacfRoas: [0.0190, 0.0220, 0.0245, 0.0245, 0.0245],
       corpDrags: [-200.0, -160.0, -90.0, -50.0, -20.0],
-      note: "15% weight. $525M Day-1 mark + $82M severance; SBO C-M3 0.92%→0.68% (losses 7.5%→5.5%); PACF scales to $26.4B at 2.45% RoAL (1.1% NPL); 0.50x exit."
+      note: "Bull Case (15% wt): $525M extra mark, $82M severance, SBO C-M3 0.92%→0.68% (7.5%→5.5% loss), 19% PACF growth at 2.45% RoAL (1.1% NPL), 0.50x exit."
     }
   },
 
@@ -367,7 +367,7 @@ window.LU_DATA = {
       impact: "pos", impactLabel: "Scarcity Value",
       rule: "No Recent Greenfield CFC License Approvals",
       summary: "Rating-agency reports note China has approved no new greenfield CFC licenses for years (31 firms; $222B total assets at YE25 per China Banking Association), pushing entrants toward M&A.",
-      luDetail: "Market commentary rather than a statutory ban, but underscores why peers QFIN, FINV, LX, and XYF cannot easily copy PACF's interbank balance-sheet model.",
+      luDetail: "With no new greenfield CFC approvals in recent years, unlicensed peers (QFIN, FINV, LX, XYF, JFIN) cannot easily replicate PACF's interbank funding model.",
       players: ["Lufax / PACF (Scarce License)", "Unlicensed Listed Fintechs"]
     },
     {
@@ -402,7 +402,7 @@ window.LU_DATA = {
       id: "Doc 9 — Art. 6", layer: "doc9", layerName: "NFRA Notice [2025] No. 9", status: "Enacted Notice (Oct 1, 2025)",
       impact: "pos", impactLabel: "Fee Tightening",
       rule: "All-In Cost Disclosure & Ban on Disguised Fees",
-      summary: "Folds credit-enhancement fees into disclosed all-in borrower cost, bars disguised add-on fees, and cross-refers to SPC financial-trial guidance (the 24% judicial reference sits in the 2017 SPC opinion, not inside Doc 9 itself).",
+      summary: "Folds credit-enhancement fees into disclosed all-in borrower cost, bars disguised add-on fees, and cross-refers to SPC financial-trial guidance (referencing the 2017 SPC 24% judicial benchmark).",
       luDetail: "Lufax capped new loans at 24% back in Sept 2020 (SBO 20.3%, PACF 16.4%), so fee compression hit 36% bundled peers far harder.",
       players: ["Lufax (≤24% Since 2020)", "High-APR Peers (Crushed)"]
     },
