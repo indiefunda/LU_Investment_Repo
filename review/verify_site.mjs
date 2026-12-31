@@ -197,14 +197,17 @@ assert.ok(html.includes("ROTCE / CAR") && appCode.includes("% ROTCE") && dossier
 assert.ok(html.includes("Removes Rem. $158M DTA") && dossier.includes("Removes Rem. $158M DTA"), "Zero-DTA sensitivity must describe the exact $158M incremental balance removed");
 assert.ok(!html.includes("after-tax operating loss") && !dossier.includes("after-tax operating loss"), "The Dec 29 filing does not call the operating loss after-tax");
 assert.ok(dossier.includes("consolidated Group figure and is not split"), "Dossier must disclose consolidated/unsplit Q4 operating loss");
-assert.ok(html.includes("$1.50B") && html.includes("$5.19B") && html.includes("$70M") && html.includes("2027-only") && html.includes("-66%"), "HTML Dec 22 EGM summary must cover substantive liquidity, deposit, and cap terms");
-assert.ok(dossier.includes("$1.50B") && dossier.includes("$5.19B") && dossier.includes("$70M") && dossier.includes("2027-only") && dossier.includes("-66%"), "Dossier Dec 22 EGM summary must cover substantive liquidity, deposit, and cap terms");
 assert.ok(!html.includes("94.81%") && !dossier.includes("94.81%"), "Stale EGM vote-percentage filler must be removed from HTML and dossier");
 for (const [name, text] of [["index.html", html], ["dossier.md", dossier]]) {
-  assert.ok(text.includes("Ping An relationship renewed") && text.includes("ceilings, not new money"), `${name} must state plainly that the EGM caps are ceilings, not new money`);
-  assert.ok(text.includes("$5.19B</strong> cap on deposits at Ping An Bank is a cash-management limit, not funding for PACF") || text.includes("$5.19B** cap on deposits at Ping An Bank is a cash-management limit, not funding for PACF"), `${name} must distinguish the Ping An Bank deposit cap from PACF funding`);
+  assert.ok(text.includes("Dec 22 EGM (approved by independent shareholders):") && text.includes("General Services fees PACF pays Lufax"), `${name} must use the final Dec 22 EGM paragraph and identify who pays the General Services fees`);
+  assert.ok(text.includes("rises from $0.62B in 2026 to $0.83B in 2027 and $1.05B in 2028"), `${name} must show the General Services cap direction from 2026`);
+  assert.ok(text.includes("rises from $4.21B to $4.65B and $5.45B"), `${name} must show the guarantee cap direction from 2026`);
+  assert.ok(text.includes("$1.50B") && text.includes("unchanged from 2026"), `${name} must show the shareholder-deposit cap is unchanged`);
+  assert.ok(text.includes("cut 66% from $622M to $210M"), `${name} must show the wealth-management cap cut from 2026`);
+  assert.ok(text.includes("cut 46% from $129M to $70M"), `${name} must show the 2027-only P&C fee cap cut from 2026`);
+  assert.ok(text.includes("falls from $5.48B to $5.19B") && text.includes("cash-management limit, not funding for PACF"), `${name} must show the Ping An Bank deposit cap decline and distinguish it from PACF funding`);
   assert.ok(!text.includes("86.67M ADSs confirmed") && !text.includes("relocating HQ to Zhangjiang"), `${name} must not carry the removed ADS-confirmation/HQ parenthetical`);
-  assert.ok(text.includes("Cap details (2027 / 2028):") && text.includes("not evidence of stronger demand") && text.includes("They add no new cash to Lufax"), `${name} must separate the plain-English takeaway from the optional cap details`);
+  assert.ok(!text.includes("Cap details (2027 / 2028):") && !text.includes("ceilings, not new money") && !text.includes("not evidence of stronger demand") && !text.includes("They add no new cash to Lufax"), `${name} must not retain the removed takeaway/commentary or separate cap-details paragraph`);
   assert.ok(text.includes("General Services fee cap paid by PACF to Lufax") && !text.includes("wealth-management exposure"), `${name} must state the fee direction and treat the wealth-management cut as a cap, not actual exposure`);
 }
 assert.ok(!html.includes("all four 2027–2028 Pin An") && !html.includes("all four 2027–2028 Ping An"), "All four resolutions cannot be described as 2027–2028 renewals");

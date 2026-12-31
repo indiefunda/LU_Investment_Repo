@@ -212,8 +212,25 @@ Added a three-tab section `#triangulation` with **Normalized Credit-Cycle**, **N
 
 ## 14. Dec 22 EGM paragraph — plain-English rewrite (Dec 31, 2026)
 
+> **Superseded by §15.** The takeaway/commentary wording was removed after review; the verified cap amounts and regulatory citations below remain valid.
+
 - **Reader-facing rewrite:** The dense one-sentence list of caps was replaced in `index.html` and the dossier with a short explanation of what the approvals mean. The removed tail covered the HQ move and “86.67M ADSs confirmed”; both are non-thesis details and were redundant elsewhere.
 - **Verified direction and numbers against the Nov 6 CCT announcement and Nov 27 circular:** General Services fees paid by PACF to the Group may rise to **$0.83B / $1.05B**; the guarantee principal cap may rise to **$4.65B / $5.45B**; Group deposits with PACF are capped at a **$1.50B** daily balance at an expected ~2.5% rate; the ordinary plus interbank deposit cap at Ping An Bank is **$5.19B** (this is a cash-management limit, not funding for PACF); wealth-management holdings cap is cut **66% to $210M**; the 2027-only Ping An P&C account-management fee cap is cut **46% to $70M**.
 - **What the caps mean:** they are related-party permission ceilings, not commitments, actual flows, new equity or proof of increased loan originations. They leave the funding and service arrangements available without adding cash to the consolidated group; the paragraph now says exactly that. The separate small-print line retains the optional cap detail and keeps the Ping An Bank deposit limit distinct from PACF funding.
 - **Repeated references aligned:** Corrected the remaining Ping An tab and dossier summary shorthand that called the wealth-management cap reduction “exposure” and left the direction of the General Services fee cap ambiguous. Those detailed references now mirror the plain-English takeaway.
+- **Scope:** copy-only; no model inputs or outputs changed.
+
+---
+
+## 15. Final Dec 22 EGM paragraph — caps with direction from 2026 (Dec 31, 2026)
+
+- **Reader-facing copy replaced:** The prior takeaway/commentary plus separate “Cap details” line were replaced in `index.html` and the dossier by one paragraph. Each cap now identifies whose money or fees it limits and whether it rises, falls, or is unchanged from 2026. The removed wording contained the “ceilings, not new money” takeaway and the closing interpretation; it is no longer in either public file.
+- **Cap comparisons verified against the Nov 6 CCT announcement and Nov 27 circular:**
+  - General Services fees paid by PACF to Lufax: **$0.62B (2026) → $0.83B (2027) / $1.05B (2028)**, for labor, credit-information and technology services.
+  - Guarantee cap (maximum monthly-average principal guaranteed for PACF borrowers): **$4.21B → $4.65B / $5.45B**.
+  - Lufax deposits placed with PACF: **$1.50B, unchanged**, expected 2.5% rate.
+  - Lufax’s own money invested in Ping An wealth-management products: **$622M → $210M, -66%**.
+  - Fees Ping An P&C pays Lufax for credit-guarantee customer account management: **$129M → $70M, -46%, 2027 only**.
+  - Combined ordinary and interbank deposits Lufax places with Ping An Bank: **$5.48B → $5.19B**; cash-management limit, not PACF funding.
+- **Testing:** Regression guards now assert the new paragraph’s fee direction, 2026 comparisons and entity roles, and assert that the removed takeaway, separate cap-details line and old ADS/HQ parenthetical are absent.
 - **Scope:** copy-only; no model inputs or outputs changed.
