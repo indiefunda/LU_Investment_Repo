@@ -60,6 +60,17 @@ assert.equal(m.adsRatio, 20, "ADS ratio must be 1:20");
 approx(m.adsM, 86.6694, 0.001, "ADS count (M)");
 approx(m.mcapUsd, 625.75, 0.05, "Market cap ($M)");
 approx(m.q3TbvOwnersRmb - m.estQ4TbvHitRmb, m.ye26TbvOwnersRmb, 0.01, "Q3 -> YE26E TBV bridge");
+approx(m.q4DtaWritedownMidRmb, (m.q4DtaWritedownLowRmb + m.q4DtaWritedownHighRmb) / 2, 1e-9, "Q4 DTA write-down midpoint");
+approx(m.q3DtaRmb - m.q4DtaWritedownMidRmb, m.ye26RemDtaRmb, 0.001, "Q3 DTA less Q4 midpoint equals estimated residual DTA");
+approx((m.q3DtaRmb - m.q4DtaWritedownLowRmb) / m.fxUsdCny, 390.5, 0.1, "Low-end write-down implies ~$391M residual DTA");
+approx((m.q3DtaRmb - m.q4DtaWritedownHighRmb) / m.fxUsdCny, 240.6, 0.1, "High-end write-down implies ~$241M residual DTA");
+const dtaBridgeTbvPerAds = (m.ye26TbvOwnersRmb - m.ye26RemDtaRmb - m.q3PastDueFvtplRmb) / (m.fxUsdCny * m.adsM);
+approx(dtaBridgeTbvPerAds, 95.43, 0.01, "100% residual-DTA stress TBV/ADS");
+const q2ConsolidatedEclUsdM = (12006.928 + 5093.690) / m.fxUsdCny;
+const q2ImpliedSboEclUsdM = q2ConsolidatedEclUsdM - 500;
+approx(q2ConsolidatedEclUsdM / 1000, 2.564, 0.002, "Q2 consolidated on-BS + off-BS ECL ~$2.56B");
+approx(q2ImpliedSboEclUsdM / 1000, 2.064, 0.001, "Consolidated ECL less assumed $500M PACF allowance ~$2.06B");
+approx(q2ImpliedSboEclUsdM / m.ye26SboLoansRmb * m.fxUsdCny * 100, 15.2, 0.1, "Implied non-PACF/SBO coverage ~15.2%");
 
 // 2. Exact Scenario Outputs (6.67 FX + Zero Extra Day-1 DTA Haircut + Zero Day-1 Credit Double-Count + IFRS 9 Runoff-Consistent SBO Losses + Ordinary 10% WHT + Cash Gate)
 assert.equal(LU.presets.bull.tbvHaircutB, 3.498, "Bull haircut must equal 100% past-due FVTPL (3.498B RMB)");
@@ -101,8 +112,8 @@ approx(base.impliedPe, 6.5, 0.1, "Base Implied P/E");
 approx(base.y5Roe, 5.4, 0.1, "Base 2031E ROE");
 approx(base.y5PacfCar, 13.0, 0.1, "Base 2031E PACF CAR");
 assert.equal(base.years[0].netDivUsd, 0, "Base 2027E dividend must be $0");
-approx(base.years[1].netDivUsd, 0.65, 0.01, "Base 2028E cash-gated dividend");
-assert.equal(base.years[1].divGated, true, "Base 2028E dividend must be cash-gated");
+approx(base.years[1].netDivUsd, 0.65, 0.01, "Base 2028E source-capped dividend");
+assert.equal(base.years[1].divGated, true, "Base 2028E dividend must be capped by the source proxy");
 assert.ok(base.years.every(y => y.pacfImpliedCar >= 12.63), "Base PACF CAR must stay >= 12.63%");
 
 approx(bull.tvUsd, 56.76, 0.01, "Bull TV");
@@ -129,21 +140,12 @@ for (let t = 0; t < 5; t++) {
   );
 }
 
-// Fallback-array equivalence check
-const fallbackRun = solveScenario({
-  pacfCagr: LU.presets.base.pacfCagr,
-  pacfRoa: LU.presets.base.pacfRoa,
-  sboLoss: LU.presets.base.sboLoss,
-  tbvHaircutB: LU.presets.base.tbvHaircutB,
-  payout: LU.presets.base.payout,
-  exitPtbv: LU.presets.base.exitPtbv,
-  downsideProb: LU.presets.base.downsideProb,
-  pacfRoas: LU.presets.base.pacfRoas,
-  pacfGs: LU.presets.base.pacfGs,
-  sboGs: LU.presets.base.sboGs,
-  sboLosses: LU.presets.base.sboLosses
-});
-approx(fallbackRun.tvUsd, base.tvUsd, 0.10, "Fallback solveScenario arrays must reproduce Base TV within $0.10");
+// Scenario vectors are mandatory. A missing vector must fail, not silently use a Base-shaped path.
+assert.throws(
+  () => solveScenario({ ...LU.presets.base, pacfGs: undefined }),
+  /five-element pacfGs array/,
+  "solveScenario must reject a missing five-year path rather than silently substituting Base vectors"
+);
 
 // Ordinary statutory 10% WHT accounting identity
 let prevTbv = m.ye26TbvOwnersRmb - LU.presets.base.tbvHaircutB * 1000;
@@ -160,13 +162,13 @@ for (const yr of base.years) {
 const w = LU.stateWeights;
 approx(w.downside + w.bear + w.base + w.bull, 1.0, 1e-9, "State weights sum to 100%");
 const states = { downside, bear, base, bull };
-const expMoic = Object.keys(states).reduce((s, k) => s + w[k] * states[k].moic, 0);
+const weightedMoic = Object.keys(states).reduce((s, k) => s + w[k] * states[k].moic, 0);
 const avgScenIrr = Object.keys(states).reduce((s, k) => s + w[k] * states[k].irr, 0) * 100;
 
-approx(expMoic, 4.52, 0.01, "4-State Scenario-Weighted MOIC");
-approx(avgScenIrr, 32.6, 0.1, "4-State Avg Scen IRR");
+approx(weightedMoic, 4.52, 0.01, "4-State Scenario-Weighted MOIC");
+approx(avgScenIrr, 32.6, 0.1, "4-State Weighted Average Scenario IRR");
 
-// 3b. Same-Gordon Credit (+60 bps) & Zero-DTA Stress Checks (Outside Weights)
+// 3b. Same-Gordon Credit (+60 bps) & 100% Residual-DTA Write-Off Stress Checks (Outside Weights)
 const norm = computeNormalizedTriangulation();
 assert.ok(norm && LU.normalizedTriangulation.unweighted === true, "Stress checks must be unweighted");
 approx(norm.base.price, 35.52, 0.03, "Base Gordon 2031 value");
@@ -174,25 +176,51 @@ approx(norm.base.irr * 100, 43.6, 0.1, "Base Gordon IRR");
 approx(norm.credit.price, 27.69, 0.02, "+60 bps Credit Stress 2031 value");
 approx(norm.credit.irr * 100, 35.7, 0.1, "+60 bps Credit Stress IRR");
 approx(norm.credit.niRmb / m.fxUsdCny, 400, 2, "+60 bps Credit Stress NI ($M)");
-approx(norm.book.price, 27.64, 0.02, "Zero-DTA Stress 2031 value");
-approx(norm.book.irr * 100, 35.5, 0.1, "Zero-DTA Stress IRR");
+approx(norm.book.price, 27.64, 0.02, "100% residual-DTA write-off stress 2031 value");
+approx(norm.book.irr * 100, 35.5, 0.1, "100% residual-DTA write-off stress IRR");
 approx(norm.diff.creditMinusBase, -7.83, 0.02, "Credit Stress vs Gordon Base gap ($)");
 approx(norm.diff.creditVsBasePct, -22.0, 0.2, "Credit Stress vs Gordon Base gap (%)");
-approx(norm.diff.bookMinusCredit, -0.05, 0.01, "Zero-DTA vs Credit Stress gap");
+approx(norm.diff.bookMinusCredit, -0.05, 0.01, "Incremental DTA write-off vs Credit Stress gap");
+approx(norm.diff.bookMinusBase, -7.88, 0.02, "Cumulative residual-DTA write-off vs Gordon Base gap");
 
 // Post-pull, consolidated residual DTA, IFRS 9 identity & MOIC-only summary guards
-approx(base.expMoic, 4.76, 0.01, "2-state weighted MOIC must match solver (4.76x)");
-assert.ok(html.includes("4.76x ($47,578)"), "Static sandbox 2-state weighted MOIC must match the solver");
+approx(base.blendMoic, 4.76, 0.01, "Active + Distressed two-state blend MOIC must match solver (4.76x)");
+assert.ok(html.includes("4.76x ($47,578)"), "Static sandbox two-state blend MOIC must match the solver");
 assert.ok(html.includes("$58,525") && !html.includes("$60,083") && !html.includes("$59,200") && !html.includes("$59,161") && !html.includes("$59,115"), "Static Base MOIC proceeds must match the solver ($58,525)");
 assert.ok(html.includes("$45,176 per $10,000 invested") && dossier.includes("$45,176 per $10k invested"), "Scenario-weighted MOIC proceeds must be $45,176");
 assert.ok(!html.includes("$46,019") && !dossier.includes("$46,019") && !html.includes("$44,290") && !dossier.includes("$44,290") && !html.includes("$45,197") && !dossier.includes("$45,197"), "Stale weighted-proceeds figures must be removed");
 assert.ok(html.includes("−$7.83 (-22.0%)") && dossier.includes("−$7.83 (-22.0%)"), "Same-Gordon credit delta must be −$7.83 (-22.0%)");
-assert.ok(html.includes("DTA Impact: <span id=\"triDiffGap\">−$0.05</span>"), "Static DTA sensitivity delta must match the solver");
+assert.ok(html.includes("Incremental DTA impact: <span id=\"triDiffGap\">−$0.05</span>"), "Static incremental DTA-write-off impact must match the solver");
 assert.ok(html.includes("ROTCE / CAR") && appCode.includes("% ROTCE") && dossier.includes("ROTCE / CAR"), "NI / ending TBV must be labelled ROTCE, not ROE");
-assert.ok(html.includes("Removes Full $316M Residual DTA") && dossier.includes("Removes Full $316M Residual DTA"), "Zero-DTA sensitivity must describe the full $316M consolidated residual DTA removed");
+assert.ok(html.includes("Plus 100% Residual DTA Write-Off") && dossier.includes("Plus 100% Residual DTA Write-Off"), "Stress row must describe a 100% residual-DTA write-off, not a standard accounting removal");
+assert.ok(html.includes("−$7.88 (-22.2%)") && dossier.includes("−$7.88 (-22.2%)"), "DTA stress row's vs-Base column must show cumulative −$7.88, not the incremental −$0.05");
+assert.ok(appCode.includes("x.diff.bookMinusBase") && appCode.includes("x.diff.bookVsBasePct"), "Dynamic DTA stress delta must use the cumulative vs-Base difference");
 assert.ok(html.includes("consolidated residual DTA") && dossier.includes("consolidated residual DTA"), "Residual DTA must be explicitly labelled consolidated residual DTA");
+for (const [name, text] of [["index.html", html], ["dossier.md", dossier], ["README.md", readme], ["app.js", appCode]]) {
+  for (const bad of ["Hard TBV", "Zero-DTA", "Zero DTA", "Removes Full $316M Residual DTA"]) {
+    assert.ok(!text.includes(bad), `${name} must not carry legacy DTA/stress label "${bad}"`);
+  }
+}
+for (const [name, text] of [["index.html", html], ["dossier.md", dossier]]) {
+  assert.ok(text.includes("implied $241M–$391M range") || text.includes("implied **$241M–$391M** range") || text.includes("implied <strong>$241M–$391M</strong> range"), `${name} must disclose the implied residual-DTA range`);
+  assert.ok(text.includes("no SBO/PACF split") || text.includes("no subsidiary split") || text.includes("no SBO/PACF split disclosed"), `${name} must disclose that no SBO/PACF DTA split is available`);
+  assert.ok(text.includes("stress only; not standard TBV") || text.includes("stress only") && text.includes("not standard TBV"), `${name} must label the full DTA write-off as stress only`);
+}
 assert.ok(!html.includes("after-tax operating loss") && !dossier.includes("after-tax operating loss"), "The Dec 29 filing does not call the operating loss after-tax");
 assert.ok(dossier.includes("consolidated Group figure and is not split"), "Dossier must disclose consolidated/unsplit Q4 operating loss");
+assert.ok(html.includes("guided consolidated operating loss") && dossier.includes("guided operating loss"), "The Q4 operating loss must be described as guided/expected, not reported");
+assert.ok(html.includes("$2.06B") && dossier.includes("$2.06B") && !html.includes("$1.84B") && !dossier.includes("$1.84B"), "The SBO/non-PACF reserve bridge must show $2.06B after the stated $500M PACF assumption");
+for (const [name, text] of [["index.html", html], ["dossier.md", dossier], ["README.md", readme]]) {
+  assert.ok(text.includes("47% of that ECL") || text.includes("47% of it against Stage 2/3"), `${name} must clarify that 47% is the share of ECL, not a coverage ratio`);
+  assert.ok(text.includes("15.2%"), `${name} must show the corrected implied non-PACF/SBO coverage`);
+  assert.ok(!text.includes("181 bps"), `${name} must not present derived off-BS cash payouts as a disclosed number`);
+}
+assert.ok(!html.includes("Minority Interest (93% PACF)") && !dossier.includes("Minority Interest (93% PACF)") && html.includes("Minority Interest (incl. 30% PACF)") && dossier.includes("Minority Interest (incl. 30% PACF)"), "NCI row must not imply a fixed 93% PACF share across all periods");
+assert.ok(html.includes("Peer Closes Dec 28, 2026; LU Dec 30 Unchanged") && dossier.includes("Peer Closes Dec 28, 2026; LU Dec 30 Unchanged") && readme.includes("Peer Closes Dec 28; LU Dec 30 Unchanged"), "Peer table must distinguish peer closes from the LU Dec 30 price date");
+assert.ok(html.includes("disclosed ~38% gross on-BS microloan share") && dossier.includes("disclosed ~38% gross on-BS microloan share") && html.includes("simple 35% net blend would be 15.9%"), "QFIN APR footnote must reconcile the 38% gross and 35% net bases");
+assert.ok(dataCode.includes("roughly 12.63%–13.0%"), "Regulatory card CAR range must match the current minimum 12.63% path");
+assert.ok(html.includes("Search all 32 rules &amp; events below") && dossier.includes("32-entry rules & events database"), "32-item explorer must be labelled as rules and events, not only rules");
+assert.ok(html.includes("Analyst-Derived Q3 2026 Stress") && appCode.includes("Analyst-Derived Q3 2026 Stress Net Take Rate"), "Q3 take-rate bars must be labelled analyst-derived, not reported");
 assert.ok(!html.includes("94.81%") && !dossier.includes("94.81%"), "Stale EGM vote-percentage filler must be removed from HTML and dossier");
 for (const [name, text] of [["index.html", html], ["dossier.md", dossier]]) {
   assert.ok(text.includes("Dec 22 EGM (approved by independent shareholders):") && text.includes("General Services fees PACF pays Lufax"), `${name} must use the final Dec 22 EGM paragraph and identify who pays the General Services fees`);
@@ -204,28 +232,28 @@ for (const [name, text] of [["index.html", html], ["dossier.md", dossier]]) {
   assert.ok(text.includes("falls from $5.48B to $5.19B") && text.includes("cash-management limit, not funding for PACF"), `${name} must show the Ping An Bank deposit cap decline and distinguish it from PACF funding`);
   assert.ok(!text.includes("86.67M ADSs confirmed") && !text.includes("relocating HQ to Zhangjiang"), `${name} must not carry the removed ADS-confirmation/HQ parenthetical`);
   assert.ok(!text.includes("Cap details (2027 / 2028):") && !text.includes("ceilings, not new money") && !text.includes("not evidence of stronger demand") && !text.includes("They add no new cash to Lufax"), `${name} must not retain the removed takeaway/commentary or separate cap-details paragraph`);
-  assert.ok(text.includes("General Services fee cap paid by PACF to Lufax") && !text.includes("wealth-management exposure"), `${name} must state the fee direction and treat the wealth-management cut as a cap, not actual exposure`);
+  assert.ok((text.includes("General Services fee cap paid by PACF to Lufax") || text.includes("General Services fees PACF pays Lufax")) && !text.includes("wealth-management exposure"), `${name} must state the fee direction and treat the wealth-management cut as a cap, not actual exposure`);
 }
 assert.ok(!html.includes("all four 2027–2028 Pin An") && !html.includes("all four 2027–2028 Ping An"), "All four resolutions cannot be described as 2027–2028 renewals");
 assert.ok(html.includes("latest detailed disclosure: Jun 30, 2026") && dossier.includes("latest detailed disclosure: Jun 30, 2026"), "Past-due FVTPL / Level 3 must state latest detailed Jun 30, 2026 disclosure date");
-assert.ok(html.includes("Modeled Cost Structure &amp; Breakeven") && dossier.includes("Modeled Cost Structure & Breakeven"), "OpEx/breakeven headings must read as modeled analyst estimates");
+assert.ok(html.includes("Cost Structure &amp; Illustrative Breakeven Math") && dossier.includes("Cost Structure & Illustrative Breakeven Math"), "OpEx/breakeven headings must present the math as illustrative analyst estimates");
 assert.ok(html.includes("16% PACF CAGR, 2.00% mature RoAL, 0.35x exit P/TBV") && dossier.includes("16% PACF CAGR, 2.00% mature RoAL, 0.35x exit P/TBV"), "Part 06 must highlight testable Base Case analyst assumptions");
 assert.ok(html.includes("December 31, 2026") && !html.includes("By Achilles &bull; December 30, 2026"), "HTML header/footer publication date must be December 31, 2026");
 assert.ok(html.includes("$84M</strong> of combined goodwill and intangibles") && dossier.includes("combined goodwill and intangibles"), "Residual $84M must be labelled combined goodwill and intangibles");
 assert.ok(html.includes("preliminary, unaudited and subject to adjustment") && dossier.includes("preliminary, unaudited and subject to adjustment"), "Midpoint-derived residual balances must be labelled preliminary estimates");
-assert.ok(!html.includes("dividends resume") && !dossier.includes("dividends resume") && !dataCode.includes("dividends from 2029E"), "Dividend narrative must reflect the 2028 cash-gated dividend");
+assert.ok(!html.includes("dividends resume") && !dossier.includes("dividends resume") && !dataCode.includes("dividends from 2029E"), "Dividend narrative must reflect the restricted 2028 dividend");
 assert.ok(html.includes("$58M–$67M/yr") && dossier.includes("$58M–$67M/yr") && !html.includes("$58M–$70M/yr") && !html.includes("$56M–$68M/yr"), "Treasury range must match current Base $58M–$67M");
 assert.ok(dataCode.includes("platforms outside the published list") && !dataCode.includes("unlisted platforms"), "Doc 9 Art. 4 must refer to platforms outside the list, not unlisted companies");
 assert.ok(dataCode.includes("Gem Alliance") && dataCode.includes("PRC operating subsidiary of Gem Alliance"), "Glossary must not say Lufax acquired Puhui directly");
 assert.ok(appCode.includes("closeEq(haircutUsdVal, ref.tbvHaircutB / fx, 0.005)"), "Haircut slider tolerance must not swallow adjacent $0.01B steps");
-assert.ok(appCode.includes("27E peak ${sboPeakCm3.toFixed(2)}% → 31E ${sboCm3Val.toFixed(2)}%; loss ${loss27Pct.toFixed(1)}% → ${loss31Pct.toFixed(1)}%"), "C-M3 slider readout must display the 2027 peak, terminal C-M3 and both endpoint SBO loss rates");
+assert.ok(appCode.includes("27E start ${sboStartCm3.toFixed(2)}% → 31E ${sboCm3Val.toFixed(2)}%; loss ${loss27Pct.toFixed(1)}% → ${loss31Pct.toFixed(1)}%"), "C-M3 slider readout must display the 2027 starting point, terminal C-M3 and both endpoint SBO loss rates");
 assert.ok(html.includes("qualitative regional exits and cost-efficiency measures") && dossier.includes("qualitative regional exits and cost-efficiency measures"), "Part 03 must disclose that staff/severance/OpEx/breakeven figures are analyst estimates");
 assert.ok(html.includes('"basic_shares_m":86.669') && !html.includes('"diluted_shares_m"'), "Summary JSON share-count key must say basic, not diluted");
 assert.ok(html.includes("0.56% YE25 options/PSUs excluded") && dossier.includes("0.56% YE25 options/PSUs excluded"), "Basic-share dilution exclusion must remain disclosed");
-assert.ok(html.includes("All three rows apply the same Gordon formula") && dossier.includes("All three rows apply the same Gordon formula"), "Stress table must disclose same-Gordon apples-to-apples methodology");
-assert.ok(html.includes("These stress cases are unweighted") && dossier.includes("These stress cases are unweighted"), "Stress cases must be labelled outside the four-state weighted result");
-assert.ok(html.includes("Terminal (2031E) SBO Delinquency Flow Rate (C-M3)") && html.includes("Holds the 2027 exit-year peak, then moves a terminal change along the scenario&rsquo;s base loss path"), "C-M3 slider must be labelled terminal and explain the path-shaped transition");
-assert.ok(html.includes('id="slPacfNpl"') && html.includes('id="valPacfNpl"') && html.includes("Terminal (2031E) CFC 90+ NPL Ratio") && !html.includes('id="slPacfRoa"'), "The old PACF ROA slider must be replaced by a CFC terminal-NPL control");
+assert.ok(html.includes("All three rows apply the same Gordon formula") && dossier.includes("All rows use the same Gordon formula"), "Stress table must disclose same-Gordon apples-to-apples methodology");
+assert.ok(html.includes("These stress cases are unweighted") && dossier.includes("These cases are unweighted"), "Stress cases must be labelled outside the four-state weighted result");
+assert.ok(html.includes("Terminal (2031E) SBO Delinquency Flow Rate (C-M3)") && html.includes("Holds the 2027 exit-year starting point (the peak in Base/Bull/Bear; Downside stress rises)"), "C-M3 slider must label 2027 as the starting point, with scenario-specific peak behavior");
+assert.ok(html.includes('id="slPacfNpl"') && html.includes('id="valPacfNpl"') && html.includes("Terminal (2031E) PACF NPL Ratio (91+)") && !html.includes('id="slPacfRoa"'), "The old PACF ROA slider must be replaced by a PACF NPL (91+) control");
 assert.ok(appCode.includes("blendTerminalPath(ref.pacfRoas") && appCode.includes("blendTerminalPath(ref.sboLosses"), "Both terminal controls must use path-shaped smoothing");
 for (const [name, text] of [["index.html", html], ["dossier.md", dossier]]) {
   assert.ok(text.includes("Reported delinquencies: Rongyi SBO vs CFC"), `${name} must include the SBO/CFC historical delinquency context table`);
@@ -238,10 +266,10 @@ for (const [name, text] of [["index.html", html], ["dossier.md", dossier]]) {
 const baseGordonPtbv = (base.y5Roe / 100 - 0.01) / (0.14 - 0.01);
 const baseGordon = solveScenario({ ...LU.presets.base, exitPtbv: baseGordonPtbv });
 approx(baseGordon.tvUsd, 35.52, 0.03, "Same-Gordon Base reference matches solver");
-assert.ok(html.includes("570 bps gap") && dossier.includes("570 bps gap"), "Run-off identity must state the 570 bps gap under flat 13.5% coverage");
+assert.ok(html.includes("640 bps gap") && dossier.includes("640 bps gap"), "Run-off identity must state the corrected 640 bps gap under flat 15.2% coverage");
 assert.ok(html.includes("Consolidated IFRS 9 Staging") && dossier.includes("Consolidated IFRS 9 Staging"), "Staging table must be explicitly labelled Consolidated");
 assert.ok(html.includes("if all YE25 Stage 2 balances were reclassified back to Stage 1, combined ECL would fall by $613M") && dossier.includes("if all YE25 Stage 2 balances were reclassified back to Stage 1, combined ECL would fall by $613M"), "Stage 2->1 sensitivity wording must match the 20-F");
-assert.ok(html.includes("holding 13.5% flat in 2028E too") && dossier.includes("holding 13.5% flat in 2028E too"), "2028E flat-13.5% sensitivity must be disclosed");
+assert.ok(html.includes("holding 15.2% flat in 2028E too") && dossier.includes("holding 15.2% flat in 2028E too"), "2028E flat-15.2% sensitivity must be disclosed");
 assert.ok(html.includes("Scenario-Weighted MOIC: 4.52x") && dossier.includes("Scenario-Weighted MOIC of 4.52x"), "Headline aggregate return must use Scenario-Weighted MOIC");
 
 // 4. Exit Multiple Matrix
@@ -259,20 +287,20 @@ for (const [k, cols] of Object.entries(expectedGrid)) {
 }
 
 // 5. Extreme Cash-Gate Stress & 20,000 Monte-Carlo Samples
-assert.ok(bear.minDivCashCoverage >= 0.999, "Bear recurring dividend coverage >= 1.00x");
-assert.ok(base.minDivCashCoverage >= 0.999, "Base recurring dividend coverage >= 1.00x");
-assert.ok(bull.minDivCashCoverage >= 0.999, "Bull recurring dividend coverage >= 1.00x");
+assert.ok(bear.minDivSourceCoverage >= 0.999, "Bear source-proxy coverage >= 1.00x");
+assert.ok(base.minDivSourceCoverage >= 0.999, "Base source-proxy coverage >= 1.00x");
+assert.ok(bull.minDivSourceCoverage >= 0.999, "Bull source-proxy coverage >= 1.00x");
 for (const stressPayout of [50, 60]) {
   const stress = solveScenario({
     ...LU.presets.base,
     pacfCagr: 28,
-    pacfGs: null,
+    pacfGs: LU.presets.base.pacfGs.map(v => Math.max(0, v + (28 - LU.presets.base.pacfCagr) / 100)),
     sboLoss: 12,
     sboLosses: LU.presets.base.sboLosses.map(v => Math.min(0.160, v + (12 - LU.presets.base.sboLoss) / 100)),
     payout: stressPayout
   });
   for (const yr of stress.years) {
-    assert.ok(yr.grossDivRmb <= Math.max(0, yr.distributableOwnerCf) + 1e-6, `Cash gate failed yr=${yr.yr}`);
+    assert.ok(yr.grossDivRmb <= Math.max(0, yr.distributableOwnerSources) + 1e-6, `Source cap failed yr=${yr.yr}`);
   }
   assert.equal(stress.cumDivsUsd, 0, `Extreme stress payout=${stressPayout} must gate dividends to $0`);
 }
@@ -280,17 +308,24 @@ for (const stressPayout of [50, 60]) {
 let seed = 1337;
 const rand = () => ((seed = (seed * 1664525 + 1013904223) % 4294967296) / 4294967296);
 for (let i = 0; i < 20000; i++) {
+  const pacfCagr = i === 0 ? 0 : rand() * 28;
+  const pacfRoa = i === 0 ? 1.0 : 1.0 + rand() * 2.2;
+  const sboLoss = i === 0 ? 16.0 : 3.5 + rand() * 12.5;
   const r = solveScenario({
-    pacfCagr: i === 0 ? 0 : rand() * 28,
-    pacfRoa: i === 0 ? 1.0 : 1.0 + rand() * 2.2,
-    sboLoss: i === 0 ? 16.0 : 3.5 + rand() * 12.5,
+    ...LU.presets.base,
+    pacfCagr,
+    pacfGs: LU.presets.base.pacfGs.map(v => Math.max(0, v + (pacfCagr - LU.presets.base.pacfCagr) / 100)),
+    pacfRoa,
+    pacfRoas: LU.presets.base.pacfRoas.map(v => Math.max(0.002, v + (pacfRoa - LU.presets.base.pacfRoa) / 100)),
+    sboLoss,
+    sboLosses: LU.presets.base.sboLosses.map(v => Math.min(0.180, Math.max(0.030, v + (sboLoss - LU.presets.base.sboLoss) / 100))),
     tbvHaircutB: i === 0 ? 20.0 : rand() * 20.0,
     payout: Math.round(rand() * 12) * 5,
     exitPtbv: i < 100 ? 0.0 : rand() * 1.2,
-    downsideProb: Math.floor(rand() * 66),
+    downsideWeight: Math.floor(rand() * 66),
     severanceRmb: i === 0 ? 1400 : 700
   });
-  assert.ok(Number.isFinite(r.tvUsd) && Number.isFinite(r.irr) && Number.isFinite(r.expIrr), `Non-finite at ${i}`);
+  assert.ok(Number.isFinite(r.tvUsd) && Number.isFinite(r.irr) && Number.isFinite(r.blendMoic), `Non-finite at ${i}`);
 }
 
 // 6. 32-Entry Regulatory Dataset & Statutory Citation Guards
@@ -318,7 +353,7 @@ assert.ok(gitattributes.includes("eol=lf"), ".gitattributes must enforce LF");
 assert.ok(html.includes('integrity="sha384-JUh163oCRItcbPme8pYnROHQMC6fNKTBWtRG3I3I0erJkzNgL7uxKlNwcrcFKeqF"'), "Chart.js SRI required");
 assert.ok(html.includes("0cff25d78a764c1798922cf1e3013d28"), "Dedicated Lufax Cloudflare token required");
 assert.ok(!html.includes("e15e107ba81c4c93921c1ec0ed02f362"), "Yuanbao token must not be reused");
-assert.ok(html.includes("styles.css?v=8.5") && html.includes("data.js?v=9.1") && html.includes("app.js?v=8.9"), "Changed scripts must be cache-busted to data.js?v=9.1 and app.js?v=8.9");
+assert.ok(html.includes("styles.css?v=8.5") && html.includes("data.js?v=9.2") && html.includes("app.js?v=9.0"), "Changed scripts must be cache-busted to data.js?v=9.2 and app.js?v=9.0");
 assert.ok(css.includes("margin-block: 1.5rem;") && css.includes(".wide-wrap.three-col"), "styles.css must preserve horizontal auto-centering on multi-column .wide-wrap grids");
 assert.ok(html.includes('id="slHaircut"') && html.includes('max="3.00"'), "Haircut slider must be in USD Billions ($0-$3B)");
 for (const sel of [
@@ -450,7 +485,12 @@ const forbiddenMeta = [
   "Author Assessment", "(Pure USD)", "not a guaranteed liquidation",
   "not an enforceable liquidation", "not inside Doc 9 itself", "4-Column",
   "adding ~$613M", "vs. 11.8% in H1 2026", "Weighted Cash-Flow IRR", "690 bps gap",
-  "PACF Mature Return on Loans", "Shifts every year's SBO P&L loss rate"
+  "PACF Mature Return on Loans", "Shifts every year's SBO P&L loss rate",
+  "Hard TBV", "Zero-DTA", "Zero DTA", "Removes Full $316M Residual DTA",
+  "2-State Weighted MOIC", "Distressed Lowball Probability", "CFC 90+ NPL",
+  "H2 2027 Breakeven", "funded strictly from recurring cash flow",
+  "recurring cash flow limits", "only major peer", "93% PACF",
+  "half Ant CF", "all adjustable", "outExpIrr", "Modeled Cost Structure"
 ];
 for (const [name, text] of [["index.html", visibleHtml], ["dossier.md", dossier], ["README.md", readme], ["regulations", regText], ["app.js", appCode]]) {
   for (const bad of forbiddenMeta) {
@@ -468,8 +508,8 @@ for (const [name, text] of [["index.html", html], ["dossier.md", dossier]]) {
   for (const needle of [
     "6.67 CNY/USD", "$7.22", "$105.12", "$106.09", "$69.88", "$854M",
     "$37.02", "$19.27", "$56.76", "$10.64", "+44.6%", "4.52x",
-    "$35.52", "$27.69", "$27.64", "$1,838", "$643", "16.9%", "11.2%", "$105", "$44M", "$5.19B",
-    "4–5 month payback", "$485M/qtr",
+    "$35.52", "$27.69", "$27.64", "$2,064", "$722", "17.6%", "11.2%", "$105", "$44M", "$5.19B",
+    "4–5 month payback", "$565M/qtr",
     "0.092x", "0.096x", "0.176x", "0.219x", "0.274x", "JFIN", "1.20%"
   ]) {
     assert.ok(text.includes(needle), `${name} must contain verified USD anchor: ${needle}`);
@@ -487,12 +527,15 @@ assert.equal(sj.bear_price_usd, 19.27);
 assert.equal(sj.bull_price_usd, 56.76);
 assert.equal(sj.downside_price_usd, 10.64);
 assert.equal(sj.scenario_weighted_moic, 4.52);
-assert.equal(sj.avg_scenario_irr_pct, 32.6);
+assert.equal(sj.weighted_avg_scenario_irr_pct, 32.6);
+assert.equal("avg_scenario_irr_pct" in sj, false, "valuation-summary-json must use the weighted-average label");
+assert.equal("prob_downside_pct" in sj, false, "valuation-summary-json must use weight_* keys, not probability keys");
 assert.equal("wtd_cf_irr_pct" in sj, false, "valuation-summary-json must omit wtd_cf_irr_pct");
 assert.equal("ann_expected_moic_pct" in sj, false, "valuation-summary-json must omit ann_expected_moic_pct");
 assert.equal(sj.normalized_base_gordon_price_usd, 35.52);
 assert.equal(sj.normalized_credit_price_usd, 27.69);
-assert.equal(sj.normalized_tangible_book_price_usd, 27.64);
+assert.equal(sj.normalized_dta_writeoff_price_usd, 27.64);
+assert.equal("normalized_tangible_book_price_usd" in sj, false, "normalized JSON key must identify the residual-DTA write-off stress, not a standalone tangible-book lens");
 
 console.log("ALL LUFAX USD-ONLY & IFRS 9 IDENTITY QA CHECKS PASSED:");
 console.log(`  FX: 6.67 CNY/USD | Price: $7.22 (Dec 30) | YE26E TBV: $105.12 ($9.11B) | Word counts: HTML=${htmlWords}, Dossier=${dossierWords}, README=${readmeWords}`);
@@ -500,5 +543,5 @@ console.log(`  Distressed (25%): $${downside.tvUsd.toFixed(2)} (+${(downside.irr
 console.log(`  Bear (25%): $${bear.tvUsd.toFixed(2)} (+${(bear.irr * 100).toFixed(1)}%, ${bear.moic.toFixed(2)}x, +$${bear.cumDivsUsd.toFixed(2)} divs)`);
 console.log(`  Base (35%): $${base.tvUsd.toFixed(2)} (+${(base.irr * 100).toFixed(1)}%, ${base.moic.toFixed(2)}x, +$${base.cumDivsUsd.toFixed(2)} divs, 2027E -$439M, 2031E +$492M)`);
 console.log(`  Bull (15%): $${bull.tvUsd.toFixed(2)} (+${(bull.irr * 100).toFixed(1)}%, ${bull.moic.toFixed(2)}x, +$${bull.cumDivsUsd.toFixed(2)} divs)`);
-console.log(`  Scenario-Weighted (25/25/35/15): ${expMoic.toFixed(2)}x MOIC ($${Math.round(expMoic * 10000).toLocaleString()} / $10k) | Avg Scenario IRR: +${avgScenIrr.toFixed(1)}%`);
-console.log(`  Same-Gordon Sensitivity (outside weights): Base $${norm.base.price.toFixed(2)} | +60 bps $${norm.credit.price.toFixed(2)} | Zero-DTA $${norm.book.price.toFixed(2)}`);
+console.log(`  Scenario-Weighted (25/25/35/15): ${weightedMoic.toFixed(2)}x MOIC ($${Math.round(weightedMoic * 10000).toLocaleString()} / $10k) | Weighted Avg Scenario IRR: +${avgScenIrr.toFixed(1)}%`);
+console.log(`  Same-Gordon Sensitivity (outside weights): Base $${norm.base.price.toFixed(2)} | +60 bps $${norm.credit.price.toFixed(2)} | 100% DTA write-off $${norm.book.price.toFixed(2)}`);

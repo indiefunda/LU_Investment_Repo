@@ -31,7 +31,9 @@ window.LU_DATA = {
     q3TbvOwnersRmb: 67468.018,
 
     // Dec 29, 2026 Form 6-K Profit Warning — Q4 2026 Midpoint Bridge (RMB Millions)
+    q4DtaWritedownLowRmb: 5000.0,
     q4DtaWritedownMidRmb: 5500.0,
+    q4DtaWritedownHighRmb: 6000.0,
     q4GwIntangImpairMidRmb: 9500.0,
     q4OperatingLossMidRmb: 1150.0,
     q4EstNciProfitRmb: 50.0,
@@ -125,7 +127,7 @@ window.LU_DATA = {
     { label: "YE26E Book\n(Post-Q4 Reset)", usdB: 9.19, usdAds: 106.09, color: "#2563EB" },
     { label: "YE26E Std. TBV\n(ex-Intangibles)", usdB: 9.11, usdAds: 105.12, color: "#0284C7" },
     { label: "Base Start\n(-Past-Due FVTPL)", usdB: 8.59, usdAds: 99.07, color: "#0891B2" },
-    { label: "Hard TBV\n(Zero DTA)", usdB: 8.27, usdAds: 95.43, color: "#D97706" },
+    { label: "100% Residual DTA\nWrite-Off Stress", usdB: 8.27, usdAds: 95.43, color: "#D97706" },
     { label: "Pre-Tax Stress\n(-10% SBO & Sev.)", usdB: 6.73, usdAds: 77.64, color: "#EA580C" },
     { label: "Severe Stress TBV\n(-10% Tax Overlay)", usdB: 6.06, usdAds: 69.88, color: "#B91C1C" },
     { label: "Stock Price\n(Dec 30 Close)", usdB: 0.63, usdAds: 7.22, color: "#047857" }
@@ -200,17 +202,13 @@ window.LU_DATA = {
     ]
   },
 
-  /* Downside Credit (+60 bps) & Zero-DTA Stress Check Config (outside state weights) */
+  /* Downside Credit (+60 bps) & 100% Residual-DTA Write-Off Stress Checks (outside state weights) */
   normalizedTriangulation: {
-    label: "Downside Credit & Zero-DTA Stress Checks",
+    label: "Downside Credit & 100% Residual-DTA Write-Off Stress Checks",
     unweighted: true,
     creditAddonBps: 60,
     coePct: 14.0,
-    terminalGrowthPct: 1.0,
-    dqAnchors: {
-      sbo: { dpd30Pct: 5.0, dpd90Pct: 3.0, m3FlowPct: 0.9 },
-      pacf: { nplPct: 1.5 }
-    }
+    terminalGrowthPct: 1.0
   },
 
   /* 2031 Dual-Engine Presets (IFRS 9 runoff-consistent sboLosses; strictly monotonic Bull < Base < Bear < Downside) */
@@ -227,7 +225,7 @@ window.LU_DATA = {
       tbvHaircutB: 5.236,
       payout: 0,
       exitPtbv: 0.15,
-      downsideProb: 25,
+      downsideWeight: 25,
       severanceRmb: 1400.0,
       pacfGs: [0.00, 0.00, 0.00, 0.00, 0.00],
       sboGs: [-0.40, -0.35, -0.25, -0.15, -0.10],
@@ -250,7 +248,7 @@ window.LU_DATA = {
       tbvHaircutB: 3.498,
       payout: 20,
       exitPtbv: 0.20,
-      downsideProb: 25,
+      downsideWeight: 25,
       severanceRmb: 1100.0,
       pacfGs: [0.10, 0.10, 0.10, 0.10, 0.10],
       sboGs: [-0.38, -0.35, -0.30, -0.25, -0.20],
@@ -273,7 +271,7 @@ window.LU_DATA = {
       tbvHaircutB: 3.498,
       payout: 35,
       exitPtbv: 0.35,
-      downsideProb: 25,
+      downsideWeight: 25,
       severanceRmb: 700.0,
       pacfGs: [0.17, 0.17, 0.16, 0.15, 0.15],
       sboGs: [-0.35, -0.30, -0.20, -0.10, 0.00],
@@ -296,7 +294,7 @@ window.LU_DATA = {
       tbvHaircutB: 3.498,
       payout: 45,
       exitPtbv: 0.50,
-      downsideProb: 25,
+      downsideWeight: 25,
       severanceRmb: 550.0,
       pacfGs: [0.20, 0.20, 0.19, 0.18, 0.18],
       sboGs: [-0.35, -0.25, -0.10, 0.00, 0.03],
@@ -340,7 +338,7 @@ window.LU_DATA = {
       impact: "mix", impactLabel: "Capital Anchor",
       rule: "Basel-Style 10.5% Minimum CAR & 50% Liquidity Ratio",
       summary: "Subjects licensed CFCs to bank-grade capital adequacy (10.5% min CAR), interbank borrowing capped at 100% of net capital, and liquidity ratio ≥50%.",
-      luDetail: "PACF held 14.1% CAR at Jun 30, 2026 (360 bps cushion) on $1.22B total equity. Retained earnings keep CAR at about 12.9%–13.0% through 2031E while funding 16% growth; 2028E dividends are cash-gated and payout steps up in 2029E.",
+      luDetail: "PACF held 14.1% CAR at Jun 30, 2026 (360 bps cushion) on $1.22B total equity. Retained earnings keep CAR at roughly 12.63%–13.0% through 2031E (low of 12.63% in 2027E, reaching 13.0% by 2029E) while funding 16% growth; 2028E dividends are restricted by the owner-distributable-sources proxy and payout steps up in 2029E.",
       players: ["Lufax / PACF (14.1% CAR)", "Thinly Capitalized CFCs"]
     },
     {
@@ -691,7 +689,7 @@ window.LU_DATA = {
       patterns: ["TBV"],
       category: "Valuation",
       title: "Tangible Book Value",
-      plain: "What shareholders' equity would be after subtracting all liabilities and non-physical accounting items such as goodwill, trademarks, and other intangibles."
+      plain: "Shareholders' equity minus goodwill and other intangible assets. It normally still includes deferred tax assets; the site's separate full write-off case is a stress, not standard tangible book."
     },
     {
       id: "ptbv",
@@ -837,7 +835,7 @@ window.LU_DATA = {
       patterns: ["DTA"],
       category: "Accounting & Tax",
       title: "Deferred Tax Asset",
-      plain: "An accounting asset representing potential future tax savings from past losses or expenses that have not yet been deducted on a tax return."
+      plain: "An IAS 12 balance-sheet asset for future tax savings from deductible temporary differences or tax losses, recognized only when it is probable that future taxable profit will be available to use it. Standard tangible book includes DTA; the site's full write-off case is a separate stress."
     },
     {
       id: "ias12",

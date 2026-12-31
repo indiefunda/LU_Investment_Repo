@@ -4,8 +4,8 @@
    - 32-Entry China CFC, Loan Facilitation, Guarantee & Collection Regulatory Explorer
    - Competitor Q3 2026 & Licensed CFC Tabs (Full WAI-ARIA Tab Pattern)
    - 8 Chart.js Visualizations (Dual-Engine Crossover, Quarterly P&L, TBV Ladder, IFRS 9, Peer P/TBV, Q3 Funding Divergence, 4-Col Take Rate, Payoffs)
-   - Live 2031 Dual-Engine & TBV Stress-Test Valuation Sandbox (7 Sliders incl. terminal SBO C-M3 & CFC 90+ NPL + Exact Preset Vectors + Recurring Cash Dividend Gate)
-   - Separate Unweighted Normalized Check (Normalized Credit-Cycle / Full-DTA Sensitivity / Difference tabs; excluded from state weights)
+   - Live 2031 Dual-Engine & TBV Stress-Test Valuation Sandbox (7 Sliders incl. terminal SBO C-M3 & PACF NPL 91+ + Exact Preset Vectors + Owner-Distributable-Sources Cap)
+   - Separate Unweighted Stress Check (Credit Stress / 100% Residual-DTA Write-Off; excluded from state weights)
    ========================================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -231,7 +231,7 @@ function pacfRoaFromNpl(nplPct) {
   return Math.max(0.20, roa);
 }
 
-/* Hold the 2027 exit-year peak and move a terminal change along the scenario's
+/* Hold the 2027 exit-year starting point and move a terminal change along the scenario's
    existing recovery path. A flat base path falls back to the supplied smooth
    weights so a change still phases in rather than arriving in one year. */
 function blendTerminalPath(baseValues, targetTerminal, weights) {
@@ -250,55 +250,32 @@ function blendTerminalPath(baseValues, targetTerminal, weights) {
 
 function solveScenario(params) {
   const m = window.LU_DATA.meta;
-  const pacfCagr = params.pacfCagr / 100;
-  const pacfRoa = params.pacfRoa / 100;
-  const sboLossEnd = params.sboLoss / 100;
   const haircutRmb = params.tbvHaircutB * 1000;
   const payout = params.payout / 100;
   const exitPtbv = params.exitPtbv;
-  // Probability that the active survival path is replaced by the modeled Distressed Lowball state.
-  const downsideProb = (params.downsideProb || 0) / 100;
+  // Weight applied to the modeled Distressed Lowball state in the separate two-state blend.
+  const downsideWeight = (params.downsideWeight || 0) / 100;
 
   let tbv = m.ye26TbvOwnersRmb - haircutRmb;
   let pacfBal = m.ye26PacfLoansRmb;
   let sboBal = m.ye26SboLoansRmb;
   let pacfEq100 = m.ye26PacfEquityRmb;
 
-  const pacfGs = (params.pacfGs && params.pacfGs.length === 5)
-    ? params.pacfGs
-    : [pacfCagr, pacfCagr, pacfCagr, pacfCagr, pacfCagr];
-  const sboGs = (params.sboGs && params.sboGs.length === 5)
-    ? params.sboGs
-    : [-0.35, -0.30, -0.20, -0.10, 0.00];
-  const sboTakes = (params.sboTakes && params.sboTakes.length === 5)
-    ? params.sboTakes
-    : [0.138, 0.135, 0.130, 0.125, 0.125];
-  const sboOpexs = (params.sboOpexs && params.sboOpexs.length === 5)
-    ? params.sboOpexs
-    : [0.065, 0.045, 0.038, 0.035, 0.035];
-  const sboLosses = (params.sboLosses && params.sboLosses.length === 5)
-    ? params.sboLosses
-    : [
-        Math.min(0.160, sboLossEnd + 0.047),
-        Math.min(0.150, sboLossEnd + 0.023),
-        Math.min(0.140, sboLossEnd + 0.010),
-        sboLossEnd + 0.003,
-        sboLossEnd
-      ];
-  // PACF 100% Standalone Post-Tax ROA path (reflecting Q3/Q4 2026 stress & Day-1 Stage 1 ECL growth drag in 2027E-2028E)
-  const pacfRoas = (params.pacfRoas && params.pacfRoas.length === 5)
-    ? params.pacfRoas
-    : [
-        Math.max(0.0100, pacfRoa - 0.0070),
-        Math.max(0.0115, pacfRoa - 0.0025),
-        pacfRoa,
-        pacfRoa,
-        pacfRoa
-      ];
-  // Base corporate/PAOB drag ex-PAOH CPN WHT (m.paohCpnWhtRmb is charged explicitly in 2027E)
-  const corpDrags = (params.corpDrags && params.corpDrags.length === 5)
-    ? params.corpDrags
-    : [-240.0, -210.0, -130.0, -80.0, -40.0];
+  // Scenario vectors are part of the model input, not optional decorative paths:
+  // every caller must supply the complete five-year set so a scalar endpoint cannot
+  // silently fall back to a Base-shaped path for a different scenario.
+  for (const key of ["pacfGs", "pacfRoas", "sboGs", "sboTakes", "sboOpexs", "sboLosses", "corpDrags"]) {
+    if (!Array.isArray(params[key]) || params[key].length !== 5) {
+      throw new Error(`solveScenario requires a five-element ${key} array`);
+    }
+  }
+  const pacfGs = params.pacfGs;
+  const sboGs = params.sboGs;
+  const sboTakes = params.sboTakes;
+  const sboOpexs = params.sboOpexs;
+  const sboLosses = params.sboLosses;
+  const pacfRoas = params.pacfRoas;
+  const corpDrags = params.corpDrags;
   // Analyst-estimated 2027E cash restructuring/severance cost related to the Dec 29 Business Adjustment (not a company-disclosed amount; 0% tax shield)
   const severanceRmb = (params.severanceRmb !== undefined && params.severanceRmb !== null)
     ? params.severanceRmb
@@ -345,10 +322,10 @@ function solveScenario(params) {
     // (PACF CAR-constrained upstream dividend * 70% + wholly-owned servicing + SBO NI + unencumbered treasury + corp drag).
     // Ordinary statutory withholding convention: TBV decreases by declared gross dividend;
     // 10% PRC WHT is withheld from the gross distribution before shareholders receive net USD cash minus $0.05 ADR fee.
-    const distributableOwnerCf = pacfDivOwner + pacfServicingNi + sboNi + treasuryNi + corpDrag;
+    const distributableOwnerSources = pacfDivOwner + pacfServicingNi + sboNi + treasuryNi + corpDrag;
     const targetGrossDivRmb = (t >= 1) ? Math.max(0, niOwners) * payout : 0;
-    const grossDivRmb = Math.min(targetGrossDivRmb, Math.max(0, distributableOwnerCf));
-    const divCashCoverage = grossDivRmb > 0 ? distributableOwnerCf / grossDivRmb : null;
+    const grossDivRmb = Math.min(targetGrossDivRmb, Math.max(0, distributableOwnerSources));
+    const divSourceCoverage = grossDivRmb > 0 ? distributableOwnerSources / grossDivRmb : null;
     const divGated = targetGrossDivRmb > grossDivRmb + 1e-6;
     const whtRmb = grossDivRmb * m.corpDivWht;
     const netDivRmb = grossDivRmb - whtRmb;
@@ -375,9 +352,9 @@ function solveScenario(params) {
       treasuryNi,
       corpDrag,
       niOwners,
-      distributableOwnerCf,
+      distributableOwnerSources,
       grossDivRmb,
-      divCashCoverage,
+      divSourceCoverage,
       divGated,
       netDivUsd,
       tbvRmb: tbv,
@@ -402,21 +379,15 @@ function solveScenario(params) {
   const totProc = cfs.slice(1).reduce((a, b) => a + b, 0);
   const moic = totProc / m.priceUsd;
 
-  // Live 2-State Downside Blend (active path + the solver-derived Distressed Lowball preset).
-  let expIrr = irr;
-  let expMoic = moic;
+  // Separate two-state sensitivity: active preset plus the solver-derived Distressed Lowball.
+  let blendMoic = moic;
   const downsidePreset = window.LU_DATA.presets && window.LU_DATA.presets.downside;
-  if (downsideProb > 0 && downsidePreset) {
-    const pDown = solveScenario({ ...downsidePreset, downsideProb: 0 });
-    const expCfs = [-m.priceUsd];
-    for (let t = 1; t <= 5; t++) {
-      expCfs.push(downsideProb * pDown.cfs[t] + (1 - downsideProb) * cfs[t]);
-    }
-    expIrr = computeIrr(expCfs);
-    expMoic = downsideProb * pDown.moic + (1 - downsideProb) * moic;
+  if (downsideWeight > 0 && downsidePreset) {
+    const pDown = solveScenario({ ...downsidePreset, downsideWeight: 0 });
+    blendMoic = downsideWeight * pDown.moic + (1 - downsideWeight) * moic;
   }
-  const covs = years.map(y => y.divCashCoverage).filter(v => v !== null);
-  const minDivCashCoverage = covs.length ? Math.min(...covs) : null;
+  const covs = years.map(y => y.divSourceCoverage).filter(v => v !== null);
+  const minDivSourceCoverage = covs.length ? Math.min(...covs) : null;
 
   return {
     years,
@@ -432,24 +403,19 @@ function solveScenario(params) {
     moic,
     irr,
     cfs,
-    expIrr,
-    expMoic,
-    minDivCashCoverage
+    blendMoic,
+    minDivSourceCoverage
   };
 }
 
-/* 4b. UNWEIGHTED triangulation — Normalized Credit-Cycle and Full Remaining DTA lenses.
-      This block never enters stateWeights, expected MOIC or expected-CF IRR. */
+/* 4b. UNWEIGHTED stress checks — +60 bps credit stress and 100% residual-DTA write-off.
+      This block never enters stateWeights, the four-state weighted MOIC or any scenario IRR. */
 function computeNormalizedTriangulation() {
   const tri = window.LU_DATA.normalizedTriangulation;
   if (!tri || !window.LU_DATA.presets.base) return null;
 
   const m = window.LU_DATA.meta;
   const b = window.LU_DATA.presets.base;
-  const ue = window.LU_DATA.unitEconomics4Col.columns;
-  const ueSbo = ue.find(c => c.id === "lu_sbo");
-  const uePacf = ue.find(c => c.id === "lu_pacf");
-  if (!ueSbo || !uePacf) return null;
 
   const add = tri.creditAddonBps / 100;          // percentage points
   const afterTaxHit = add * (1 - 0.25);           // 25% tax on a profitable lender
@@ -459,12 +425,12 @@ function computeNormalizedTriangulation() {
     pacfRoas: b.pacfRoas.map(v => v - afterTaxHit / 100),
     sboLoss: b.sboLoss + add,
     sboLosses: b.sboLosses.map(v => v + add / 100),
-    downsideProb: 0
+    downsideWeight: 0
   };
-  // Full remaining DTA write-down on top of Q4's ¥5.5B DTA write-down:
-  // strips 100% of remaining ¥2.105B DTA + 100% of ¥3.498B past-due FVTPL -> Hard TBV ($94.94/ADS).
-  const fullDtaHaircutB = (m.ye26RemDtaRmb + m.q3PastDueFvtplRmb) / 1000;
-  const bookParams = { ...creditParams, tbvHaircutB: fullDtaHaircutB };
+  // 100% write-off of the estimated residual DTA on top of the Q4 midpoint:
+  // remaining ¥2.105B DTA + ¥3.498B past-due FVTPL -> TBV $95.43/ADS (stress, not standard TBV).
+  const residualDtaWriteoffHaircutB = (m.ye26RemDtaRmb + m.q3PastDueFvtplRmb) / 1000;
+  const bookParams = { ...creditParams, tbvHaircutB: residualDtaWriteoffHaircutB };
 
   const coe = tri.coePct / 100;
   const g = tri.terminalGrowthPct / 100;
@@ -489,46 +455,12 @@ function computeNormalizedTriangulation() {
     };
   }
 
-  const baseGordon = valueAtGordon({ ...b, downsideProb: 0 });
+  const baseGordon = valueAtGordon({ ...b, downsideWeight: 0 });
   const credit = valueAtGordon(creditParams);
   const book = valueAtGordon(bookParams);
-  const fxAds = m.fxUsdCny * m.adsM;
-  const facts = {
-    reportedBookPerAds: m.q3EquityOwnersRmb / fxAds,
-    ye26ReportedBookPerAds: m.ye26EquityOwnersRmb / fxAds,
-    q3StandardTbvPerAds: m.q3TbvOwnersRmb / fxAds,
-    standardTbvPerAds: m.ye26TbvOwnersRmb / fxAds,
-    goodwillIntangiblesPerAds: (m.q3EquityOwnersRmb - m.q3TbvOwnersRmb) / fxAds,
-    q3DtaPerAds: m.q3DtaRmb / fxAds,
-    ye26RemDtaPerAds: m.ye26RemDtaRmb / fxAds,
-    pastDuePerAds: m.q3PastDueFvtplRmb / fxAds,
-    q4TbvHitPerAds: m.estQ4TbvHitRmb / fxAds,
-    baseStartTbvPerAds: (m.ye26TbvOwnersRmb - b.tbvHaircutB * 1000) / fxAds,
-    hardTbvPerAds: (m.ye26TbvOwnersRmb - m.ye26RemDtaRmb - m.q3PastDueFvtplRmb) / fxAds,
-    baseHaircutB: b.tbvHaircutB,
-    fullDtaHaircutB
-  };
-  const taxRate = 0.25;
-  const dq = {
-    sboBaseCredit: Math.abs(ueSbo.creditLoss),
-    pacfBaseCredit: Math.abs(uePacf.creditLoss),
-    sboCredit: Math.abs(ueSbo.creditLoss) + add,
-    pacfCredit: Math.abs(uePacf.creditLoss) + add,
-    sboGrossTake: ueSbo.grossTake,
-    pacfGrossTake: uePacf.grossTake,
-    sboOpex: Math.abs(ueSbo.opex),
-    pacfOpex: Math.abs(uePacf.opex),
-    sboPbt: ueSbo.ppop - (Math.abs(ueSbo.creditLoss) + add),
-    pacfPbt: uePacf.ppop - (Math.abs(uePacf.creditLoss) + add)
-  };
-  dq.sboTax = -dq.sboPbt * taxRate;
-  dq.pacfTax = -dq.pacfPbt * taxRate;
-  dq.sboNetTake = dq.sboPbt + dq.sboTax;
-  dq.pacfStandaloneNetTake = dq.pacfPbt + dq.pacfTax;
-  dq.pacfOwnerAllIn = 0.70 * dq.pacfStandaloneNetTake + (m.pacfServicingBp * 100);
 
   return {
-    tri, facts, dq,
+    tri,
     base: baseGordon,
     credit, book,
     diff: {
@@ -552,7 +484,6 @@ function initTriangulationUI() {
   const txt = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value; };
   const usd = n => `$${n.toFixed(2)}`;
   const pct = n => `${n >= 0 ? "+" : ""}${n.toFixed(1)}%`;
-  const mult = n => `${n.toFixed(2)}x`;
   const usdM = n => `$${Math.round(n / fx).toLocaleString("en-US")}M`;
   const signedUsd = n => `${n >= 0 ? "+" : "−"}${usd(Math.abs(n))}`;
 
@@ -561,29 +492,20 @@ function initTriangulationUI() {
   txt("triBaseNi", usdM(x.base.niRmb));
   txt("triBaseRoe", `${x.base.roePct.toFixed(1)}%`);
   txt("triBaseTbv", usd(x.base.tbvPerAds));
-  txt("triBaseDivs", usd(x.base.cumDivs));
 
   txt("triCreditPrice", usd(x.credit.price));
   txt("triCreditIrr", pct(x.credit.irr * 100));
-  txt("triCreditMoic", mult(x.credit.moic));
   txt("triCreditNi", usdM(x.credit.niRmb));
   txt("triCreditRoe", `${x.credit.roePct.toFixed(1)}%`);
   txt("triCreditTbv", usd(x.credit.tbvPerAds));
-  txt("triCreditPb", mult(x.credit.fairPtbv));
-  txt("triCreditPe", `${x.credit.fairPe.toFixed(1)}x`);
-  txt("triCreditDivs", usd(x.credit.cumDivs));
   txt("triCreditDelta", `${signedUsd(x.diff.creditMinusBase)} (${pct(x.diff.creditVsBasePct)})`);
 
   txt("triBookPrice", usd(x.book.price));
   txt("triBookIrr", pct(x.book.irr * 100));
-  txt("triBookMoic", mult(x.book.moic));
   txt("triBookNi", usdM(x.book.niRmb));
   txt("triBookRoe", `${x.book.roePct.toFixed(1)}%`);
   txt("triBookTbv", usd(x.book.tbvPerAds));
-  txt("triBookPb", mult(x.book.fairPtbv));
-  txt("triBookPe", `${x.book.fairPe.toFixed(1)}x`);
-  txt("triBookDivs", usd(x.book.cumDivs));
-  txt("triBookDelta", `${signedUsd(x.diff.bookMinusCredit)} (${pct(x.diff.bookVsCreditPct)})`);
+  txt("triBookDelta", `${signedUsd(x.diff.bookMinusBase)} (${pct(x.diff.bookVsBasePct)})`);
   txt("triDiffGap", signedUsd(x.diff.bookMinusCredit));
 }
 
@@ -835,12 +757,12 @@ function initCharts() {
     const pBull = solveScenario(window.LU_DATA.presets.bull);
     const pDown = solveScenario(window.LU_DATA.presets.downside);
     const w = window.LU_DATA.stateWeights;
-    const expMoic4 = w.downside * pDown.moic + w.bear * pBear.moic + w.base * pBase.moic + w.bull * pBull.moic;
+    const weightedMoic4 = w.downside * pDown.moic + w.bear * pBear.moic + w.base * pBase.moic + w.bull * pBull.moic;
 
     const vals = [
       Math.round(pDown.moic * 10000),
       Math.round(pBear.moic * 10000),
-      Math.round(expMoic4 * 10000),
+      Math.round(weightedMoic4 * 10000),
       Math.round(pBase.moic * 10000),
       Math.round(pBull.moic * 10000)
     ];
@@ -944,7 +866,7 @@ function initCharts() {
     });
   }
 
-  // Chart G: Mature 2031E Net Take Rate vs Q3 2026 Stress (%)
+  // Chart G: Mature 2031E Net Take Rate vs analyst-derived Q3 2026 stress (%)
   const trCtx = document.getElementById("takeRateChart");
   if (trCtx && window.LU_DATA.unitEconomics4Col) {
     const ue = window.LU_DATA.unitEconomics4Col;
@@ -955,7 +877,7 @@ function initCharts() {
         labels: cols.map(c => c.label.split("\n")),
         datasets: [
           {
-            label: "Q3 2026 Trough Net Take Rate (%)",
+            label: "Analyst-Derived Q3 2026 Stress Net Take Rate (%)",
             data: cols.map(c => c.q3StressNetTake),
             backgroundColor: cols.map(c => c.q3StressNetTake < 0 ? "rgba(185,28,28,0.68)" : "rgba(148,163,184,0.85)"),
             borderRadius: 5,
@@ -1076,7 +998,7 @@ function initValuationSandbox() {
     tbvHaircutUsdB: document.getElementById("slHaircut"),
     payout: document.getElementById("slPayout"),
     exitPtbv: document.getElementById("slMult"),
-    downsideProb: document.getElementById("slDownside")
+    downsideWeight: document.getElementById("slDownside")
   };
   if (!sl.pacfCagr || !sl.sboCm3 || !sl.pacfNpl || !window.LU_DATA) return;
 
@@ -1101,7 +1023,7 @@ function initValuationSandbox() {
     sl.tbvHaircutUsdB.value = (p.tbvHaircutB / fx).toFixed(2);
     sl.payout.value = p.payout;
     sl.exitPtbv.value = p.exitPtbv;
-    sl.downsideProb.value = p.downsideProb;
+    sl.downsideWeight.value = p.downsideWeight;
     if (noteEl) noteEl.textContent = p.note;
     scenCards.forEach(c => c.classList.toggle("selected", c.dataset.preset === key));
     recalc();
@@ -1114,7 +1036,7 @@ function initValuationSandbox() {
     const haircutUsdVal = parseFloat(sl.tbvHaircutUsdB.value);
     const payoutVal = parseFloat(sl.payout.value);
     const multVal = parseFloat(sl.exitPtbv.value);
-    const downVal = parseFloat(sl.downsideProb.value);
+    const downVal = parseFloat(sl.downsideWeight.value);
 
     const ref = window.LU_DATA.presets[currentPresetKey];
     const smoothingWeights = window.LU_DATA.terminalSmoothingWeights ||
@@ -1135,7 +1057,7 @@ function initValuationSandbox() {
     const useExactHaircut = ref && closeEq(haircutUsdVal, ref.tbvHaircutB / fx, 0.005);
     const exactPresetMatch = ref && usePacfGs && usePacfRoas && useSboLosses &&
       useExactHaircut && closeEq(payoutVal, ref.payout) &&
-      closeEq(multVal, ref.exitPtbv) && closeEq(downVal, ref.downsideProb);
+      closeEq(multVal, ref.exitPtbv) && closeEq(downVal, ref.downsideWeight);
 
     scenCards.forEach(c => c.classList.toggle("selected", exactPresetMatch && c.dataset.preset === currentPresetKey));
     if (noteEl && ref) {
@@ -1163,7 +1085,7 @@ function initValuationSandbox() {
       tbvHaircutB: useExactHaircut ? ref.tbvHaircutB : haircutUsdVal * fx,
       payout: payoutVal,
       exitPtbv: multVal,
-      downsideProb: downVal,
+      downsideWeight: downVal,
       pacfGs: usePacfGs ? ref.pacfGs : shiftedPacfGs,
       pacfRoas: usePacfRoas ? ref.pacfRoas : shiftedPacfRoas,
       sboLosses: useSboLosses ? ref.sboLosses : shiftedSboLosses,
@@ -1177,9 +1099,9 @@ function initValuationSandbox() {
     const activeSboLosses = useSboLosses ? ref.sboLosses : shiftedSboLosses;
     const loss27Pct = activeSboLosses ? activeSboLosses[0] * 100 : Math.min(18.0, sboLossVal + 4.7);
     const loss31Pct = activeSboLosses ? activeSboLosses[4] * 100 : sboLossVal;
-    const sboPeakCm3 = ref ? ref.sboCm3Start : sboCm3Val;
+    const sboStartCm3 = ref ? ref.sboCm3Start : sboCm3Val;
     document.getElementById("valSboCm3").textContent =
-      `${sboCm3Val.toFixed(2)}% (27E peak ${sboPeakCm3.toFixed(2)}% → 31E ${sboCm3Val.toFixed(2)}%; loss ${loss27Pct.toFixed(1)}% → ${loss31Pct.toFixed(1)}%)`;
+      `${sboCm3Val.toFixed(2)}% (27E start ${sboStartCm3.toFixed(2)}% → 31E ${sboCm3Val.toFixed(2)}%; loss ${loss27Pct.toFixed(1)}% → ${loss31Pct.toFixed(1)}%)`;
     document.getElementById("valPacfCagr").textContent = `${params.pacfCagr.toFixed(1)}%`;
     const pacfNplStart = window.LU_DATA.meta.pacfNplStartPct || 1.30;
     const refPacfSpan = ref && Array.isArray(ref.pacfRoas) ? ref.pacfRoas[4] - ref.pacfRoas[0] : 0;
@@ -1192,7 +1114,7 @@ function initValuationSandbox() {
     document.getElementById("valHaircut").textContent = `$${haircutUsdVal.toFixed(2)}B`;
     document.getElementById("valPayout").textContent = `${params.payout.toFixed(0)}%`;
     document.getElementById("valMult").textContent = `${params.exitPtbv.toFixed(2)}x`;
-    document.getElementById("valDownside").textContent = `${params.downsideProb.toFixed(0)}%`;
+    document.getElementById("valDownside").textContent = `${params.downsideWeight.toFixed(0)}%`;
 
     const res = solveScenario(params);
     document.getElementById("outPrice").textContent = `$${res.tvUsd.toFixed(2)}`;
@@ -1216,9 +1138,9 @@ function initValuationSandbox() {
     document.getElementById("outPe").textContent = Number.isFinite(res.impliedPe) ? `${res.impliedPe.toFixed(1)}x P/E` : "N/M (Loss)";
     document.getElementById("outCar").textContent = `${res.y5PacfCar.toFixed(1)}% (min 10.5%)`;
 
-    const expEl = document.getElementById("outExpIrr");
-    expEl.textContent = `${res.expMoic.toFixed(2)}x ($${Math.round(res.expMoic * 10000).toLocaleString()})`;
-    expEl.style.color = res.expMoic >= 1 ? "#047857" : "#B91C1C";
+    const blendEl = document.getElementById("outBlendMoic");
+    blendEl.textContent = `${res.blendMoic.toFixed(2)}x ($${Math.round(res.blendMoic * 10000).toLocaleString()})`;
+    blendEl.style.color = res.blendMoic >= 1 ? "#047857" : "#B91C1C";
   }
 
   Object.values(sl).forEach(el => {
@@ -1276,7 +1198,7 @@ const GLOSSARY_SKIP_SELECTOR = [
   ".brand", ".nav-links", ".person-avatar", ".scen-card",
   ".chart-canvas-wrap", ".glossary-term", ".glossary-popover",
   "#sandboxPresetNote", "#outPrice", "#outIrr", "#outDivs",
-  "#outMoic", "#outTbv", "#outNi27", "#outNi", "#outPe", "#outCar", "#outExpIrr", "#valSboCm3", "#valPacfNpl", "#triDiffGap"
+  "#outMoic", "#outTbv", "#outNi27", "#outNi", "#outPe", "#outCar", "#outBlendMoic", "#valSboCm3", "#valPacfNpl", "#triDiffGap"
 ].join(",");
 
 function annotateGlossary(rootEl) {

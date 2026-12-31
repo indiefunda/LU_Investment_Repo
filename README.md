@@ -3,15 +3,15 @@
 **Author:** Achilles | **Updated:** December 31, 2026 | **FX:** All figures in USD at **6.67 CNY/USD**  
 **Live Interactive Site:** https://indiefunda.github.io/LU_Investment_Repo/
 
-Concise equity research site and downloadable dossier examining **Lufax Holding Ltd ($7.22/ADS on Dec 30 close, $625.8M market cap)** after its December 29, 2026 balance-sheet reset ($2.42B Q4 net loss) and strategic exit from unprofitable small-business (SBO) regions into its 70%-owned nationally licensed consumer lender, **Ping An Consumer Finance (PACF)**.
+Concise equity research site and downloadable dossier examining **Lufax Holding Ltd ($7.22/ADS on Dec 30 close, $625.8M market cap)** after its December 29, 2026 balance-sheet reset (guided $2.42B Q4 net loss midpoint) and strategic exit from unprofitable small-business (SBO) regions into its 70%-owned nationally licensed consumer lender, **Ping An Consumer Finance (PACF)**.
 
 ## Key Findings
 
-- **Deep Discount to Post-Reset Book:** Lufax trades at **0.069x YE26E tangible book ($105.12/ADS; $9.11B)** — less than the **$854M** book value of its 70% PACF stake alone (17.8% FY25 ROE, 1.3% NPL, 14.1% CAR).
-- **IFRS 9 Reserves Cushion Runoff:** Consolidated Jun 30 reserves were $2.56B (47% Stage 2/3); backing out an assumed ~$500M PACF allowance implies an est. **$1.84B (13.5%)** YE26E SBO reserve. Holding coverage **flat at 13.5%** as SBO shrinks 35% frees **$643M** (11.2% P&L charge vs. 16.9% implied net charge-offs).
-- **Modeled OpEx & H2 2027 Breakeven:** Payroll ($970M in FY25, vs. $44M total rent across 404 offices) drives over 90% of cost savings. Headcount fell by 4,027 in H1 2026 (Q2 Core OpEx hit $296M/qtr); analyst-estimated regional exits (~10k–12k staff; est. $105M severance, 4–5 month payback) lower clean OpEx toward **~$255M/qtr** — breakeven once impairments drop below **~$485M/qtr** (vs. $676M Q3).
+- **Deep Discount to Post-Reset Book:** Lufax trades at **0.069x YE26E tangible book ($105.12/ADS; $9.11B)** — less than the **$854M** Sep 30 book value of its 70% PACF stake alone (17.8% FY25 ROE, 1.3% NPL Q3 26, 14.1% CAR Jun 26).
+- **IFRS 9 Reserves Cushion Runoff:** Consolidated Jun 30 ECL was $2.56B (47% of it against Stage 2/3); backing out an assumed ~$500M PACF allowance implies an est. **$2.06B (15.2%)** non-PACF/SBO reserve. Holding coverage **flat at 15.2%** as SBO shrinks 35% frees **$722M** (11.2% P&L charge vs. 17.6% implied net charge-offs).
+- **Modeled OpEx & Breakeven Math:** Payroll ($970M FY25 vs. $44M rent) drives >90% of savings. Analyst-estimated regional exits (~10k–12k staff; ~$105M severance) could lower clean OpEx toward **~$255M/qtr**. The annual model still shows a **$439M 2027 Owner loss** and first annual profit in 2028; ~$565M/qtr is the simple PPOP breakeven (vs. $676M Q3), not a proved H1/H2 2027 forecast.
 - **Licensed CFC Funding Edge:** In Q3 2026, Lufax was the only company among the four charted funding-cost measures reporting falling costs (SBO 3.6%, PACF est. 2.4% debt cost), while QFIN (+15 bps) and FINV China (+60 bps to 4.3%) paid up.
-- **Cheaper Than Every Peer on P/TBV (Dec 28 Closes @ 6.67 FX):** Post-reset Lufax (**0.069x**) trades below **LX (0.092x)**, **JFIN (0.096x)**, **XYF (0.176x)**, **QFIN (0.219x)**, and **FINV (0.274x)**. The sandbox accepts terminal SBO **C-M3** and CFC **90+ NPL**, phasing changes through 2028–31.
+- **Cheaper Than Every Peer on P/TBV (Peer Closes Dec 28; LU Dec 30 Unchanged @ 6.67 FX):** Post-reset Lufax (**0.069x**) trades below **LX (0.092x)**, **JFIN (0.096x)**, **XYF (0.176x)**, **QFIN (0.219x)**, and **FINV (0.274x)**. The sandbox accepts terminal SBO **C-M3** and PACF **NPL (91+)**.
 
 ## 2031 Valuation Summary ($7.22 Entry, Ordinary 10% WHT)
 
