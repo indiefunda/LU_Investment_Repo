@@ -16,10 +16,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=8.3" />
+  <link rel="stylesheet" href="styles.css?v=8.4" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" integrity="sha384-JUh163oCRItcbPme8pYnROHQMC6fNKTBWtRG3I3I0erJkzNgL7uxKlNwcrcFKeqF" crossorigin="anonymous" defer></script>
-  <script src="data.js?v=8.3" defer></script>
-  <script src="app.js?v=8.3" defer></script>
+  <script src="data.js?v=8.4" defer></script>
+  <script src="app.js?v=8.4" defer></script>
 </head>
 <body>
 
@@ -487,45 +487,70 @@
     <section id="peers">
       <div class="prose-wrap prose">
         <span class="chapter-num">Part 05 &mdash; Competitive Landscape</span>
-        <h2>Peer Contraction, Falling Funding Costs &amp; Net Take Rates</h2>
+        <h2>Peer Tangible P/B, Origination Cuts &amp; Funding Edge</h2>
         <p>
-          In Q3 2026, every listed unlicensed peer shrank sharply while paying <em>more</em> for bank funding. Lufax was the only major peer reporting <strong>falling cost of funds</strong> (SBO down -80 bps YoY to 3.6%; PACF estimated even lower at 2.4%).
+          Comparing <strong>Tangible P/B (P/TBV)</strong> at the same close (<strong>Dec 28, 2026 @ 6.67 CNY/USD</strong>) puts everyone on equal footing after Lufax wiped $1.42B of goodwill/intangibles. Even post-reset, <strong>Lufax (0.069x) trades below every unlicensed peer</strong> — and was the only major peer with falling Q3 funding costs.
         </p>
       </div>
 
       <div class="wide-wrap">
         <div class="table-container" tabindex="0">
           <div class="table-header-bar">
-            <span>Q3 2026 Peer Snapshot (USD Converted at 6.67 CNY/USD)</span>
-            <span class="badge badge-blue">Q3 2026 6-Ks &amp; Calls</span>
+            <span>Peer Tangible P/B &amp; Q3 2026 Comparison (Dec 28, 2026 Closes @ 6.67 CNY/USD)</span>
+            <span class="badge badge-blue">Q3 2026 6-Ks &amp; Releases</span>
           </div>
           <table class="compact-table">
             <thead>
               <tr>
                 <th>Company</th>
-                <th>CFC License</th>
-                <th class="num">Q3 Orig. ($B)</th>
-                <th class="num">Orig. YoY</th>
-                <th class="num">Balance ($B)</th>
-                <th>Q3 Funding / Profit Reality</th>
+                <th>CFC</th>
+                <th class="num">Price</th>
+                <th class="num">Mkt Cap</th>
+                <th class="num">Owners' TBV</th>
+                <th class="num">P / TBV</th>
+                <th class="num">Q3 Orig. YoY</th>
+                <th>Q3 NI / Reality</th>
               </tr>
             </thead>
             <tbody>
-              <tr class="row-highlight"><td><strong>Lufax — PACF</strong></td><td><strong>Yes (70%)</strong></td><td class="num pos"><strong>$5.95B</strong></td><td class="num pos"><strong>+25.2%</strong></td><td class="num">$10.57B (+20%)</td><td><strong>2.4% est. debt cost; 1.3% NPL</strong></td></tr>
-              <tr><td>Lufax — Total</td><td>CFC+Guar+Micro</td><td class="num">$8.74B</td><td class="num pos">+2.5%</td><td class="num">$25.05B (-12%)</td><td>SBO funding 3.6% (-80 bps YoY); -$224M loss</td></tr>
-              <tr><td><strong>Qfin (QFIN)</strong></td><td>No</td><td class="num">$7.42B</td><td class="num neg">-40.6%</td><td class="num">$13.97B (-33%)</td><td>Funding +15 bps QoQ; Q4 NI guided -67% to -77%</td></tr>
-              <tr><td><strong>FinVolution (FINV CN)</strong></td><td>No</td><td class="num">$2.37B</td><td class="num neg">-66.8%</td><td class="num">$7.00B (-38%)</td><td>Funding <strong>+60 bps QoQ to 4.3%</strong>; profit -68%</td></tr>
-              <tr><td><strong>Lexin (LX)</strong></td><td>No</td><td class="num">$1.81B</td><td class="num neg">-76.2%</td><td class="num">$8.47B (-45%)</td><td>-$89M net loss; 4.9% 90+ DPD</td></tr>
-              <tr><td><strong>X Financial (XYF)</strong></td><td>No</td><td class="num">$0.65B</td><td class="num neg">-87.1%</td><td class="num">Rev -61%</td><td>-$24M net loss; pulled Q4 guidance</td></tr>
+              <tr class="row-highlight"><td><strong>Lufax (LU)</strong>*</td><td><strong>Yes (70%)</strong></td><td class="num">$7.22</td><td class="num">$626M</td><td class="num">$9,111M</td><td class="num pos"><strong>0.069x (1.0x)</strong></td><td class="num pos"><strong>+2.5%</strong> <span style="font-size:0.72rem;">(PACF +25%)</span></td><td>SBO funding 3.6% (-80 bps); Q4 reset deducted</td></tr>
+              <tr><td><strong>Lexin (LX)</strong></td><td>No</td><td class="num">$0.95</td><td class="num">$157M</td><td class="num">$1,713M</td><td class="num">0.092x (1.3x)</td><td class="num neg">-76.2%</td><td>-$89M loss; 4.9% 90+ DPD</td></tr>
+              <tr><td><strong>Jiayin (JFIN)</strong></td><td>No</td><td class="num">$1.08</td><td class="num">$57M</td><td class="num">$595M</td><td class="num">0.096x (1.4x)</td><td class="num neg">Rev -74.4%</td><td>-$33M loss; fac. rev -91%; 2.57% 90+ DPD</td></tr>
+              <tr><td><strong>X Financial (XYF)</strong></td><td>No</td><td class="num">$5.45</td><td class="num">$198M</td><td class="num">$1,123M</td><td class="num">0.176x (2.6x)</td><td class="num neg">-87.1%</td><td>-$24M loss; pulled Q4 guide</td></tr>
+              <tr><td><strong>Qfin (QFIN)</strong></td><td>No</td><td class="num">$6.65</td><td class="num">$809M</td><td class="num">$3,700M</td><td class="num">0.219x (3.2x)</td><td class="num neg">-40.6%</td><td>+$57M; Q4 NI guided -67% to -77%</td></tr>
+              <tr><td><strong>FinVolution (FINV)</strong></td><td>No</td><td class="num">$2.88</td><td class="num">$678M</td><td class="num">$2,479M</td><td class="num">0.274x (4.0x)</td><td class="num neg">-61.3% <span style="font-size:0.72rem;">(CN -67%)</span></td><td>+$31M; CN funding +60 bps to 4.3%</td></tr>
             </tbody>
           </table>
+        </div>
+        <p style="font-size:0.78rem; color:var(--ink-muted); margin-top:0.45rem;">
+          *All peer TBVs deduct reported goodwill and intangibles from Q3 2026 owners' equity (excl. NCI) at 6.67 CNY/USD; Lufax uses post-Dec-29 YE26E TBV ($9,111M after $1.42B GW/intang and $825M DTA write-downs). Basic ADSs from latest Q3/EGM filings. JFIN did not disclose Q3 loan volume.
+        </p>
+
+        <div class="two-col" style="margin-top:1.25rem; align-items:stretch;">
+          <div class="chart-card" style="margin:0;">
+            <div class="chart-title">Peer Tangible Book Multiples (P/TBV, Dec 28, 2026)</div>
+            <div class="chart-subtitle">Even post-reset, Lufax (0.069x) trades 25%–75% below every unlicensed peer.</div>
+            <div class="chart-canvas-wrap" style="height:255px;">
+              <canvas id="peerPtbvChart"></canvas>
+            </div>
+          </div>
+          <div class="card" style="margin:0; display:flex; flex-direction:column; justify-content:center;">
+            <span class="badge badge-mix" style="align-self:flex-start; margin-bottom:0.5rem;">Analyst Assumption</span>
+            <h3 style="margin-top:0;">Originations vs. Forward Earnings</h3>
+            <p style="font-size:0.89rem; color:var(--ink-secondary); margin:0.4rem 0 0; line-height:1.6;">
+              Unlicensed peers cut Q3 originations <strong>-41% to -87% YoY</strong>. Smaller new loan cohorts point toward depressed 2027–2028 earnings as legacy balances run off (QFIN already guided Q4 profit down -67% to -77%).
+            </p>
+            <p style="font-size:0.89rem; color:var(--ink-secondary); margin:0.6rem 0 0; line-height:1.6;">
+              By contrast, Lufax kept originating (<strong>+2.5% total</strong>; <strong>PACF +25.2%</strong>). Under IFRS 9, growth front-loads Day-1 loss provisions — hurting current earnings. <em>Assuming</em> industry credit normalizes, those performing cohorts can gradually pay off later while shrinking peers rebuild from a smaller base.
+            </p>
+          </div>
         </div>
 
         <div class="tab-bar" role="tablist" aria-label="Peer Details" style="margin-top:1.25rem;">
           <button class="tab-btn active" role="tab" data-tab="pingan">Ping An Edge</button>
           <button class="tab-btn" role="tab" data-tab="qfin">QFIN</button>
           <button class="tab-btn" role="tab" data-tab="finv">FINV China</button>
-          <button class="tab-btn" role="tab" data-tab="lx">LX &amp; XYF</button>
+          <button class="tab-btn" role="tab" data-tab="lx">LX, XYF &amp; JFIN</button>
           <button class="tab-btn" role="tab" data-tab="ant">Ant CF Benchmark</button>
         </div>
 
@@ -546,7 +571,7 @@
         </div>
         <div class="tab-panel card" role="tabpanel" id="lx" style="margin-top:0.5rem;">
           <p style="margin:0; font-size:0.9rem; color:var(--ink-secondary);">
-            Smaller high-APR platforms saw the steepest Doc 9 shock: Lexin lost <strong>$89M</strong> on -76.2% volume (receiving a Nasdaq minimum-bid notice), while X Financial lost <strong>$24M</strong> on -87.1% volume and halted guidance.
+            Smaller high-APR platforms saw the steepest Doc 9 shock: <strong>Lexin (LX)</strong> lost <strong>$89M</strong> on -76.2% volume (Nasdaq minimum-bid notice), <strong>X Financial (XYF)</strong> lost <strong>$24M</strong> on -87.1% volume and halted guidance (Nov 6 bid $6.03 = 0.195x TBV), and <strong>Jiayin (JFIN)</strong> lost <strong>$33M</strong> as revenue fell -74.4% YoY (loan facilitation revenue -91%, 2.57% 90+ DPD).
           </p>
         </div>
         <div class="tab-panel card" role="tabpanel" id="ant" style="margin-top:0.5rem;">
@@ -624,25 +649,25 @@
             <div class="scen-name">Distressed Lowball (25%)</div>
             <div class="scen-price">$8.64</div>
             <div class="scen-irr pos">+3.7% IRR &bull; 1.20x</div>
-            <div class="scen-meta">$0 divs &bull; 0.15x exit</div>
+            <div class="scen-meta">C-M3 1.60% &bull; $0 divs &bull; 0.15x</div>
           </div>
           <div class="scen-card bear" data-preset="bear">
             <div class="scen-name">Bear Case (25%)</div>
             <div class="scen-price">$17.53</div>
             <div class="scen-irr pos">+20.7% IRR &bull; 2.55x</div>
-            <div class="scen-meta">+$0.88 divs &bull; 0.20x exit</div>
+            <div class="scen-meta">C-M3 1.05% &bull; +$0.88 divs &bull; 0.20x</div>
           </div>
           <div class="scen-card base selected" data-preset="base">
             <div class="scen-name">Base Case (35%)</div>
             <div class="scen-price">$37.28</div>
             <div class="scen-irr pos">+45.2% IRR &bull; 5.92x</div>
-            <div class="scen-meta">+$5.43 divs &bull; 0.35x exit</div>
+            <div class="scen-meta">C-M3 0.80% &bull; +$5.43 divs &bull; 0.35x</div>
           </div>
           <div class="scen-card bull" data-preset="bull">
             <div class="scen-name">Bull Case (15%)</div>
             <div class="scen-price">$57.58</div>
             <div class="scen-irr pos">+62.0% IRR &bull; 9.45x</div>
-            <div class="scen-meta">+$10.68 divs &bull; 0.50x exit</div>
+            <div class="scen-meta">C-M3 0.68% &bull; +$10.68 divs &bull; 0.50x</div>
           </div>
         </div>
 
@@ -653,6 +678,35 @@
             <strong>Expected MOIC: 4.43x</strong> ($44,290 per $10,000 invested; +34.6% annualized MOIC).
           </p>
         </div>
+
+        <div class="table-container" tabindex="0" style="margin-bottom:0.4rem;">
+          <div class="table-header-bar">
+            <span>4-Scenario Delinquency &amp; Credit Assumptions (What Drives Each Case)</span>
+            <span class="badge badge-mix">Q3 26 Actual C-M3: 1.20%</span>
+          </div>
+          <table class="compact-table">
+            <thead>
+              <tr>
+                <th>Scenario (Wt)</th>
+                <th class="num">SBO C-M3 (27E&rarr;31E)</th>
+                <th class="num">SBO P&amp;L Loss</th>
+                <th class="num">PACF NPL / RoAL</th>
+                <th class="num">2027E Sev.</th>
+                <th class="num">2027E / 2031E NI</th>
+                <th class="num">Exit</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Distressed (25%)</strong></td><td class="num neg">1.35% &rarr; 1.60%</td><td class="num neg">14.5% &rarr; 16.0%</td><td class="num neg">1.8%+ / 1.00%</td><td class="num">$210M</td><td class="num neg">-$1,061M / -$173M</td><td class="num">0.15x</td></tr>
+              <tr><td><strong>Bear (25%)</strong></td><td class="num">1.20% &rarr; 1.05%</td><td class="num">11.5% &rarr; 8.5%</td><td class="num">1.5% / 1.60%</td><td class="num">$165M</td><td class="num">-$600M / +$257M</td><td class="num">0.20x</td></tr>
+              <tr class="row-highlight"><td><strong>Base (35%)</strong></td><td class="num blue"><strong>1.10% &rarr; 0.80%</strong></td><td class="num blue"><strong>9.5% &rarr; 6.5%</strong></td><td class="num blue"><strong>1.3% / 2.00%</strong></td><td class="num"><strong>$105M</strong></td><td class="num"><strong>-$229M / +$493M</strong></td><td class="num"><strong>0.35x</strong></td></tr>
+              <tr><td><strong>Bull (15%)</strong></td><td class="num pos">0.92% &rarr; 0.68%</td><td class="num pos">7.5% &rarr; 5.5%</td><td class="num pos">1.1% / 2.45%</td><td class="num">$82M</td><td class="num pos">+$114M / +$714M</td><td class="num">0.50x</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:0.78rem; color:var(--ink-muted); margin:0 0 1.25rem;">
+          Q3 2026 actual SBO C-M3 peaked at 1.20% (vs. 1.00% Q2). In steady state, every +0.10% in monthly C-M3 adds ~+0.81% to annual SBO credit loss (12 months &times; ~68% net-of-recovery flow-through; e.g., 0.80% mature C-M3 = 6.5% loss).
+        </p>
 
         <div class="table-container" tabindex="0">
           <div class="table-header-bar">
@@ -730,16 +784,16 @@
           <div class="sandbox-layout">
             <div>
               <div class="slider-group">
-                <div class="slider-head"><label for="slPacfCagr">1. PACF 5-Year Loan CAGR</label><span id="valPacfCagr">16.0%</span></div>
+                <div class="slider-head"><label for="slSboCm3">1. SBO Delinquency Flow Rate (C-M3)</label><span id="valSboCm3">0.80% (6.5% loss)</span></div>
+                <input type="range" id="slSboCm3" min="0.50" max="1.60" step="0.01" value="0.80" />
+              </div>
+              <div class="slider-group">
+                <div class="slider-head"><label for="slPacfCagr">2. PACF 5-Year Loan CAGR</label><span id="valPacfCagr">16.0%</span></div>
                 <input type="range" id="slPacfCagr" min="0" max="28" step="0.5" value="16" />
               </div>
               <div class="slider-group">
-                <div class="slider-head"><label for="slPacfRoa">2. PACF Mature Return on Loans</label><span id="valPacfRoa">2.00%</span></div>
+                <div class="slider-head"><label for="slPacfRoa">3. PACF Mature Return on Loans</label><span id="valPacfRoa">2.00%</span></div>
                 <input type="range" id="slPacfRoa" min="1.00" max="3.20" step="0.05" value="2.00" />
-              </div>
-              <div class="slider-group">
-                <div class="slider-head"><label for="slSboLoss">3. SBO Mature Credit Loss Rate</label><span id="valSboLoss">6.5%</span></div>
-                <input type="range" id="slSboLoss" min="3.5" max="16.0" step="0.1" value="6.5" />
               </div>
               <div class="slider-group">
                 <div class="slider-head"><label for="slHaircut">4. Extra Day-1 TBV Haircut ($B USD)</label><span id="valHaircut">$0.67B</span></div>
@@ -766,10 +820,11 @@
                 <div id="outIrr" style="font-family:var(--font-mono); font-size:0.95rem; font-weight:700; color:#047857;">+45.2% / yr</div>
               </div>
               <div>
+                <div class="out-row"><span>2027E Owner Net Income</span><span id="outNi27" style="color:#B91C1C;">-$229M</span></div>
+                <div class="out-row"><span>2031E Owner Net Income</span><span id="outNi" style="color:#047857;">+$493M (5.3% ROE)</span></div>
                 <div class="out-row"><span>Cumulative Net Dividends</span><span id="outDivs">+$5.43 / ADS</span></div>
                 <div class="out-row"><span>MOIC ($10k Invested)</span><span id="outMoic">5.92x ($59,200)</span></div>
                 <div class="out-row"><span>2031E Tangible Book</span><span id="outTbv">$106.52 / ADS ($9.23B)</span></div>
-                <div class="out-row"><span>2031E Owner Net Income</span><span id="outNi">$493M (5.3% ROE)</span></div>
                 <div class="out-row"><span>Implied 2031E P/E</span><span id="outPe">6.6x P/E</span></div>
                 <div class="out-row"><span>2031E PACF CAR</span><span id="outCar">13.0% (min 10.5%)</span></div>
                 <div class="out-row"><span><strong>2-State Expected IRR</strong></span><span id="outExpIrr" style="color:#047857;">+38.6% (4.74x)</span></div>
@@ -873,7 +928,7 @@
         <a class="btn-download" href="lufax-lu-2031-complete-dossier.md" download="Lufax-LU-2031-Dossier-USD.md">&#8595; Download Full Dossier (.md)</a>
       </div>
       <p><strong>Disclaimer:</strong> Educational and informational research only — not financial, investment, legal, or tax advice. All projections and probabilities are analyst estimates. Verify primary filings independently.</p>
-      <p><strong>Sources:</strong> Lufax FY2025 Form 20-F, H1 2026 Interim Report, Q2/Q3 2026 Form 6-Ks &amp; transcripts, Nov 6 &amp; Nov 27 CCT filings, Dec 4 Monthly Return, Dec 9 Schedule 13D/A, Dec 22 EGM 6-K, Dec 29 Profit Warning &amp; Pivot 6-K; <a href="https://www.nfra.gov.cn/cn/view/pages/rulesDetail.html?docId=1155386" target="_blank" rel="noopener noreferrer" style="color:var(--accent-blue);">NFRA Order [2024] No. 4</a>, <a href="https://www.gov.cn/gongbao/2025/issue_12066/202505/content_7025468.html" target="_blank" rel="noopener noreferrer" style="color:var(--accent-blue);">NFRA Notice [2025] No. 9</a>, <a href="https://www.nfra.gov.cn/cn/view/pages/governmentDetail.html?docId=1195616&itemId=861&generaltype=1" target="_blank" rel="noopener noreferrer" style="color:var(--accent-blue);">NFRA Microloan Rules [2024] No. 26</a>, <a href="https://www.nfra.gov.cn/cn/view/pages/ItemDetail.html?docId=879941&itemId=927&generaltype=0" target="_blank" rel="noopener noreferrer" style="color:var(--accent-blue);">Decree No. 683</a>, <a href="https://www.gov.cn/zhengce/zhengceku/202604/content_7066927.htm" target="_blank" rel="noopener noreferrer" style="color:var(--accent-blue);">8-Ministry Marketing Rule</a>, <a href="https://www.nfra.gov.cn/branch/shanghai/view/pages/common/ItemDetail.html?docId=1281916&itemId=1000" target="_blank" rel="noopener noreferrer" style="color:var(--accent-blue);">Shanghai NFRA Notice</a>, SFC Takeovers Code Rule 2.10, and Q3 2026 SEC filings/calls for QFIN, FINV, LX, and XYF.</p>
+      <p><strong>Sources:</strong> Lufax FY2025 Form 20-F, H1 2026 Interim Report, Q2/Q3 2026 Form 6-Ks &amp; transcripts, Nov 6 &amp; Nov 27 CCT filings, Dec 4 Monthly Return, Dec 9 Schedule 13D/A, Dec 22 EGM 6-K, Dec 29 Profit Warning &amp; Pivot 6-K; <a href="https://www.nfra.gov.cn/cn/view/pages/rulesDetail.html?docId=1155386" target="_blank" rel="noopener noreferrer" style="color:var(--accent-blue);">NFRA Order [2024] No. 4</a>, <a href="https://www.gov.cn/gongbao/2025/issue_12066/202505/content_7025468.html" target="_blank" rel="noopener noreferrer" style="color:var(--accent-blue);">NFRA Notice [2025] No. 9</a>, <a href="https://www.nfra.gov.cn/cn/view/pages/governmentDetail.html?docId=1195616&itemId=861&generaltype=1" target="_blank" rel="noopener noreferrer" style="color:var(--accent-blue);">NFRA Microloan Rules [2024] No. 26</a>, <a href="https://www.nfra.gov.cn/cn/view/pages/ItemDetail.html?docId=879941&itemId=927&generaltype=0" target="_blank" rel="noopener noreferrer" style="color:var(--accent-blue);">Decree No. 683</a>, <a href="https://www.gov.cn/zhengce/zhengceku/202604/content_7066927.htm" target="_blank" rel="noopener noreferrer" style="color:var(--accent-blue);">8-Ministry Marketing Rule</a>, <a href="https://www.nfra.gov.cn/branch/shanghai/view/pages/common/ItemDetail.html?docId=1281916&itemId=1000" target="_blank" rel="noopener noreferrer" style="color:var(--accent-blue);">Shanghai NFRA Notice</a>, SFC Takeovers Code Rule 2.10, and Q3 2026 SEC filings/calls for QFIN, FINV, LX, XYF, and JFIN.</p>
     </div>
   </footer>
 

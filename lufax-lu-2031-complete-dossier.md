@@ -152,17 +152,20 @@ China's regulators dramatically tightened rules on unlicensed loan facilitators 
 
 ## Part 5: Peer Carnage, Liquidity Edge & Net Take Rates
 
-### Q3 2026 Peer Snapshot (USD)
+### Peer Tangible P/B & Q3 2026 Comparison (Dec 28, 2026 Closes @ 6.67 CNY/USD)
 
-| Company | CFC License | Q3 Orig. ($B) | Orig. YoY | Balance ($B) | Funding / Profit Reality |
-| :--- | :--- | ---: | ---: | ---: | :--- |
-| **Lufax — PACF** | **Yes (70%)** | **$5.95B** | **+25.2%** | **$10.57B (+20%)** | **2.4% est. debt cost; 1.3% NPL** |
-| Lufax — Total | CFC+Guar+Micro | $8.74B | +2.5% | $25.05B (-12%) | SBO 3.6% (-80 bps YoY); -$224M loss |
-| Qfin (QFIN) | No | $7.42B | -40.6% | $13.97B (-33%) | +15 bps QoQ; Q4 NI guided -67% to -77% |
-| FinVolution (FINV CN) | No | $2.37B | -66.8% | $7.00B (-38%) | **+60 bps QoQ to 4.3%**; profit -68% |
-| Lexin (LX) | No | $1.81B | -76.2% | $8.47B (-45%) | -$89M loss; 4.9% 90+ DPD |
-| X Financial (XYF) | No | $0.65B | -87.1% | Rev -61% | -$24M loss; pulled Q4 guidance |
+| Company | CFC | Price | Mkt Cap | Owners' TBV | P / TBV | Q3 Orig. YoY | Q3 NI / Reality |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
+| **Lufax (LU)**\* | **Yes (70%)** | **$7.22** | **$626M** | **$9,111M** | **0.069x (1.0x)** | **+2.5%** (PACF +25%) | SBO funding 3.6% (-80 bps); Q4 reset deducted |
+| **Lexin (LX)** | No | $0.95 | $157M | $1,713M | 0.092x (1.3x) | -76.2% | -$89M loss; 4.9% 90+ DPD |
+| **Jiayin (JFIN)** | No | $1.08 | $57M | $595M | 0.096x (1.4x) | Rev -74.4% | -$33M loss; fac. rev -91%; 2.57% 90+ DPD |
+| **X Financial (XYF)** | No | $5.45 | $198M | $1,123M | 0.176x (2.6x) | -87.1% | -$24M loss; pulled Q4 guide (Nov 6 bid $6.03) |
+| **Qfin (QFIN)** | No | $6.65 | $809M | $3,700M | 0.219x (3.2x) | -40.6% | +$57M; Q4 NI guided -67% to -77% |
+| **FinVolution (FINV)** | No | $2.88 | $678M | $2,479M | 0.274x (4.0x) | -61.3% (CN -67%) | +$31M; CN funding +60 bps to 4.3% |
 
+*\*All peer TBVs deduct reported goodwill and intangibles from Q3 2026 owners' equity (excl. NCI) at 6.67 CNY/USD; Lufax uses post-Dec-29 YE26E TBV ($9,111M after $1.42B GW/intang and $825M DTA write-downs). Basic ADSs from latest Q3/EGM filings. JFIN did not disclose Q3 loan volume.*
+
+- **Originations vs. Forward Earnings (Analyst Assumption):** Unlicensed peers cut Q3 originations **-41% to -87% YoY**, pointing toward depressed 2027–2028 earnings as legacy balances run off (QFIN already guided Q4 profit down -67% to -77%). Lufax kept originating (**+2.5% total; PACF +25.2%**), taking front-loaded IFRS 9 Day-1 loss provisions now. *Assuming* industry credit normalizes, those performing cohorts can gradually pay off later while shrinking peers rebuild from a smaller base.
 - **QFIN Q3 Call:** CFO Alex Xu stated verbatim: *"we believe it is impossible to maintain a 3% take rate going forward"* and warned QFIN's on-BS microloan book ($4.89B net, 35% of balance / 57% of revenue) must reprice toward **4x LPR (12%)** by end-2027.
 - **Ping An CCT Renewals (94.81% Approved):** Raises PACF General Services cap to **$0.83B / $1.05B** and guarantee caps to **$4.65B / $5.45B**, cuts wealth-management exposure **-66%** to $210M, and permits up to $1.50B in shareholder deposits at PACF (2.5% expected rate).
 - **Ant CF Benchmark:** $46.8B assets, $3.23B FY25 revenue, $466M net profit (10.9% ROE).
@@ -200,6 +203,17 @@ China's regulators dramatically tightened rules on unlicensed loan facilitators 
 | **Expected (Weighted)** | **100%** | **25 / 25 / 35 / 15 judgmental weights** | — | — | — | — | **4.43x** | **+36.3%*** |
 
 *\*Expected IRR (+36.3%) is the break-even discount rate on probability-weighted cash flows; weighted scenario-average IRR is +31.2%; annualized expected MOIC is +34.6% ($44,290 per $10k).*
+
+### 4-Scenario Delinquency & Credit Assumptions (Q3 2026 Actual SBO C-M3: 1.20%)
+
+| Scenario (Wt) | SBO C-M3 (27E→31E) | SBO P&L Loss | PACF NPL / RoAL | 2027E Sev. | 2027E / 2031E NI | Exit |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Distressed (25%) | 1.35% → 1.60% | 14.5% → 16.0% | 1.8%+ / 1.00% | $210M | -$1,061M / -$173M | 0.15x |
+| Bear (25%) | 1.20% → 1.05% | 11.5% → 8.5% | 1.5% / 1.60% | $165M | -$600M / +$257M | 0.20x |
+| **Base (35%)** | **1.10% → 0.80%** | **9.5% → 6.5%** | **1.3% / 2.00%** | **$105M** | **-$229M / +$493M** | **0.35x** |
+| Bull (15%) | 0.92% → 0.68% | 7.5% → 5.5% | 1.1% / 2.45% | $82M | +$114M / +$714M | 0.50x |
+
+*In steady state, every +0.10% in monthly SBO C-M3 adds ~+0.81% to annual SBO credit loss (12 months × ~68% net-of-recovery flow-through; 0.80% mature C-M3 = 6.5% loss).*
 
 ### Base Case Annual Path (USD Millions; Balances $B)
 

@@ -3,8 +3,8 @@
    - Reading Progress Bar & Sticky Nav Highlight
    - 32-Entry China CFC, Loan Facilitation, Guarantee & Collection Regulatory Explorer
    - Competitor Q3 2026 & Licensed CFC Tabs (Full WAI-ARIA Tab Pattern)
-   - 7 Chart.js Visualizations (Dual-Engine Crossover, Quarterly P&L, TBV Ladder, IFRS 9, Q3 Funding Divergence, 4-Col Take Rate, Payoffs)
-   - Live 2031 Dual-Engine & TBV Stress-Test Valuation Sandbox (7 Sliders + Exact Preset Vectors + Recurring Cash Dividend Gate)
+   - 8 Chart.js Visualizations (Dual-Engine Crossover, Quarterly P&L, TBV Ladder, IFRS 9, Peer P/TBV, Q3 Funding Divergence, 4-Col Take Rate, Payoffs)
+   - Live 2031 Dual-Engine & TBV Stress-Test Valuation Sandbox (7 Sliders incl. C-M3 Delinquency Flow Rate + Exact Preset Vectors + Recurring Cash Dividend Gate)
    - Separate Unweighted Normalized Check (Normalized Credit-Cycle / Full-DTA Sensitivity / Difference tabs; excluded from state weights)
    ========================================================================== */
 
@@ -562,7 +562,7 @@ function initTriangulationUI() {
   txt("triDiffGap", signedUsd(x.diff.bookMinusCredit));
 }
 
-/* 5. Chart.js Visualizations (7 USD Charts + Graceful Offline Fallback) */
+/* 5. Chart.js Visualizations (8 USD Charts + Graceful Offline Fallback) */
 function initCharts() {
   if (!window.LU_DATA) return;
   if (typeof Chart === "undefined") {
@@ -982,22 +982,81 @@ function initCharts() {
       }
     });
   }
+
+  // Chart H: Peer Tangible Book Multiples (P/TBV, Dec 28, 2026 @ 6.67 FX)
+  const ptbvCtx = document.getElementById("peerPtbvChart");
+  if (ptbvCtx && window.LU_DATA.peerValuation) {
+    const pvRows = window.LU_DATA.peerValuation.rows;
+    const computed = pvRows.map(r => {
+      const mcapUsdM = r.priceUsd * r.adsM;
+      const tbvUsdM = (r.eqRmbM - r.gwIntRmbM) / fx;
+      return {
+        ticker: r.ticker === "LU" ? "LU (YE26E)" : r.ticker,
+        mcapUsdM,
+        tbvUsdM,
+        ptbv: mcapUsdM / tbvUsdM,
+        color: r.color
+      };
+    });
+    const luPtbv = computed[0].ptbv;
+
+    new Chart(ptbvCtx, {
+      type: "bar",
+      data: {
+        labels: computed.map(r => r.ticker),
+        datasets: [{
+          label: "P / Tangible Book Value (x)",
+          data: computed.map(r => +r.ptbv.toFixed(3)),
+          backgroundColor: computed.map(r => r.color),
+          borderRadius: 5,
+          barThickness: 22
+        }]
+      },
+      options: {
+        indexAxis: "y",
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: ctx => {
+                const c = computed[ctx.dataIndex];
+                const rel = c.ptbv / luPtbv;
+                return `${c.ptbv.toFixed(3)}x TBV (${rel.toFixed(1)}x vs LU) | Mkt Cap $${Math.round(c.mcapUsdM).toLocaleString()}M / TBV $${Math.round(c.tbvUsdM).toLocaleString()}M`;
+              }
+            }
+          }
+        },
+        scales: {
+          x: {
+            min: 0,
+            max: 0.32,
+            grid: { color: "#E2E8F0" },
+            ticks: { callback: v => `${v.toFixed(2)}x` }
+          },
+          y: { grid: { display: false }, ticks: { font: { size: 11, weight: "600" } } }
+        }
+      }
+    });
+  }
 }
 
 /* 6. Live Interactive 2031 USD Valuation Sandbox */
 function initValuationSandbox() {
   const sl = {
+    sboCm3: document.getElementById("slSboCm3"),
     pacfCagr: document.getElementById("slPacfCagr"),
     pacfRoa: document.getElementById("slPacfRoa"),
-    sboLoss: document.getElementById("slSboLoss"),
     tbvHaircutUsdB: document.getElementById("slHaircut"),
     payout: document.getElementById("slPayout"),
     exitPtbv: document.getElementById("slMult"),
     downsideProb: document.getElementById("slDownside")
   };
-  if (!sl.pacfCagr || !window.LU_DATA) return;
+  if (!sl.pacfCagr || !sl.sboCm3 || !window.LU_DATA) return;
 
   const fx = window.LU_DATA.meta.fxUsdCny;
+  const cm3Mult = window.LU_DATA.meta.cm3ToSboLossMult || 8.125;
   let currentPresetKey = "base";
   const scenCards = document.querySelectorAll(".scen-card[data-preset]");
   const resetBtn = document.getElementById("resetSandbox");
@@ -1011,9 +1070,9 @@ function initValuationSandbox() {
     const p = window.LU_DATA.presets[key];
     if (!p) return;
     currentPresetKey = key;
+    sl.sboCm3.value = p.sboCm3.toFixed(2);
     sl.pacfCagr.value = p.pacfCagr;
     sl.pacfRoa.value = p.pacfRoa;
-    sl.sboLoss.value = p.sboLoss;
     sl.tbvHaircutUsdB.value = (p.tbvHaircutB / fx).toFixed(2);
     sl.payout.value = p.payout;
     sl.exitPtbv.value = p.exitPtbv;
@@ -1024,9 +1083,9 @@ function initValuationSandbox() {
   }
 
   function recalc() {
+    const sboCm3Val = parseFloat(sl.sboCm3.value);
     const pacfCagrVal = parseFloat(sl.pacfCagr.value);
     const pacfRoaVal = parseFloat(sl.pacfRoa.value);
-    const sboLossVal = parseFloat(sl.sboLoss.value);
     const haircutUsdVal = parseFloat(sl.tbvHaircutUsdB.value);
     const payoutVal = parseFloat(sl.payout.value);
     const multVal = parseFloat(sl.exitPtbv.value);
@@ -1035,7 +1094,11 @@ function initValuationSandbox() {
     const ref = window.LU_DATA.presets[currentPresetKey];
     const usePacfGs = ref && closeEq(pacfCagrVal, ref.pacfCagr);
     const usePacfRoas = ref && closeEq(pacfRoaVal, ref.pacfRoa);
-    const useSboLosses = ref && closeEq(sboLossVal, ref.sboLoss);
+    const useSboLosses = ref && closeEq(sboCm3Val, ref.sboCm3);
+    const deltaLossPct = ref ? (sboCm3Val - ref.sboCm3) * cm3Mult : 0;
+    const sboLossVal = useSboLosses
+      ? ref.sboLoss
+      : Math.min(18.0, Math.max(3.0, (ref ? ref.sboLoss : 6.5) + deltaLossPct));
     const useExactHaircut = ref && closeEq(haircutUsdVal, ref.tbvHaircutB / fx, 0.015);
     const exactPresetMatch = ref && usePacfGs && usePacfRoas && useSboLosses &&
       useExactHaircut && closeEq(payoutVal, ref.payout) &&
@@ -1055,7 +1118,7 @@ function initValuationSandbox() {
       ? ref.pacfRoas.map(v => Math.max(0.0080, v + (pacfRoaVal - ref.pacfRoa) / 100))
       : null;
     const shiftedSboLosses = ref && ref.sboLosses
-      ? ref.sboLosses.map(v => Math.min(0.160, Math.max(0.025, v + (sboLossVal - ref.sboLoss) / 100)))
+      ? ref.sboLosses.map(v => Math.min(0.180, Math.max(0.030, v + deltaLossPct / 100)))
       : null;
 
     const params = {
@@ -1076,9 +1139,9 @@ function initValuationSandbox() {
       severanceRmb: ref ? ref.severanceRmb : 700.0
     };
 
+    document.getElementById("valSboCm3").textContent = `${sboCm3Val.toFixed(2)}% (${sboLossVal.toFixed(1)}% loss)`;
     document.getElementById("valPacfCagr").textContent = `${params.pacfCagr.toFixed(1)}%`;
     document.getElementById("valPacfRoa").textContent = `${params.pacfRoa.toFixed(2)}%`;
-    document.getElementById("valSboLoss").textContent = `${params.sboLoss.toFixed(1)}%`;
     document.getElementById("valHaircut").textContent = `$${haircutUsdVal.toFixed(2)}B`;
     document.getElementById("valPayout").textContent = `${params.payout.toFixed(0)}%`;
     document.getElementById("valMult").textContent = `${params.exitPtbv.toFixed(2)}x`;
@@ -1093,8 +1156,16 @@ function initValuationSandbox() {
     document.getElementById("outDivs").textContent = `+$${res.cumDivsUsd.toFixed(2)} / ADS`;
     document.getElementById("outMoic").textContent = `${res.moic.toFixed(2)}x ($${Math.round(res.moic * 10000).toLocaleString()})`;
     document.getElementById("outTbv").textContent = `$${res.y5TbvUsd.toFixed(2)} / ADS ($${(res.y5TbvRmb / fx / 1000).toFixed(2)}B)`;
+    const ni27UsdM = Math.round(res.years[0].niOwners / fx);
+    const ni27El = document.getElementById("outNi27");
+    if (ni27El) {
+      ni27El.textContent = `${ni27UsdM < 0 ? "-" : "+"}$${Math.abs(ni27UsdM).toLocaleString()}M`;
+      ni27El.style.color = ni27UsdM >= 0 ? "#047857" : "#B91C1C";
+    }
     const niUsdM = Math.round(res.y5NiRmb / fx);
-    document.getElementById("outNi").textContent = `${niUsdM < 0 ? "-" : ""}$${Math.abs(niUsdM).toLocaleString()}M (${res.y5Roe.toFixed(1)}% ROE)`;
+    const niEl = document.getElementById("outNi");
+    niEl.textContent = `${niUsdM < 0 ? "-" : "+"}$${Math.abs(niUsdM).toLocaleString()}M (${res.y5Roe.toFixed(1)}% ROE)`;
+    niEl.style.color = niUsdM >= 0 ? "#047857" : "#B91C1C";
     document.getElementById("outPe").textContent = Number.isFinite(res.impliedPe) ? `${res.impliedPe.toFixed(1)}x P/E` : "N/M (Loss)";
     document.getElementById("outCar").textContent = `${res.y5PacfCar.toFixed(1)}% (min 10.5%)`;
 
@@ -1158,7 +1229,7 @@ const GLOSSARY_SKIP_SELECTOR = [
   ".brand", ".nav-links", ".person-avatar", ".scen-card",
   ".chart-canvas-wrap", ".glossary-term", ".glossary-popover",
   "#sandboxPresetNote", "#outPrice", "#outIrr", "#outDivs",
-  "#outMoic", "#outTbv", "#outNi", "#outPe", "#outCar", "#outExpIrr", "#triDiffGap"
+  "#outMoic", "#outTbv", "#outNi27", "#outNi", "#outPe", "#outCar", "#outExpIrr", "#valSboCm3", "#triDiffGap"
 ].join(",");
 
 function annotateGlossary(rootEl) {

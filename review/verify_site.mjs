@@ -250,12 +250,65 @@ assert.ok(gitattributes.includes("eol=lf"), ".gitattributes must enforce LF");
 assert.ok(html.includes('integrity="sha384-JUh163oCRItcbPme8pYnROHQMC6fNKTBWtRG3I3I0erJkzNgL7uxKlNwcrcFKeqF"'), "Chart.js SRI required");
 assert.ok(html.includes("0cff25d78a764c1798922cf1e3013d28"), "Dedicated Lufax Cloudflare token required");
 assert.ok(!html.includes("e15e107ba81c4c93921c1ec0ed02f362"), "Yuanbao token must not be reused");
-assert.ok(html.includes("styles.css?v=8.3") && html.includes("data.js?v=8.3") && html.includes("app.js?v=8.3"), "Cache-busters must be ?v=8.3");
+assert.ok(html.includes("styles.css?v=8.4") && html.includes("data.js?v=8.4") && html.includes("app.js?v=8.4"), "Cache-busters must be ?v=8.4");
 assert.ok(css.includes("margin-block: 1.5rem;") && css.includes(".wide-wrap.three-col"), "styles.css must preserve horizontal auto-centering on multi-column .wide-wrap grids");
 assert.ok(html.includes('id="slHaircut"') && html.includes('max="3.00"'), "Haircut slider must be in USD Billions ($0-$3B)");
-for (const sel of ['id="regList"', 'class="pill-btn', 'class="tab-bar"', 'class="scenario-grid"', 'class="sandbox-box"', 'class="sandbox-output"', 'id="pingan"', 'id="qfin"', 'id="finv"', 'id="lx"', 'id="ant"']) {
+for (const sel of [
+  'id="regList"', 'class="pill-btn', 'class="tab-bar"', 'class="scenario-grid"',
+  'class="sandbox-box"', 'class="sandbox-output"', 'id="pingan"', 'id="qfin"',
+  'id="finv"', 'id="lx"', 'id="ant"', 'id="peerPtbvChart"',
+  'id="slSboCm3"', 'id="valSboCm3"', 'id="outNi27"'
+]) {
   assert.ok(html.includes(sel), `index.html must include styles.css/app.js selector: ${sel}`);
 }
+
+// 7a. Peer Tangible P/B Comparison & C-M3 Delinquency Sensitivity Guards
+assert.ok(LU.peerValuation && Array.isArray(LU.peerValuation.rows) && LU.peerValuation.rows.length === 6, "peerValuation must have 6 rows");
+assert.equal(LU.peerValuation.priceDate, "2026-12-28", "peerValuation priceDate must be 2026-12-28");
+assert.equal(LU.peerValuation.fxUsdCny, 6.67, "peerValuation fxUsdCny must be 6.67");
+const expectedPeerPtbv = { LU: 0.069, LX: 0.092, JFIN: 0.096, XYF: 0.176, QFIN: 0.219, FINV: 0.274 };
+const computedPeerPtbv = {};
+for (const r of LU.peerValuation.rows) {
+  const mcapM = r.priceUsd * r.adsM;
+  const tbvM = (r.eqRmbM - r.gwIntRmbM) / LU.peerValuation.fxUsdCny;
+  const ptbv = mcapM / tbvM;
+  computedPeerPtbv[r.ticker] = ptbv;
+  assert.ok(r.ticker in expectedPeerPtbv, `Unexpected peer ticker: ${r.ticker}`);
+  approx(ptbv, expectedPeerPtbv[r.ticker], 0.002, `Peer ${r.ticker} P/TBV`);
+}
+for (const t of ["LX", "JFIN", "XYF", "QFIN", "FINV"]) {
+  assert.ok(computedPeerPtbv.LU < computedPeerPtbv[t], `LU P/TBV must be strictly below ${t}`);
+}
+
+for (const k of ["bull", "base", "bear", "downside"]) {
+  const p = LU.presets[k];
+  assert.equal(typeof p.sboCm3Start, "number", `${k} must define numeric sboCm3Start`);
+  assert.equal(typeof p.sboCm3, "number", `${k} must define numeric sboCm3`);
+  assert.equal(typeof p.pacfNpl, "string", `${k} must define pacfNpl`);
+}
+assert.ok(
+  LU.presets.bull.sboCm3 < LU.presets.base.sboCm3 &&
+  LU.presets.base.sboCm3 < LU.presets.bear.sboCm3 &&
+  LU.presets.bear.sboCm3 < LU.presets.downside.sboCm3,
+  "Mature sboCm3 must be strictly monotonic Bull < Base < Bear < Downside"
+);
+const cm3Mult = m.cm3ToSboLossMult;
+assert.equal(cm3Mult, 8.125, "cm3ToSboLossMult must be 8.125");
+const runAtCm3 = (targetCm3) => {
+  const b = LU.presets.base;
+  const delta = (targetCm3 - b.sboCm3) * cm3Mult;
+  return solveScenario({
+    ...b,
+    sboLoss: Math.min(18.0, Math.max(3.0, b.sboLoss + delta)),
+    sboLosses: b.sboLosses.map(v => Math.min(0.180, Math.max(0.030, v + delta / 100)))
+  });
+};
+const cm3High = runAtCm3(1.20);
+const cm3Low = runAtCm3(0.60);
+assert.ok(cm3High.years[0].niOwners < base.years[0].niOwners, "Higher C-M3 (1.20%) must lower 2027E Owner NI");
+assert.ok(cm3High.y5NiRmb < base.y5NiRmb && cm3High.tvUsd < base.tvUsd, "Higher C-M3 (1.20%) must lower 2031E NI & TV");
+assert.ok(cm3Low.years[0].niOwners > base.years[0].niOwners, "Lower C-M3 (0.60%) must raise 2027E Owner NI");
+assert.ok(cm3Low.y5NiRmb > base.y5NiRmb && cm3Low.tvUsd > base.tvUsd, "Lower C-M3 (0.60%) must raise 2031E NI & TV");
 
 // 7b. Plain-English Glossary Integrity Guards
 assert.ok(Array.isArray(LU.glossary) && LU.glossary.length >= 55, `Glossary must have >=55 entries, got ${LU.glossary && LU.glossary.length}`);
@@ -271,6 +324,7 @@ for (const g of LU.glossary) {
 }
 assert.ok(css.includes(".glossary-term") && css.includes(".glossary-popover"), "styles.css must define glossary classes");
 assert.ok(appCode.includes("initGlossaryTooltips") && appCode.includes("annotateGlossary"), "app.js must define glossary functions");
+assert.ok(appCode.includes('"#outNi27"') && appCode.includes('"#valSboCm3"'), "GLOSSARY_SKIP_SELECTOR must exclude #outNi27 and #valSboCm3");
 assert.ok(!appCode.includes("In Lufax:"), "app.js must NOT render 'In Lufax:' commentary in glossary pop-ups");
 
 const visibleHtml = html
@@ -303,7 +357,8 @@ for (const [name, text] of [["index.html", html], ["dossier.md", dossier]]) {
     "6.67 CNY/USD", "$7.22", "$105.12", "$106.09", "$69.88", "$854M",
     "$37.28", "$17.53", "$57.58", "$8.64", "+45.2%", "+36.3%", "4.43x",
     "$27.70", "$27.67", "$1,838", "$776", "16.4%", "9.5%", "$105", "$44M", "$3M/yr", "94.81%",
-    "4–5 month payback", "$485M/qtr"
+    "4–5 month payback", "$485M/qtr",
+    "0.092x", "0.096x", "0.176x", "0.219x", "0.274x", "JFIN", "1.10%"
   ]) {
     assert.ok(text.includes(needle), `${name} must contain verified USD anchor: ${needle}`);
   }

@@ -55,7 +55,8 @@ window.LU_DATA = {
     corpDivWht: 0.10,
     adrFee: 0.05,
     paohCpnUsd: 507.988,
-    paohCpnWhtRmb: 338.8 // $50.8M (10% of $508.0M CPN at 6.67 FX)
+    paohCpnWhtRmb: 338.8, // $50.8M (10% of $508.0M CPN at 6.67 FX)
+    cm3ToSboLossMult: 8.125 // 12 months * ~67.7% net-of-recovery flow-through (0.80% C-M3 -> 6.50% loss)
   },
 
   stateWeights: { downside: 0.25, bear: 0.25, base: 0.35, bull: 0.15 },
@@ -121,6 +122,19 @@ window.LU_DATA = {
     offBsGuar:   [7.62, 6.20, 8.37, 9.24],
     stage2OnBs:  [40.94, 61.98, 74.31, 80.11],
     stage3OnBs:  [94.46, 80.42, 80.86, 82.24]
+  },
+
+  peerValuation: {
+    priceDate: "2026-12-28",
+    fxUsdCny: 6.67,
+    rows: [
+      { ticker: "LU",   name: "Lufax (YE26E Post-Reset)", cfc: "Yes (70%)", priceUsd: 7.22, adsM: 86.669402,  eqRmbM: 61328.011, gwIntRmbM: 559.993, origYoy: "+2.5% (PACF +25.2%)", q3NiUsdM: -224, note: "SBO funding 3.6% (-80 bps YoY); Q4 reset already deducted", color: "#047857" },
+      { ticker: "LX",   name: "LexinFintech (LX)",        cfc: "No",        priceUsd: 0.95, adsM: 165.489939, eqRmbM: 11428.072, gwIntRmbM: 0,       origYoy: "-76.2%",              q3NiUsdM: -89,  note: "4.9% 90+ DPD; Nasdaq bid notice", color: "#64748B" },
+      { ticker: "JFIN", name: "Jiayin Group (JFIN)",      cfc: "No",        priceUsd: 1.08, adsM: 53.005052,  eqRmbM: 3966.627,  gwIntRmbM: 0,       origYoy: "Rev -74.4% (Vol N/D)", q3NiUsdM: -33,  note: "Loan facilitation rev -91%; 2.57% 90+ DPD", color: "#64748B" },
+      { ticker: "XYF",  name: "X Financial (XYF)",        cfc: "No",        priceUsd: 5.45, adsM: 36.320589,  eqRmbM: 7525.795,  gwIntRmbM: 37.816,  origYoy: "-87.1%",              q3NiUsdM: -24,  note: "Pulled Q4 guide; Nov 6 bid $6.03 (0.195x)", color: "#D97706" },
+      { ticker: "QFIN", name: "Qfin Holdings (QFIN)",     cfc: "No",        priceUsd: 6.65, adsM: 121.679695, eqRmbM: 24735.723, gwIntRmbM: 58.841,  origYoy: "-40.6%",              q3NiUsdM: +57,  note: "Funding +15 bps; Q4 NI guided -67% to -77%", color: "#EA580C" },
+      { ticker: "FINV", name: "FinVolution (FINV)",       cfc: "No",        priceUsd: 2.88, adsM: 235.478584, eqRmbM: 16805.565, gwIntRmbM: 272.761, origYoy: "-61.3% (CN -66.8%)",  q3NiUsdM: +31,  note: "CN funding +60 bps to 4.3%; profit -68%", color: "#B91C1C" }
+    ]
   },
 
   fundingDivergence: {
@@ -190,6 +204,9 @@ window.LU_DATA = {
       label: "Distressed Lowball",
       pacfCagr: 0.0,
       pacfRoa: 1.00,
+      pacfNpl: "1.8%+",
+      sboCm3Start: 1.35,
+      sboCm3: 1.60,
       sboLoss: 16.0,
       tbvHaircutB: 12.5,
       payout: 0,
@@ -203,12 +220,15 @@ window.LU_DATA = {
       sboLosses: [0.145, 0.150, 0.155, 0.158, 0.160],
       pacfRoas: [0.010, 0.010, 0.010, 0.010, 0.010],
       corpDrags: [-409.4, -350.0, -250.0, -200.0, -150.0],
-      note: "25% weight. Extra $1.87B Day-1 mark + $210M severance; SBO losses worsen 14.5%→16.0%; PACF flat at 1.0% RoAL; $0 dividends; 0.15x exit."
+      note: "25% weight. Extra $1.87B Day-1 mark + $210M severance; SBO C-M3 1.35%→1.60% (losses 14.5%→16.0%); PACF flat at 1.0% RoAL; $0 dividends; 0.15x exit."
     },
     bear: {
       label: "Bear Case",
       pacfCagr: 10.0,
       pacfRoa: 1.60,
+      pacfNpl: "1.5%",
+      sboCm3Start: 1.20,
+      sboCm3: 1.05,
       sboLoss: 8.5,
       tbvHaircutB: 9.1,
       payout: 20,
@@ -222,12 +242,15 @@ window.LU_DATA = {
       sboLosses: [0.115, 0.105, 0.095, 0.090, 0.085],
       pacfRoas: [0.0125, 0.0145, 0.0160, 0.0160, 0.0160],
       corpDrags: [-409.4, -350.0, -250.0, -200.0, -150.0],
-      note: "25% weight. Extra $1.36B mark + $165M severance; SBO shrinks to $2.3B (P&L losses 11.5%→8.5%); PACF grows 10% at 1.6% RoAL; 0.20x exit."
+      note: "25% weight. Extra $1.36B mark + $165M severance; SBO C-M3 1.20%→1.05% (losses 11.5%→8.5%); PACF grows 10% at 1.6% RoAL; 0.20x exit."
     },
     base: {
       label: "Base Case",
       pacfCagr: 16.0,
       pacfRoa: 2.00,
+      pacfNpl: "1.3%",
+      sboCm3Start: 1.10,
+      sboCm3: 0.80,
       sboLoss: 6.5,
       tbvHaircutB: 4.5,
       payout: 35,
@@ -241,12 +264,15 @@ window.LU_DATA = {
       sboLosses: [0.095, 0.085, 0.075, 0.068, 0.065],
       pacfRoas: [0.0155, 0.0180, 0.0200, 0.0200, 0.0200],
       corpDrags: [-240.0, -210.0, -130.0, -80.0, -40.0],
-      note: "35% weight. $675M Day-1 mark + $105M severance; SBO shrinks -35% in 2027E with 9.5% P&L loss (absorbing $776M existing ECL); lean 3.5% SBO OpEx & $23.2B PACF (84% mix, 2.0% RoAL) by 2031E; 0.35x exit."
+      note: "35% weight. $675M Day-1 mark + $105M severance; SBO C-M3 1.10%→0.80% (9.5%→6.5% P&L loss, absorbing $776M ECL); lean 3.5% OpEx & $23.2B PACF (1.3% NPL, 2.0% RoAL); 0.35x exit."
     },
     bull: {
       label: "Bull Case",
       pacfCagr: 19.0,
       pacfRoa: 2.45,
+      pacfNpl: "1.1%",
+      sboCm3Start: 0.92,
+      sboCm3: 0.68,
       sboLoss: 5.5,
       tbvHaircutB: 3.5,
       payout: 45,
@@ -260,7 +286,7 @@ window.LU_DATA = {
       sboLosses: [0.075, 0.070, 0.060, 0.055, 0.055],
       pacfRoas: [0.0190, 0.0220, 0.0245, 0.0245, 0.0245],
       corpDrags: [-200.0, -160.0, -90.0, -50.0, -20.0],
-      note: "15% weight. $525M Day-1 mark + $82M severance; clean SBO exit to $6.2B core at 5.5% loss; PACF scales to $26.4B at 2.45% RoAL; 0.50x exit."
+      note: "15% weight. $525M Day-1 mark + $82M severance; SBO C-M3 0.92%→0.68% (losses 7.5%→5.5%); PACF scales to $26.4B at 2.45% RoAL (1.1% NPL); 0.50x exit."
     }
   },
 
