@@ -183,3 +183,21 @@ Added a three-tab section `#triangulation` with **Normalized Credit-Cycle**, **N
   - **Weights are discretionary:** moving from 20/25/40/15 to 25/25/35/15 lowers Base weight by 5pp. Current expected returns are correspondingly subjective and should be presented as such (restored in the concise footnote).
 - **Current verification:** `node review/verify_site.mjs` passes after the corrections. Headless render checked separately. This is an independent review note, not an audit opinion.
 - **Cache-busters:** changed scripts moved to `?v=8.6` (CSS unchanged at `?v=8.5`) because the audit corrected data and live sandbox behavior.
+
+---
+
+## 12. Round 7.3 model resolution — zero credit double-count, same-Gordon sensitivity & live C-M3 path readout (Dec 31, 2026)
+
+- **Scope:** Pulled `684042d` and resolved all three open model-level issues plus discretionary disclosures documented in §11 (`data.js?v=8.7`, `app.js?v=8.7`):
+  - **Issue A — Eliminated Day-1 SBO Credit Double-Count:** Every scenario's Day-1 TBV haircut now maps strictly 1-to-1 to reported non-operating balance-sheet assets (all SBO credit stress runs exclusively once through 2027E–2031E P&L):
+    - **Bull (`3.498B RMB` / `$524M`):** 100% past-due FVTPL, 0% rem. DTA → **`$57.58`** (`+$10.68` divs, `+62.0%` IRR, `9.45x` MOIC)
+    - **Base (`4.550B RMB` / `$682M`, fixed `0.050B` rounding):** 100% past-due FVTPL (`$524M`) + 50% rem. DTA (`$158M`) → Start TBV `$97.25/ADS` → **`$37.25`** (`+$5.43` divs, `+45.2%` IRR, `5.91x` MOIC, `$59,115`, 2-state Exp IRR `+38.6%` / `4.78x`)
+    - **Bear (`5.603B RMB` / `$840M`):** 100% past-due FVTPL + 100% rem. DTA (= Hard TBV `$95.43/ADS`) → **`$18.80`** (`+$0.97` divs, `+22.5%` IRR, `2.74x` MOIC, 2027E `-$593M` / 2031E `+$263M`, `6.2x` P/E)
+    - **Distressed Lowball (`7.341B RMB` / `$1,101M`):** 100% all Level 3 FVTPL (`$785M`) + 100% rem. DTA (`$316M`) → Start TBV `$92.42/ADS` → **`$10.06`** (`$0.00` divs, `+6.9%` IRR, `1.39x` MOIC, 2027E `-$1,052M` / 2031E `-$163M`)
+    - **4-State Weighted (25/25/35/15):** Weighted Cash-Flow IRR **`+36.9%`**, Scenario-Average IRR **`+32.4%`**, Expected MOIC **`4.52x`** (`$45,197 / $10k`, ann. MOIC `+35.2%`).
+  - **Issue B — Same-Gordon Sensitivity Table (`#triangulation`):** All three rows now apply the exact same Gordon formula `(ROTCE − 1%) / (14% − 1%)`:
+    - **Base Case (Gordon `0.33×`):** **`$35.53`** (`+44.0%` IRR, `$493M` NI, `5.3%` ROTCE, `$106.44` TBV)
+    - **+60 bps Credit Stress (Gordon `0.27×`):** **`$27.69`** (**`−$7.83 / -22.0%`**, `+36.2%` IRR, `$401M` NI, `4.5%` ROTCE, `$102.82` TBV)
+    - **Plus Zero DTA (removes rem. `$158M` DTA, Gordon `0.27×`):** **`$27.67`** (**`−$0.02 / -0.1%`**, `+36.1%` IRR, `$399M` NI, `4.6%` ROTCE, `$100.93` TBV)
+  - **Issue C — Live `27E → 31E` SBO Loss Readout on C-M3 Slider:** `#valSboCm3` now displays both the first-year (`2027E`) and terminal (`2031E`) SBO P&L loss rates live (e.g., Base `0.80% (27E 9.5% → 31E 6.5%)`; at `1.20%`: `1.20% (27E 12.8% → 31E 9.8%)`).
+  - **Discretionary items:** Advanced `meta.marketPriceDate` to `"2026-12-30"` (`$7.22` Dec 30 close, unchanged from Dec 28 peer table) and explicitly labeled the `~10k–12k` staff, `$105M` severance, `4–5 month payback`, `~$255M/qtr` OpEx, and `<$485M/qtr` breakeven figures as analyst estimates in Part 03.

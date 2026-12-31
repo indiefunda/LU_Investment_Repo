@@ -460,7 +460,7 @@ function computeNormalizedTriangulation() {
     };
   }
 
-  const baseResult = solveScenario({ ...b });
+  const baseGordon = valueAtGordon({ ...b, downsideProb: 0 });
   const credit = valueAtGordon(creditParams);
   const book = valueAtGordon(bookParams);
   const fxAds = m.fxUsdCny * m.adsM;
@@ -500,20 +500,16 @@ function computeNormalizedTriangulation() {
 
   return {
     tri, facts, dq,
-    base: {
-      price: baseResult.tvUsd, irr: baseResult.irr, moic: baseResult.moic,
-      cumDivs: baseResult.cumDivsUsd, niRmb: baseResult.y5NiRmb,
-      roePct: baseResult.y5Roe, tbvPerAds: baseResult.y5TbvUsd
-    },
+    base: baseGordon,
     credit, book,
     diff: {
-      creditMinusBase: credit.price - baseResult.tvUsd,
-      creditVsBasePct: (credit.price / baseResult.tvUsd - 1) * 100,
+      creditMinusBase: credit.price - baseGordon.price,
+      creditVsBasePct: (credit.price / baseGordon.price - 1) * 100,
       bookMinusCredit: book.price - credit.price,
       bookVsCreditPct: (book.price / credit.price - 1) * 100,
-      bookMinusBase: book.price - baseResult.tvUsd,
-      bookVsBasePct: (book.price / baseResult.tvUsd - 1) * 100,
-      creditNiDelta: credit.niRmb - baseResult.y5NiRmb,
+      bookMinusBase: book.price - baseGordon.price,
+      bookVsBasePct: (book.price / baseGordon.price - 1) * 100,
+      creditNiDelta: credit.niRmb - baseGordon.niRmb,
       bookNiDelta: book.niRmb - credit.niRmb
     }
   };
@@ -1141,7 +1137,9 @@ function initValuationSandbox() {
       severanceRmb: ref ? ref.severanceRmb : 700.0
     };
 
-    document.getElementById("valSboCm3").textContent = `${sboCm3Val.toFixed(2)}% (${sboLossVal.toFixed(1)}% loss)`;
+    const activeSboLosses = useSboLosses ? ref.sboLosses : shiftedSboLosses;
+    const loss27Pct = activeSboLosses ? activeSboLosses[0] * 100 : Math.min(18.0, sboLossVal + 3.0);
+    document.getElementById("valSboCm3").textContent = `${sboCm3Val.toFixed(2)}% (27E ${loss27Pct.toFixed(1)}% → 31E ${sboLossVal.toFixed(1)}%)`;
     document.getElementById("valPacfCagr").textContent = `${params.pacfCagr.toFixed(1)}%`;
     document.getElementById("valPacfRoa").textContent = `${params.pacfRoa.toFixed(2)}%`;
     document.getElementById("valHaircut").textContent = `$${haircutUsdVal.toFixed(2)}B`;

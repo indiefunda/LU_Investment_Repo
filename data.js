@@ -1,6 +1,6 @@
 /* ==========================================================================
    LUFAX HOLDING LTD (NYSE: LU / HKEX: 6623) — Research Dataset
-   - Updated: December 30, 2026 | Reference Price: $7.22/ADS (Dec 28 close)
+   - Updated: December 31, 2026 | Reference Price: $7.22/ADS (Dec 30 close; unchanged from Dec 28 peer table)
    - Spot FX: 6.67 CNY/USD (Dec 30, 2026) | ADS Ratio: 1 ADS = 20 ordinary shares
    - Shares: 1,733.388M ordinary (86.6694M ADSs, Dec 22, 2026 EGM 6-K)
    - Internal financial anchors are stored in RMB for exact filing tie-out;
@@ -10,7 +10,7 @@
 window.LU_DATA = {
   meta: {
     valuationDate: "2026-12-30",
-    marketPriceDate: "2026-12-28",
+    marketPriceDate: "2026-12-30",
     priceUsd: 7.22,
     fxUsdCny: 6.67,
     fxCnyUsd: 1 / 6.67,
@@ -109,11 +109,11 @@ window.LU_DATA = {
     { label: "Q3 26 Reported\nOwners' Equity", usdB: 11.62, usdAds: 134.11, color: "#1D4ED8" },
     { label: "YE26E Book\n(Post-Q4 Reset)", usdB: 9.19, usdAds: 106.09, color: "#2563EB" },
     { label: "YE26E Std. TBV\n(ex-Intangibles)", usdB: 9.11, usdAds: 105.12, color: "#0284C7" },
-    { label: "Base Start\n(-PD FVTPL -Half DTA)", usdB: 8.44, usdAds: 97.34, color: "#0891B2" },
+    { label: "Base Start\n(-PD FVTPL -Half DTA)", usdB: 8.43, usdAds: 97.25, color: "#0891B2" },
     { label: "Hard TBV\n(Zero DTA)", usdB: 8.27, usdAds: 95.43, color: "#D97706" },
     { label: "Pre-Tax Stress\n(-10% SBO & Sev.)", usdB: 6.73, usdAds: 77.64, color: "#EA580C" },
     { label: "Severe Stress TBV\n(-10% Tax Overlay)", usdB: 6.06, usdAds: 69.88, color: "#B91C1C" },
-    { label: "Stock Price\n(Dec 28 Close)", usdB: 0.63, usdAds: 7.22, color: "#047857" }
+    { label: "Stock Price\n(Dec 30 Close)", usdB: 0.63, usdAds: 7.22, color: "#047857" }
   ],
 
   ifrsCoverage: {
@@ -208,7 +208,7 @@ window.LU_DATA = {
       sboCm3Start: 1.35,
       sboCm3: 1.60,
       sboLoss: 16.0,
-      tbvHaircutB: 12.5,
+      tbvHaircutB: 7.341,
       payout: 0,
       exitPtbv: 0.15,
       downsideProb: 25,
@@ -220,7 +220,7 @@ window.LU_DATA = {
       sboLosses: [0.145, 0.150, 0.155, 0.158, 0.160],
       pacfRoas: [0.010, 0.010, 0.010, 0.010, 0.010],
       corpDrags: [-409.4, -350.0, -250.0, -200.0, -150.0],
-      note: "Distressed Lowball (25% wt): $1.87B extra mark, $210M severance, SBO C-M3 1.35%→1.60% (14.5%→16.0% loss), flat PACF at 1.0% RoAL, $0 dividends, 0.15x exit."
+      note: "Distressed Lowball (25% wt): $1.10B asset mark (100% L3 FVTPL + 100% rem. DTA), $210M severance, SBO C-M3 1.35%→1.60% (14.5%→16.0% loss), flat PACF at 1.0% RoAL, $0 dividends, 0.15x exit."
     },
     bear: {
       label: "Bear Case",
@@ -230,7 +230,7 @@ window.LU_DATA = {
       sboCm3Start: 1.20,
       sboCm3: 1.05,
       sboLoss: 8.5,
-      tbvHaircutB: 9.1,
+      tbvHaircutB: 5.603,
       payout: 20,
       exitPtbv: 0.20,
       downsideProb: 25,
@@ -242,7 +242,7 @@ window.LU_DATA = {
       sboLosses: [0.115, 0.105, 0.095, 0.090, 0.085],
       pacfRoas: [0.0125, 0.0145, 0.0160, 0.0160, 0.0160],
       corpDrags: [-409.4, -350.0, -250.0, -200.0, -150.0],
-      note: "Bear Case (25% wt): $1.36B extra mark, $165M severance, SBO C-M3 1.20%→1.05% (11.5%→8.5% loss), 10% PACF growth at 1.6% RoAL, 0.20x exit."
+      note: "Bear Case (25% wt): $840M asset mark (100% past-due FVTPL + 100% rem. DTA = Hard TBV), $165M severance, SBO C-M3 1.20%→1.05% (11.5%→8.5% loss), 10% PACF growth at 1.6% RoAL, 0.20x exit."
     },
     base: {
       label: "Base Case",
@@ -252,7 +252,7 @@ window.LU_DATA = {
       sboCm3Start: 1.10,
       sboCm3: 0.80,
       sboLoss: 6.5,
-      tbvHaircutB: 4.5,
+      tbvHaircutB: 4.550,
       payout: 35,
       exitPtbv: 0.35,
       downsideProb: 25,
@@ -264,7 +264,7 @@ window.LU_DATA = {
       sboLosses: [0.095, 0.085, 0.075, 0.068, 0.065],
       pacfRoas: [0.0155, 0.0180, 0.0200, 0.0200, 0.0200],
       corpDrags: [-240.0, -210.0, -130.0, -80.0, -40.0],
-      note: "Base Case (35% wt): $675M extra mark, $105M severance, SBO C-M3 1.10%→0.80% (9.5%→6.5% loss), 16% PACF growth at 2.0% RoAL (1.3% NPL), 0.35x exit."
+      note: "Base Case (35% wt): $682M asset mark (100% past-due FVTPL + 50% rem. DTA), $105M severance, SBO C-M3 1.10%→0.80% (9.5%→6.5% loss), 16% PACF growth at 2.0% RoAL (1.3% NPL), 0.35x exit."
     },
     bull: {
       label: "Bull Case",
@@ -274,7 +274,7 @@ window.LU_DATA = {
       sboCm3Start: 0.92,
       sboCm3: 0.68,
       sboLoss: 5.5,
-      tbvHaircutB: 3.5,
+      tbvHaircutB: 3.498,
       payout: 45,
       exitPtbv: 0.50,
       downsideProb: 25,
@@ -286,7 +286,7 @@ window.LU_DATA = {
       sboLosses: [0.075, 0.070, 0.060, 0.055, 0.055],
       pacfRoas: [0.0190, 0.0220, 0.0245, 0.0245, 0.0245],
       corpDrags: [-200.0, -160.0, -90.0, -50.0, -20.0],
-      note: "Bull Case (15% wt): $525M extra mark, $82M severance, SBO C-M3 0.92%→0.68% (7.5%→5.5% loss), 19% PACF growth at 2.45% RoAL (1.1% NPL), 0.50x exit."
+      note: "Bull Case (15% wt): $524M asset mark (100% past-due FVTPL, 0% DTA cut), $82M severance, SBO C-M3 0.92%→0.68% (7.5%→5.5% loss), 19% PACF growth at 2.45% RoAL (1.1% NPL), 0.50x exit."
     }
   },
 
