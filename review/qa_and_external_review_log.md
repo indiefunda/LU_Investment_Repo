@@ -234,3 +234,12 @@ Added a three-tab section `#triangulation` with **Normalized Credit-Cycle**, **N
   - Combined ordinary and interbank deposits Lufax places with Ping An Bank: **$5.48B → $5.19B**; cash-management limit, not PACF funding.
 - **Testing:** Regression guards now assert the new paragraph’s fee direction, 2026 comparisons and entity roles, and assert that the removed takeaway, separate cap-details line and old ADS/HQ parenthetical are absent.
 - **Scope:** copy-only; no model inputs or outputs changed.
+
+---
+
+## 16. Consolidated residual DTA correction (`data.js?v=8.9`, Dec 31, 2026)
+
+- **Issue fixed:** Q3 2026 consolidated DTA (`RMB 7.605B`) minus the Dec 29 Q4 guided write-down (`RMB 5.0B–6.0B`, midpoint `RMB 5.5B` / `$825M`) leaves **`RMB 2.105B` (`$316M`) of consolidated residual DTA** with no disclosed SBO vs. PACF split. Earlier presets layered extra 50% (Base) and 100% (Bear/Downside) DTA haircuts on top of Q4's midpoint — exceeding the top end of the guided range (`RMB 6.0B`) by `RMB 552M` to `RMB 1.605B` and effectively wiping out residual DTA that may belong to profitable entities such as PACF.
+- **Change:** Removed extra Day-1 DTA haircuts from all four weighted scenarios (`downside: 5.236B RMB / $785M` = 100% L3 FVTPL; `bear/base/bull: 3.498B RMB / $524M` = 100% past-due FVTPL). All four scenarios retain the `$316M` consolidated residual DTA; full 100% DTA elimination (`-$316M`) stays in the separate unweighted Zero-DTA stress test (`#triangulation` and Hard TBV ladder).
+- **Result (`$7.22` Dec 30 close, `6.67 FX`):** Distressed **`$10.64`** (`+8.1%`, `1.47x`), Bear **`$19.55`** (`+23.5%`, `2.85x`, `+$1.02` divs), Base **`$37.91`** (`+45.7%`, `6.01x`, `+$5.47` divs, `2027E -$227M`, `2031E +$494M`, `TBV $108.32`), Bull **`$57.58`** (unchanged); 4-State Weighted **`+37.4%`** CF IRR / **`+33.2%`** scenario-avg / **`4.60x`** MOIC (`$46,019`). Same-Gordon sensitivity: Base **`$35.55`** → `+60 bps` **`$27.72`** (`−$7.83 / -22.0%`) → Plus Zero DTA (`-$316M` residual) **`$27.67`** (`−$0.05 / -0.2%`).
+

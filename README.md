@@ -17,13 +17,13 @@ Concise equity research site and downloadable dossier examining **Lufax Holding 
 
 | Scenario | Weight | 2031 Price | Cum. Divs | MOIC | 5-Yr IRR |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| Distressed Lowball | 25% | **$10.06** | $0.00 | 1.39x | +6.9% |
-| Bear Case | 25% | **$18.80** | +$0.97 | 2.74x | +22.5% |
-| **Base Case** | **35%** | **$37.25** | **+$5.43** | **5.91x** | **+45.2%** |
+| Distressed Lowball | 25% | **$10.64** | $0.00 | 1.47x | +8.1% |
+| Bear Case | 25% | **$19.55** | +$1.02 | 2.85x | +23.5% |
+| **Base Case** | **35%** | **$37.91** | **+$5.47** | **6.01x** | **+45.7%** |
 | Bull Case | 15% | **$57.58** | +$10.68 | 9.45x | +62.0% |
-| **Expected (Weighted)** | **100%** | — | — | **4.52x** | **+36.9%** |
+| **Expected (Weighted)** | **100%** | — | — | **4.60x** | **+37.4%** |
 
-*Scenario weights (25% / 25% / 35% / 15%) are analyst judgments, not empirical probabilities. The weighted 5-year IRR is the internal rate of return of probability-weighted cash flows; the probability-weighted average of scenario IRRs is +32.4%.*
+*Scenario weights (25% / 25% / 35% / 15%) are analyst judgments, not empirical probabilities. The weighted 5-year IRR is the internal rate of return of probability-weighted cash flows; the probability-weighted average of scenario IRRs is +33.2%.*
 
 Full dossier: [`lufax-lu-2031-complete-dossier.md`](./lufax-lu-2031-complete-dossier.md).
 
