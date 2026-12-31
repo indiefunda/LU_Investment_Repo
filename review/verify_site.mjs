@@ -51,7 +51,7 @@ function approx(actual, expected, tol, label) {
 
 // 1. Core Share Count, Dec 30 Price ($7.22), Dec 30 Spot FX (6.67) & YE26E Bridge
 const m = LU.meta;
-assert.equal(m.valuationDate, "2026-12-30", "Valuation date must be 2026-12-30");
+assert.equal(m.valuationDate, "2026-12-31", "Valuation date must be 2026-12-31");
 assert.equal(m.marketPriceDate, "2026-12-30", "Market price date must be 2026-12-30");
 assert.equal(m.priceUsd, 7.22, "Market price must be $7.22/ADS");
 assert.equal(m.fxUsdCny, 6.67, "Spot FX must be 6.67 CNY/USD");
@@ -197,8 +197,14 @@ assert.ok(html.includes("ROTCE / CAR") && appCode.includes("% ROTCE") && dossier
 assert.ok(html.includes("Removes Rem. $158M DTA") && dossier.includes("Removes Rem. $158M DTA"), "Zero-DTA sensitivity must describe the exact $158M incremental balance removed");
 assert.ok(!html.includes("after-tax operating loss") && !dossier.includes("after-tax operating loss"), "The Dec 29 filing does not call the operating loss after-tax");
 assert.ok(dossier.includes("consolidated Group figure and is not split"), "Dossier must disclose consolidated/unsplit Q4 operating loss");
-assert.ok(html.includes("resolutions 1–3 cover 2027–2028 renewals and resolution 4 covers the 2027 Account Management Framework Agreement only"), "EGM disclosure must distinguish the 2027-only resolution 4");
+assert.ok(html.includes("$1.50B") && html.includes("$5.19B") && html.includes("$70M") && html.includes("2027-only") && html.includes("-66%"), "HTML Dec 22 EGM summary must cover substantive liquidity, deposit, and cap terms");
+assert.ok(dossier.includes("$1.50B") && dossier.includes("$5.19B") && dossier.includes("$70M") && dossier.includes("2027-only") && dossier.includes("-66%"), "Dossier Dec 22 EGM summary must cover substantive liquidity, deposit, and cap terms");
+assert.ok(!html.includes("94.81%") && !dossier.includes("94.81%"), "Stale EGM vote-percentage filler must be removed from HTML and dossier");
 assert.ok(!html.includes("all four 2027–2028 Pin An") && !html.includes("all four 2027–2028 Ping An"), "All four resolutions cannot be described as 2027–2028 renewals");
+assert.ok(html.includes("latest detailed disclosure: Jun 30, 2026") && dossier.includes("latest detailed disclosure: Jun 30, 2026"), "Past-due FVTPL / Level 3 must state latest detailed Jun 30, 2026 disclosure date");
+assert.ok(html.includes("Modeled Cost Structure &amp; Breakeven") && dossier.includes("Modeled Cost Structure & Breakeven"), "OpEx/breakeven headings must read as modeled analyst estimates");
+assert.ok(html.includes("16% PACF CAGR, 2.00% mature RoAL, 0.35x exit P/TBV") && dossier.includes("16% PACF CAGR, 2.00% mature RoAL, 0.35x exit P/TBV"), "Part 06 must highlight testable Base Case analyst assumptions");
+assert.ok(html.includes("December 31, 2026") && !html.includes("By Achilles &bull; December 30, 2026"), "HTML header/footer publication date must be December 31, 2026");
 assert.ok(html.includes("$84M</strong> of combined goodwill and intangibles") && dossier.includes("combined goodwill and intangibles"), "Residual $84M must be labelled combined goodwill and intangibles");
 assert.ok(html.includes("preliminary, unaudited and subject to adjustment") && dossier.includes("preliminary, unaudited and subject to adjustment"), "Midpoint-derived residual balances must be labelled preliminary estimates");
 assert.ok(!html.includes("dividends resume") && !dossier.includes("dividends resume") && !dataCode.includes("dividends from 2029E"), "Dividend narrative must reflect the 2028 cash-gated dividend");
@@ -292,7 +298,7 @@ assert.ok(gitattributes.includes("eol=lf"), ".gitattributes must enforce LF");
 assert.ok(html.includes('integrity="sha384-JUh163oCRItcbPme8pYnROHQMC6fNKTBWtRG3I3I0erJkzNgL7uxKlNwcrcFKeqF"'), "Chart.js SRI required");
 assert.ok(html.includes("0cff25d78a764c1798922cf1e3013d28"), "Dedicated Lufax Cloudflare token required");
 assert.ok(!html.includes("e15e107ba81c4c93921c1ec0ed02f362"), "Yuanbao token must not be reused");
-assert.ok(html.includes("styles.css?v=8.5") && html.includes("data.js?v=8.7") && html.includes("app.js?v=8.7"), "Changed data/app scripts must be cache-busted to ?v=8.7");
+assert.ok(html.includes("styles.css?v=8.5") && html.includes("data.js?v=8.8") && html.includes("app.js?v=8.7"), "Changed data script must be cache-busted to ?v=8.8");
 assert.ok(css.includes("margin-block: 1.5rem;") && css.includes(".wide-wrap.three-col"), "styles.css must preserve horizontal auto-centering on multi-column .wide-wrap grids");
 assert.ok(html.includes('id="slHaircut"') && html.includes('max="3.00"'), "Haircut slider must be in USD Billions ($0-$3B)");
 for (const sel of [
@@ -408,7 +414,7 @@ for (const [name, text] of [["index.html", html], ["dossier.md", dossier]]) {
   for (const needle of [
     "6.67 CNY/USD", "$7.22", "$105.12", "$106.09", "$69.88", "$854M",
     "$37.25", "$18.80", "$57.58", "$10.06", "+45.2%", "+36.9%", "4.52x",
-    "$35.53", "$27.69", "$27.67", "$1,838", "$776", "16.4%", "9.5%", "$105", "$44M", "94.81%",
+    "$35.53", "$27.69", "$27.67", "$1,838", "$776", "16.4%", "9.5%", "$105", "$44M", "$5.19B",
     "4–5 month payback", "$485M/qtr",
     "0.092x", "0.096x", "0.176x", "0.219x", "0.274x", "JFIN", "1.10%"
   ]) {
@@ -420,6 +426,7 @@ const jsonMatch = html.match(/<!-- valuation-summary-json (\{.*?\}) -->/);
 assert.ok(jsonMatch, "valuation-summary-json comment required");
 const sj = JSON.parse(jsonMatch[1]);
 assert.equal(sj.fx_usd_cny, 6.67);
+assert.equal(sj.valuation_date, "2026-12-31");
 assert.equal(sj.market_price_date, "2026-12-30");
 assert.equal(sj.base_price_usd, 37.25);
 assert.equal(sj.bear_price_usd, 18.80);

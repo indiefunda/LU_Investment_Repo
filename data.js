@@ -9,7 +9,7 @@
 
 window.LU_DATA = {
   meta: {
-    valuationDate: "2026-12-30",
+    valuationDate: "2026-12-31",
     marketPriceDate: "2026-12-30",
     priceUsd: 7.22,
     fxUsdCny: 6.67,
