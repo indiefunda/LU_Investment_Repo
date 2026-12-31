@@ -200,6 +200,13 @@ assert.ok(dossier.includes("consolidated Group figure and is not split"), "Dossi
 assert.ok(html.includes("$1.50B") && html.includes("$5.19B") && html.includes("$70M") && html.includes("2027-only") && html.includes("-66%"), "HTML Dec 22 EGM summary must cover substantive liquidity, deposit, and cap terms");
 assert.ok(dossier.includes("$1.50B") && dossier.includes("$5.19B") && dossier.includes("$70M") && dossier.includes("2027-only") && dossier.includes("-66%"), "Dossier Dec 22 EGM summary must cover substantive liquidity, deposit, and cap terms");
 assert.ok(!html.includes("94.81%") && !dossier.includes("94.81%"), "Stale EGM vote-percentage filler must be removed from HTML and dossier");
+for (const [name, text] of [["index.html", html], ["dossier.md", dossier]]) {
+  assert.ok(text.includes("Ping An relationship renewed") && text.includes("ceilings, not new money"), `${name} must state plainly that the EGM caps are ceilings, not new money`);
+  assert.ok(text.includes("$5.19B</strong> cap on deposits at Ping An Bank is a cash-management limit, not funding for PACF") || text.includes("$5.19B** cap on deposits at Ping An Bank is a cash-management limit, not funding for PACF"), `${name} must distinguish the Ping An Bank deposit cap from PACF funding`);
+  assert.ok(!text.includes("86.67M ADSs confirmed") && !text.includes("relocating HQ to Zhangjiang"), `${name} must not carry the removed ADS-confirmation/HQ parenthetical`);
+  assert.ok(text.includes("Cap details (2027 / 2028):") && text.includes("not evidence of stronger demand") && text.includes("They add no new cash to Lufax"), `${name} must separate the plain-English takeaway from the optional cap details`);
+  assert.ok(text.includes("General Services fee cap paid by PACF to Lufax") && !text.includes("wealth-management exposure"), `${name} must state the fee direction and treat the wealth-management cut as a cap, not actual exposure`);
+}
 assert.ok(!html.includes("all four 2027–2028 Pin An") && !html.includes("all four 2027–2028 Ping An"), "All four resolutions cannot be described as 2027–2028 renewals");
 assert.ok(html.includes("latest detailed disclosure: Jun 30, 2026") && dossier.includes("latest detailed disclosure: Jun 30, 2026"), "Past-due FVTPL / Level 3 must state latest detailed Jun 30, 2026 disclosure date");
 assert.ok(html.includes("Modeled Cost Structure &amp; Breakeven") && dossier.includes("Modeled Cost Structure & Breakeven"), "OpEx/breakeven headings must read as modeled analyst estimates");
