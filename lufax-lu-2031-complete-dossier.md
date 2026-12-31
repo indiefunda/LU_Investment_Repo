@@ -18,7 +18,7 @@ Lufax is exiting unprofitable small-business (SBO) regions and reallocating capi
 | **PACF Stake (70% Equity)** | **$854M** | **1.36x** entire market cap (17.8% FY25 ROE, 1.3% NPL) |
 | **SBO ECL Reserve (YE26E)** | **$1.84B** | Est. 13.5% of YE26E SBO ($13.61B) |
 | **Base 2031 Target (35%)** | **$37.28 (+$5.43 divs)** | **+45.2% IRR** / **5.92x MOIC** at 0.35x TBV (6.6x P/E) |
-| **4-State Expected Return (25/25/35/15)** | **+36.3% IRR / 4.43x MOIC** | $44,290 per $10k invested (+31.2% weighted scenario avg) |
+| **4-State Expected Return (25/25/35/15)** | **+36.3% IRR / 4.43x MOIC** | $44,253 per $10k invested (+31.2% weighted scenario avg) |
 | **+60 bps Credit / Zero-DTA Stress** | **$27.70 / $27.67** | 14% Cost of Equity / 1% Growth |
 
 ---
@@ -27,8 +27,8 @@ Lufax is exiting unprofitable small-business (SBO) regions and reallocating capi
 
 Headline consolidated losses obscure the split between Lufax's shrinking legacy small-business lender (**SBO / Ping An Rongyi**) and its growing, profitable, licensed consumer finance arm (**PACF**), which already supplies 68% of new originations.
 
-- **Dec 22, 2026 EGM:** Independent shareholders approved all four 2027–2028 Ping An connected-transaction renewals at **94.81% For** (0.60% of total shares Against) and confirmed 1.733B ordinary shares (86.67M ADSs).
-- **Dec 29, 2026 Profit Warning & Pivot (6-K):** Lufax guided a **$2.42B Q4 net loss** midpoint: **$1.42B** non-cash goodwill/intangible impairment, **$825M** non-cash DTA write-down, and **$172M** after-tax operating loss from elevated credit provisions, collection friction, and convertible-note extension costs. The Board approved exiting unprofitable SBO regions, cutting overhead, and reallocating capital to PACF.
+- **Dec 22, 2026 EGM:** Independent shareholders approved all four Ping An connected-transaction resolutions at **94.81% of votes cast For (5.19% Against)**. Resolutions 1–3 cover 2027–2028 renewals; resolution 4 covers the 2027 Account Management Framework Agreement only. Eligible independent holders voted 35.1% of shares; Against was 0.60% of all shares. The EGM reported 1.733B ordinary shares outstanding (86.67M ADS-equivalent).
+- **Dec 29, 2026 Profit Warning & Pivot (6-K):** Lufax guided a **$2.42B Q4 net loss** midpoint: **$1.42B** non-cash goodwill/intangible impairment, **$825M** non-cash DTA write-down, and a **$172M** reported operating loss, primarily from higher credit impairment losses. The operating loss is a consolidated Group figure and is not split between SBO and PACF; the filing does not call it after-tax. The Board approved substantially scaling down and, where appropriate, exiting SBO regions/customer segments, cutting overhead, and reallocating capital to PACF.
 
 ### Consolidated P&L & Loan Balances ($M USD; Balances $B)
 
@@ -56,11 +56,11 @@ Headline consolidated losses obscure the split between Lufax's shrinking legacy 
 | Net Profit | $153M | **$180M** | $121M (9M proxy) |
 | ROE / RoAL | 18.1% / 2.33% | **17.8% / 2.18%** | ~14.0% / ~1.66% |
 | Loans / Originations | $7.51B / $14.32B | **$8.94B / $17.95B** | **$10.57B (+20% YoY) / $5.95B Q3 (+25%)** |
-| NPL / CAR | 1.2% | **1.2%** | **1.3% NPL / 14.1% CAR** |
+| NPL / CAR | 1.2% | **1.2%** | **1.3% NPL (Q3) / 14.1% CAR (Jun 26)** |
 
 Q3 minority interest dipped to $6M as PACF's APR moved to 16.4% alongside industry-wide collection friction (Q3 2025 NCI also dipped). Mature PACF RoAL is anchored at **2.00%**.
 
-**Governance & Workforce:** Six directors — five independent (83%), chaired by Dicky Peter Yip, with zero current Ping An employees. CEO Xiang Ji (ex-McKinsey), CFO Jia Liu, and CRO Jianbo Cheng (ex-Ant/JD/FICO) lead **29,136 full-time staff** at Jun 30, 2026 (down 25% from 38,725 at YE23; includes 20,829 sales and 4,056 collection staff).
+**Governance & Workforce:** Six directors — five independent (83%), chaired by Dicky Peter Yip, with no current Ping An employees; three INEDs retain historical or affiliate ties to Ping An. CEO Xiang Ji (ex-McKinsey), CFO Jia Liu, and CRO Jianbo Cheng (ex-Ant/JD/FICO) lead **29,136 full-time staff** at Jun 30, 2026 (down 25% from 38,725 at YE23; includes 20,829 sales and 4,056 collection staff).
 
 ---
 
@@ -68,7 +68,7 @@ Q3 minority interest dipped to $6M as PACF's APR moved to 16.4% alongside indust
 
 1. **Trapped Capital Cage:** Ping An Rongyi Guarantee holds **$4.42B** net assets (3.2x leverage vs. 15x SME cap), yet its liquid-asset ratio sits at **72.5% vs. a 70.0% statutory floor**, blocking quick cash sweeps. Microloan locks **$1.50B**; PACF holds **$854M**. Offshore bank cash was **$219M** at Jun 26.
 2. **Non-Offsettable PRC Cash Taxes:** Subsidiaries cannot consolidate tax returns, and tax-deductible loan provisions are capped at **1%** of loans. Profitable units paid **$156M** in H1 2026 cash taxes despite consolidated losses, keeping operating cash flow negative (**-$86M**).
-3. **Dec 29 Write-Down Reset:** December's non-cash reset cleared **$1.42B** of goodwill/intangibles (zero TBV impact) and **$825M** of DTA, leaving **$84M** intangibles and **$316M** DTA. Under IAS 12, reducing DTA reflects a smaller future SBO earnings base to utilize legacy tax shields rather than a cash outflow.
+3. **Dec 29 Write-Down Reset:** At the guidance midpoints, December's non-cash reset wrote down **$1.42B** of goodwill/intangibles (zero Standard TBV impact) and **$825M** of DTA, leaving an estimated **$84M** of combined goodwill and intangibles and **$316M** DTA. The profit warning is preliminary, unaudited and subject to adjustment. Under IAS 12, reducing DTA reflects a smaller future SBO earnings base to utilize legacy tax shields rather than a cash outflow.
 4. **Illiquid Level 3 Investments:** Alongside $3.19B cash and $2.38B restricted cash, Lufax holds **$6.28B** investments, including **$785M** Level 3 FVTPL (**$524M** carrying value on **$1.17B** past-due trusts/debt) and **$570M** pledged for repo borrowings.
 5. **Audit Crisis & Adverse ICFR:** In Jan 2025, PwC advised its FY22–23 opinions could no longer be relied upon over undisclosed trust and loan deals. HKEX halted trading 20 months (resumed Sep 2026), and EY issued an **adverse ICFR opinion** at YE25.
 6. **Ping An Control & SFC Rule 2.10:** Ping An owns **66.85%**; employee vehicle Tun Kung holds **6.87%**. Under **SFC Takeovers Code Rule 2.10**, blocking a privatization scheme requires **2.63% ($16.5M)** if the SFC Executive rules Tun Kung in concert, or **3.315% ($20.7M)** if not. Rule 2.10 does not block NYSE delisting, board changes, or zero dividends.
@@ -100,7 +100,7 @@ Q3 minority interest dipped to $6M as PACF's APR moved to 16.4% alongside indust
 | Q3 26 (Ann.) | $14.87B | $997 | 6.7% | $275 | in S&M | 29,136 staff (-4,027 cut in H1 26) |
 | **2027E Base** | $11.23B | $730 | 6.5% | $324 | **$105** | Sticky exit-year lag + Q1–H1 regional layoffs |
 | **2028E Base** | $7.53B | $339 | 4.5% | $379 | $0 | Full-year savings land; GAAP profit returns |
-| **2029E Base** | $5.58B | $212 | 3.8% | $441 | $0 | Core SBO profitable; dividends resume |
+| **2029E Base** | $5.58B | $212 | 3.8% | $441 | $0 | Core SBO profitable; payout normalizes after the 2028 cash gate |
 | **2031E Base** | **$4.45B** | **$156** | **3.5%** | **$586** | **$0** | **-$574M/yr lower SBO OpEx vs. 2027E** |
 
 **Cost Structure & Breakeven:** Payroll (**$970M** in FY25, vs. **$44M** total rent across 404 offices) drives over 90% of cost savings. Headcount fell by 4,027 in H1 2026 (-39.7% wages YoY), while Q2 Core OpEx already touched **$296M/qtr** (vs. $339M Q3). Exiting unprofitable SBO regions (~10k–12k staff; est. **$105M** severance, **4–5 month payback**) lowers clean OpEx toward **~$255M/qtr** by H2 2027. Against ~$820M/qtr revenue (~$565M PPOP), operating breakeven is reached once quarterly credit impairments drop below **~$485M/qtr** (vs. $676M Q3).
@@ -109,7 +109,7 @@ Q3 minority interest dipped to $6M as PACF's APR moved to 16.4% alongside indust
 
 Under IFRS 9: **`P&L Credit Impairment = Net Cash Charge-Offs + Ending ECL − Opening ECL`**.
 
-Total reserves reached **$2.56B** at Jun 30, 2026 (**47%** already against Stage 2/3, Stage 1 at **5.2%–6.7%**), and Sep 30 guarantee reserves stood at **$746M** (-2.3% QoQ) — supporting an estimated **$1.84B (13.5%)** YE26E SBO reserve on a $13.61B book. As SBO shrinks **35%** in 2027E, existing reserves absorb **$776M** mechanically at **12.0%** ending coverage — matching H1 2026 off-BS guarantee behavior, where P&L impairment ran **181 bps below** cash payouts.
+Total reserves reached **$2.56B** at Jun 30, 2026 (**47%** already against Stage 2/3, Stage 1 at **5.2%–6.7%**), and Sep 30 guarantee reserves stood at **$746M** (-2.3% QoQ) — supporting an estimated **$1.84B (13.5%)** YE26E SBO reserve on a $13.61B book. As SBO shrinks **35%** in 2027E, existing reserves absorb **$776M** mechanically at **12.0%** ending coverage. The resulting 690 bps gap between the 9.5% P&L charge and 16.4% implied net charge-offs is directionally similar to, but larger than, H1 2026 off-BS guarantee behavior, where P&L impairment ran **181 bps below** cash payouts.
 
 #### Base Case IFRS 9 SBO Reserve Roll-Forward ($M USD; Est. Opening $13.61B @ 13.5%)
 
@@ -186,7 +186,7 @@ China's regulators dramatically tightened rules on unlicensed loan facilitators 
 | **= Net Take Rate (RoAL)** | **+1.88%** | **+2.00%** | **+1.42%** | **+1.68%** |
 | All-In Owner Net Take Rate | +1.88% | **+1.60%** | +1.42% | +1.68% |
 
-*Notes:* QFIN's 15.80% APR reflects 4x LPR (12%) on its 35% net on-BS book; FINV remains >90% off-BS near 18.5%. PACF's 1.60% owner take rate = 70% share of 2.00% plus 20 bps servicing margin. Standalone PACF OpEx (2.70%) and debt cost (2.4%; 2.05% of avg loans after equity funding) are estimates anchored to Lufax's 1.89% FY25 financial-institutions interest-to-loan ratio.
+*Notes:* QFIN's 15.80% APR reflects 4x LPR (12%) on its 35% net on-BS book; FINV remains >90% off-BS near 18.5%. QFIN and FINV columns are illustrative forward normalizations, not company guidance. PACF's 1.60% owner take rate = 70% share of 2.00% plus 20 bps servicing margin. Standalone PACF OpEx (2.70%) and debt cost (2.4%; 2.05% of avg loans after equity funding) are estimates anchored to Lufax's 1.89% FY25 financial-institutions interest-to-loan ratio.
 
 ---
 
@@ -202,7 +202,7 @@ China's regulators dramatically tightened rules on unlicensed loan facilitators 
 | **Bull Case** | 15% | $525M mark, $82M sev., SBO loss 7.5%→5.5%, 19% PACF CAGR | $115.15 | 0.50x | **$57.58** | +$10.68 | 9.45x | **+62.0%** |
 | **Expected (Weighted)** | **100%** | **25% / 25% / 35% / 15% weights** | — | — | — | — | **4.43x** | **+36.3%*** |
 
-*\*Weighted cash-flow IRR is +36.3% (scenario-average IRR: +31.2%); expected MOIC of 4.43x equals $44,290 per $10k invested.*
+*\*Weighted cash-flow IRR is +36.3% (scenario-average IRR: +31.2%); expected MOIC of 4.43x equals $44,253 per $10k invested. Scenario weights are analyst judgments, not empirical probabilities.*
 
 ### Scenario Credit & Delinquency Assumptions (Q3 2026 Actual SBO C-M3: 1.20%)
 
@@ -217,7 +217,7 @@ China's regulators dramatically tightened rules on unlicensed loan facilitators 
 
 ### Base Case Annual Path (USD Millions; Balances $B)
 
-| Year | PACF ($B) | SBO ($B) | PACF Mix | PACF NI | SBO NI | Owner NI | TBV / ADS | ROE / CAR | Net Div |
+| Year | PACF ($B) | SBO ($B) | PACF Mix | PACF NI | SBO NI | Owner NI | TBV / ADS | ROTCE / CAR | Net Div |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 2027E | $12.9B | $8.8B | 59% | +$154 | ($352) | **($229)** | $94.70 | -2.8% / 12.9% | $0.00 |
 | 2028E | $15.1B | $6.2B | 71% | +$205 | +$28 | **+$262** | $96.74 | 3.1% / 12.9% | +$0.84* |
@@ -225,7 +225,7 @@ China's regulators dramatically tightened rules on unlicensed loan facilitators 
 | 2030E | $20.2B | $4.5B | 82% | +$302 | +$78 | **+$435** | $102.83 | 4.9% / 13.0% | +$1.53 |
 | **2031E** | **$23.2B** | **$4.5B** | **84%** | **+$347** | **+$84** | **+$493** | **$106.52** | **5.3% / 13.0%** | **+$1.74** |
 
-*\*Ordinary 10% PRC dividend WHT and $0.05/ADS annual ADR fee deducted; dividends capped at recurring cash flow (2028E capped at $0.84; 2029–31 coverage 1.36x–1.50x). Includes ~$55M–$62M/yr treasury interest less corporate/PAOB drag (-$87M in 2027E incl. $50.8M CPN WHT, easing to -$6M by 2031E).*
+*\*Ordinary 10% PRC dividend WHT and $0.05/ADS annual ADR fee deducted; dividends capped at recurring cash flow (2028E capped at $0.84; 2029–31 coverage 1.36x–1.50x). Includes ~$56M–$68M/yr treasury interest less corporate/PAOB drag (-$87M in 2027E incl. $50.8M CPN WHT, easing to -$6M by 2031E).*
 
 ### Exit Multiple Matrix (2031 Price & IRR @ $7.22 Entry)
 
@@ -237,13 +237,15 @@ China's regulators dramatically tightened rules on unlicensed loan facilitators 
 
 ### Credit & Zero-DTA Sensitivity Check (14% CoE / 1% Growth)
 
-| Sensitivity Case | 2031 Value | vs. Base | IRR | 2031 NI | ROTCE | End TBV |
+| Sensitivity Case | 2031 Value | vs. stated Base | IRR | 2031 NI | ROTCE | End TBV |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Base Case *(Reference)* | **$37.28** | — | +45.2% | $493M | 5.3% | $106.52 |
-| **+60 bps Credit Stress** *(SBO 7.10% / PACF 6.83%)* | **$27.70** | −$9.58 (-25.7%) | +36.2% | $401M | 4.5% | $102.91 |
-| **Plus Zero DTA** *(Wipes Final $316M DTA)* | **$27.67** | −$0.03 (-0.1%) | +36.1% | $399M | 4.6% | $100.93 |
+| **+60 bps Credit Stress** *(SBO 7.10% / PACF 6.83%)* | **$27.70** | −$9.59 (-25.7%) | +36.2% | $401M | 4.5% | $102.91 |
+| **Plus Zero DTA** *(Removes Remaining $166M DTA)* | **$27.67** | −$0.02 (-0.1%) | +36.1% | $399M | 4.6% | $100.93 |
 
-**Key Assumptions:** 6.67 CNY/USD spot FX; 86.67M basic ADSs; capital allocation 14% × 70% of PACF loans + 22% of SBO loans; 65% of remaining equity earns 1.8% post-tax treasury yield; PACF Tier-2 capital add-on flat at +1.8% of loans; PAOH $508M CPN extension fee ($29.4M) booked Q4 2026 with unchanged 0.7375% coupon.
+**Method note:** The Base reference uses the stated 0.35× exit multiple; the two stress rows use a Gordon-derived multiple. On that same Gordon method, Base would be $35.53 (≈0.33× P/TBV), so the comparable credit-stress decline is ≈22%, not 25.7% versus the stated Base. These stress cases are unweighted and do not enter the 4-state expected return.
+
+**Key Assumptions:** 6.67 CNY/USD spot FX; 86.67M basic ADSs (0.56% YE25 options/PSUs excluded); capital allocation 14% × 70% of PACF loans + 22% of SBO loans; 65% of remaining equity earns 1.8% post-tax treasury yield; PACF Tier-2 capital add-on flat at +1.8% of loans; PAOH $508M CPN extension fee ($29.4M) booked Q4 2026 with unchanged 0.7375% coupon.
 
 ---
 

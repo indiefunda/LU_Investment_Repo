@@ -98,7 +98,7 @@ approx(base.y5PacfCar, 13.0, 0.1, "Base 2031E PACF CAR");
 assert.equal(base.years[0].netDivUsd, 0, "Base 2027E dividend must be $0");
 approx(base.years[1].netDivUsd, 0.84, 0.01, "Base 2028E cash-gated dividend");
 assert.equal(base.years[1].divGated, true, "Base 2028E dividend must be cash-gated");
-assert.ok(base.years.every(y => y.pacfImpliedCar >= 12.85), "Base PACF CAR must stay >= 12.9%");
+assert.ok(base.years.every(y => y.pacfImpliedCar >= 12.86), "Base PACF CAR must stay >= 12.86%");
 
 approx(bull.tvUsd, 57.58, 0.01, "Bull TV");
 approx(bull.cumDivsUsd, 10.68, 0.01, "Bull Cum Net Divs");
@@ -174,7 +174,37 @@ approx(norm.credit.irr * 100, 36.2, 0.1, "+60 bps Credit Stress IRR");
 approx(norm.credit.niRmb / m.fxUsdCny, 401, 2, "+60 bps Credit Stress NI ($M)");
 approx(norm.book.price, 27.67, 0.02, "Zero-DTA Stress 2031 value");
 approx(norm.book.irr * 100, 36.1, 0.1, "Zero-DTA Stress IRR");
-approx(norm.diff.bookMinusCredit, -0.03, 0.01, "Zero-DTA vs Credit Stress gap");
+approx(norm.diff.bookMinusCredit, -0.02, 0.01, "Zero-DTA vs Credit Stress gap");
+
+// Post-pull audit guards: corrected labels, arithmetic and disclosure wording.
+approx(base.expIrr * 100, 38.3, 0.1, "2-state expected IRR must be 38.3%, not 38.6%");
+assert.ok(html.includes("+38.3% (4.74x)"), "Static sandbox expected IRR must match the solver");
+assert.ok(html.includes("$59,161") && !html.includes("$59,200"), "Static Base MOIC proceeds must match the solver");
+assert.ok(html.includes("$44,253 per $10,000 invested") && dossier.includes("$44,253 per $10k invested"), "Weighted expected MOIC proceeds must be $44,253");
+assert.ok(!html.includes("$44,290") && !dossier.includes("$44,290"), "Stale $44,290 expected-proceeds figure must be removed");
+assert.ok(html.includes("$9.59") && html.includes("DTA Impact: <span id=\"triDiffGap\">−$0.02</span>"), "Static sensitivity deltas must match the solver");
+assert.ok(html.includes("ROTCE / CAR") && appCode.includes("% ROTCE") && dossier.includes("ROTCE / CAR"), "NI / ending TBV must be labelled ROTCE, not ROE");
+assert.ok(html.includes("ROTCE") && html.includes("Removes Remaining $166M DTA"), "Zero-DTA sensitivity must describe the incremental balance removed");
+assert.ok(!html.includes("after-tax operating loss") && !dossier.includes("after-tax operating loss"), "The Dec 29 filing does not call the operating loss after-tax");
+assert.ok(dossier.includes("consolidated Group figure and is not split"), "Dossier must disclose consolidated/unsplit Q4 operating loss");
+assert.ok(html.includes("resolutions 1–3 cover 2027–2028 renewals and resolution 4 covers the 2027 Account Management Framework Agreement only"), "EGM disclosure must distinguish the 2027-only resolution 4");
+assert.ok(!html.includes("all four 2027–2028 Pin An") && !html.includes("all four 2027–2028 Ping An"), "All four resolutions cannot be described as 2027–2028 renewals");
+assert.ok(html.includes("$84M</strong> of combined goodwill and intangibles") && dossier.includes("combined goodwill and intangibles"), "Residual $84M must be labelled combined goodwill and intangibles");
+assert.ok(html.includes("preliminary, unaudited and subject to adjustment") && dossier.includes("preliminary, unaudited and subject to adjustment"), "Midpoint-derived residual balances must be labelled preliminary estimates");
+assert.ok(!html.includes("dividends resume") && !dossier.includes("dividends resume") && !dataCode.includes("dividends from 2029E"), "Dividend narrative must reflect the 2028 cash-gated dividend");
+assert.ok(html.includes("$56M–$68M/yr") && dossier.includes("$56M–$68M/yr") && !html.includes("$55M–$62M/yr"), "Treasury range must match current Base $56M–$68M");
+assert.ok(dataCode.includes("platforms outside the published list") && !dataCode.includes("unlisted platforms"), "Doc 9 Art. 4 must refer to platforms outside the list, not unlisted companies");
+assert.ok(dataCode.includes("Gem Alliance") && dataCode.includes("PRC operating subsidiary of Gem Alliance"), "Glossary must not say Lufax acquired Puhui directly");
+assert.ok(appCode.includes("closeEq(haircutUsdVal, ref.tbvHaircutB / fx, 0.005)"), "Haircut slider tolerance must not swallow adjacent $0.01B steps");
+assert.ok(html.includes('"basic_shares_m":86.669') && !html.includes('"diluted_shares_m"'), "Summary JSON share-count key must say basic, not diluted");
+assert.ok(html.includes("0.56% YE25 options/PSUs excluded") && dossier.includes("0.56% YE25 options/PSUs excluded"), "Basic-share dilution exclusion must remain disclosed");
+assert.ok(html.includes("comparable credit-stress decline is ≈22%, not 25.7%") && dossier.includes("comparable credit-stress decline is ≈22%, not 25.7%"), "Stress table must disclose that its Gordon-method Base reference differs from the stated 0.35x Base");
+assert.ok(html.includes("These stress cases are unweighted") && dossier.includes("These stress cases are unweighted"), "Stress cases must be labelled outside the four-state expected return");
+assert.ok(html.includes("Terminal (2031E) SBO Delinquency Flow Rate (C-M3)") && html.includes("2027E also reflects runoff reserve accounting"), "C-M3 slider must be labelled terminal and explain why 2027 loss is not the terminal map");
+const baseGordonPtbv = (base.y5Roe / 100 - 0.01) / (0.14 - 0.01);
+const baseGordon = solveScenario({ ...LU.presets.base, exitPtbv: baseGordonPtbv });
+approx(baseGordon.tvUsd, 35.53, 0.03, "Same-Gordon Base reference used in the method note");
+assert.ok(html.includes("690 bps gap") && dossier.includes("690 bps gap"), "Run-off bridge must state the modeled gap is larger than the 181 bps H1 guarantee example");
 
 // 4. Exit Multiple Matrix
 const expectedGrid = {
@@ -250,7 +280,7 @@ assert.ok(gitattributes.includes("eol=lf"), ".gitattributes must enforce LF");
 assert.ok(html.includes('integrity="sha384-JUh163oCRItcbPme8pYnROHQMC6fNKTBWtRG3I3I0erJkzNgL7uxKlNwcrcFKeqF"'), "Chart.js SRI required");
 assert.ok(html.includes("0cff25d78a764c1798922cf1e3013d28"), "Dedicated Lufax Cloudflare token required");
 assert.ok(!html.includes("e15e107ba81c4c93921c1ec0ed02f362"), "Yuanbao token must not be reused");
-assert.ok(html.includes("styles.css?v=8.5") && html.includes("data.js?v=8.5") && html.includes("app.js?v=8.5"), "Cache-busters must be ?v=8.5");
+assert.ok(html.includes("styles.css?v=8.5") && html.includes("data.js?v=8.6") && html.includes("app.js?v=8.6"), "Changed data/app scripts must be cache-busted to ?v=8.6");
 assert.ok(css.includes("margin-block: 1.5rem;") && css.includes(".wide-wrap.three-col"), "styles.css must preserve horizontal auto-centering on multi-column .wide-wrap grids");
 assert.ok(html.includes('id="slHaircut"') && html.includes('max="3.00"'), "Haircut slider must be in USD Billions ($0-$3B)");
 for (const sel of [

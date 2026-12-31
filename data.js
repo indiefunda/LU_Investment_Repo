@@ -26,8 +26,8 @@ window.LU_DATA = {
     q3GoodwillRmb: 9156.255,
     q3IntangiblesRmb: 903.738,
     q3DtaRmb: 7604.925,
-    q3PastDueFvtplRmb: 3498.0,
-    q3Lvl3FvtplRmb: 5235.559,
+    q3PastDueFvtplRmb: 3498.0, // last detailed disclosure: Jun 30 H1 2026 (not updated in Q3 6-K)
+    q3Lvl3FvtplRmb: 5235.559,  // last detailed disclosure: Jun 30 H1 2026
     q3TbvOwnersRmb: 67468.018,
 
     // Dec 29, 2026 Form 6-K Profit Warning — Q4 2026 Midpoint Bridge (RMB Millions)
@@ -321,7 +321,7 @@ window.LU_DATA = {
       impact: "mix", impactLabel: "Capital Anchor",
       rule: "Basel-Style 10.5% Minimum CAR & 50% Liquidity Ratio",
       summary: "Subjects licensed CFCs to bank-grade capital adequacy (10.5% min CAR), interbank borrowing capped at 100% of net capital, and liquidity ratio ≥50%.",
-      luDetail: "PACF held 14.1% CAR at Jun 30, 2026 (360 bps cushion) on $1.22B total equity. Retained earnings keep CAR at 12.9%–13.0% through 2031E while funding 16% growth and dividends from 2029E.",
+      luDetail: "PACF held 14.1% CAR at Jun 30, 2026 (360 bps cushion) on $1.22B total equity. Retained earnings keep CAR at about 12.9%–13.0% through 2031E while funding 16% growth; 2028E dividends are cash-gated and payout steps up in 2029E.",
       players: ["Lufax / PACF (14.1% CAR)", "Thinly Capitalized CFCs"]
     },
     {
@@ -386,7 +386,7 @@ window.LU_DATA = {
       id: "Doc 9 — Arts. 3–4", layer: "doc9", layerName: "NFRA Notice [2025] No. 9", status: "Enacted Notice (Oct 1, 2025)",
       impact: "pos", impactLabel: "Major Share Tailwind",
       rule: "Bank HQ Control (Art. 3) & Public Whitelists (Art. 4)",
-      summary: "Mandates bank headquarters manage loan-facilitation risk and publish partner whitelists; banks may not work with unlisted platforms.",
+      summary: "Mandates bank headquarters manage loan-facilitation risk and publish partner whitelists; banks may not work with platforms outside the published list.",
       luDetail: "Triggered sharp volume collapse at unlicensed peers (QFIN -41%, FINV -67%, LX -76%, XYF -87% YoY), while Lufax's 87 partner institutions held quotas steady.",
       players: ["Lufax (87 Partners)", "QFIN / FINV / LX / XYF (Squeezed)"]
     },
@@ -646,7 +646,7 @@ window.LU_DATA = {
       patterns: ["Puhui"],
       category: "Lufax Engine",
       title: "Ping An Puhui",
-      plain: "The operating subsidiary acquired by Lufax in 2016 that historically ran its small-business lending business."
+      plain: "The PRC operating subsidiary of Gem Alliance, the Cayman holding company Lufax acquired in 2016; it runs the legacy small-business lending business."
     },
 
     // --- Shares, Valuation & Returns ---

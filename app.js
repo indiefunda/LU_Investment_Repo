@@ -270,7 +270,7 @@ function solveScenario(params) {
   const corpDrags = (params.corpDrags && params.corpDrags.length === 5)
     ? params.corpDrags
     : [-240.0, -210.0, -130.0, -80.0, -40.0];
-  // Explicit 2027E cash restructuring/severance cost from Dec 29, 2026 Business Adjustment (100% owner cost, 0% tax shield)
+  // Analyst-estimated 2027E cash restructuring/severance cost related to the Dec 29 Business Adjustment (not a company-disclosed amount; 0% tax shield)
   const severanceRmb = (params.severanceRmb !== undefined && params.severanceRmb !== null)
     ? params.severanceRmb
     : 700.0;
@@ -1099,7 +1099,9 @@ function initValuationSandbox() {
     const sboLossVal = useSboLosses
       ? ref.sboLoss
       : Math.min(18.0, Math.max(3.0, (ref ? ref.sboLoss : 6.5) + deltaLossPct));
-    const useExactHaircut = ref && closeEq(haircutUsdVal, ref.tbvHaircutB / fx, 0.015);
+    // The preset is shown at 2 decimals, so allow only the resulting rounding gap.
+    // A wider tolerance makes adjacent $0.01B slider steps silently snap back to the preset.
+    const useExactHaircut = ref && closeEq(haircutUsdVal, ref.tbvHaircutB / fx, 0.005);
     const exactPresetMatch = ref && usePacfGs && usePacfRoas && useSboLosses &&
       useExactHaircut && closeEq(payoutVal, ref.payout) &&
       closeEq(multVal, ref.exitPtbv) && closeEq(downVal, ref.downsideProb);
@@ -1164,7 +1166,7 @@ function initValuationSandbox() {
     }
     const niUsdM = Math.round(res.y5NiRmb / fx);
     const niEl = document.getElementById("outNi");
-    niEl.textContent = `${niUsdM < 0 ? "-" : "+"}$${Math.abs(niUsdM).toLocaleString()}M (${res.y5Roe.toFixed(1)}% ROE)`;
+    niEl.textContent = `${niUsdM < 0 ? "-" : "+"}$${Math.abs(niUsdM).toLocaleString()}M (${res.y5Roe.toFixed(1)}% ROTCE)`;
     niEl.style.color = niUsdM >= 0 ? "#047857" : "#B91C1C";
     document.getElementById("outPe").textContent = Number.isFinite(res.impliedPe) ? `${res.impliedPe.toFixed(1)}x P/E` : "N/M (Loss)";
     document.getElementById("outCar").textContent = `${res.y5PacfCar.toFixed(1)}% (min 10.5%)`;
