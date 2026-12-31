@@ -877,7 +877,7 @@ function initCharts() {
         labels: cols.map(c => c.label.split("\n")),
         datasets: [
           {
-            label: "Analyst-Derived Q3 2026 Stress Net Take Rate (%)",
+            label: "Est. Q3 2026 Stress Net Take Rate (%)",
             data: cols.map(c => c.q3StressNetTake),
             backgroundColor: cols.map(c => c.q3StressNetTake < 0 ? "rgba(185,28,28,0.68)" : "rgba(148,163,184,0.85)"),
             borderRadius: 5,

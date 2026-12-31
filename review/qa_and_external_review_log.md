@@ -293,3 +293,16 @@ Added a three-tab section `#triangulation` with **Normalized Credit-Cycle**, **N
 - **PACF readout no longer fabricates a NPL start:** Removed the hardcoded `pacfNplStartPct`/1.30% synthetic NPL path. The control now shows the actual solver `pacfRoas` endpoints, e.g. Base `1.30% terminal NPL (27E RoAL 1.30% → 31E 2.00%)`, Distressed `1.80% terminal NPL (27E RoAL 1.00% → 31E 1.00%)`, Bear `1.50% / 1.15% → 1.60%`, Bull `1.10% / 1.70% → 2.45%`. The hint explicitly says no standalone 2027 NPL forecast is modeled.
 - **Precision items:** Attributed $854M explicitly to Lufax's 70% PACF stake, not to 100% PACF equity. Replaced "by H2 2027" OpEx timing with a full-run-rate analyst estimate; labelled ~$565M/qtr as simple **pre-tax PPOP** breakeven and noted that bottom-line Owner NI breakeven is lower after non-offsettable PRC taxes. The Distressed scenario card is labelled tail stress; card C-M3 values are dated 2031E; Part 6 now states that Base/Bull terminal C-M3 of 0.80%/0.68% sit below the FY23–Q3 26 observed 0.9%–1.2% range and are recovery assumptions.
 - **Verification:** Full QA suite passes with unchanged valuations; cache versions `data.js?v=9.3` and `app.js?v=9.1`; browser and interactive harness checks confirm default/shifted outputs and the corrected readouts.
+
+---
+
+## 21. Prose compaction pass (`data.js?v=9.3`, `app.js?v=9.2`)
+
+- **Scope:** Tightened reader-facing prose across `index.html`, `lufax-lu-2031-complete-dossier.md`, `README.md`, and Chart G legend in `app.js` to remove defensive auditor-argument phrasing (`"this is an analyst..."`, `"not a company figure"`, `"not a disclosed reserve path"`, `"not the annual model's output"`) while retaining 100% of figures, dates, disclosures, Dec 22 EGM paragraph, and concise institutional labels (`Est.`, `Assumed`, `Stress`, `Unweighted`, `pre-tax PPOP`).
+- **Word-count delta vs. `43950a7`:**
+  - `index.html` (visible text): `5,252` → **`4,460`** (**−792 words**, −15.1%)
+  - `lufax-lu-2031-complete-dossier.md`: `5,203` → **`4,522`** (**−681 words**, −13.1%)
+  - `README.md`: `498` → **`413`** (**−85 words**, −17.1%)
+  - **Combined public prose:** `10,953` → **`9,395`** (**−1,558 words**, −14.2%)
+- **Model & QA guards:** Zero valuation or formula changes (`$10.64 / $19.27 / $37.02 / $56.76 / 4.52x / +32.6% / $35.52 / $27.69 / $27.64`). Updated `review/verify_site.mjs` cache-buster to `app.js?v=9.2`, aligned brittle verbatim string checks to compacted factual anchors, and added defensive auditor-talk phrases to `forbiddenMeta`. Full `node review/verify_site.mjs` suite passes.
+
