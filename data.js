@@ -227,7 +227,7 @@ window.LU_DATA = {
       pacfCagr: 10.0,
       pacfRoa: 1.60,
       pacfNpl: "1.5%",
-      sboCm3Start: 1.20,
+      sboCm3Start: 1.28,
       sboCm3: 1.05,
       sboLoss: 8.5,
       tbvHaircutB: 3.498,
@@ -239,17 +239,17 @@ window.LU_DATA = {
       sboGs: [-0.38, -0.35, -0.30, -0.25, -0.20],
       sboTakes: [0.138, 0.132, 0.128, 0.125, 0.125],
       sboOpexs: [0.068, 0.055, 0.048, 0.044, 0.042],
-      sboLosses: [0.115, 0.105, 0.095, 0.090, 0.085],
-      pacfRoas: [0.0125, 0.0145, 0.0160, 0.0160, 0.0160],
+      sboLosses: [0.125, 0.105, 0.095, 0.090, 0.085],
+      pacfRoas: [0.0115, 0.0145, 0.0160, 0.0160, 0.0160],
       corpDrags: [-409.4, -350.0, -250.0, -200.0, -150.0],
-      note: "Bear Case (25% wt): $524M asset mark (100% past-due FVTPL), $165M severance, SBO C-M3 1.20%→1.05% (11.5%→8.5% loss), 10% PACF growth at 1.6% RoAL, 0.20x exit."
+      note: "Bear Case (25% wt): $524M asset mark (100% past-due FVTPL), $165M severance, SBO C-M3 1.28%→1.05% (12.5%→8.5% loss), 10% PACF growth at 1.6% RoAL, 0.20x exit."
     },
     base: {
       label: "Base Case",
       pacfCagr: 16.0,
       pacfRoa: 2.00,
       pacfNpl: "1.3%",
-      sboCm3Start: 1.10,
+      sboCm3Start: 1.20,
       sboCm3: 0.80,
       sboLoss: 6.5,
       tbvHaircutB: 3.498,
@@ -261,17 +261,17 @@ window.LU_DATA = {
       sboGs: [-0.35, -0.30, -0.20, -0.10, 0.00],
       sboTakes: [0.138, 0.135, 0.130, 0.125, 0.125],
       sboOpexs: [0.065, 0.045, 0.038, 0.035, 0.035],
-      sboLosses: [0.095, 0.085, 0.075, 0.068, 0.065],
-      pacfRoas: [0.0155, 0.0180, 0.0200, 0.0200, 0.0200],
+      sboLosses: [0.112, 0.088, 0.075, 0.068, 0.065],
+      pacfRoas: [0.0130, 0.0175, 0.0200, 0.0200, 0.0200],
       corpDrags: [-240.0, -210.0, -130.0, -80.0, -40.0],
-      note: "Base Case (35% wt): $524M asset mark (100% past-due FVTPL), $105M severance, SBO C-M3 1.10%→0.80% (9.5%→6.5% loss), 16% PACF growth at 2.0% RoAL (1.3% NPL), 0.35x exit."
+      note: "Base Case (35% wt): $524M asset mark (100% past-due FVTPL), $105M severance, SBO C-M3 1.20%→0.80% (11.2%→6.5% loss), 16% PACF growth at 2.0% RoAL (1.3% NPL), 0.35x exit."
     },
     bull: {
       label: "Bull Case",
       pacfCagr: 19.0,
       pacfRoa: 2.45,
       pacfNpl: "1.1%",
-      sboCm3Start: 0.92,
+      sboCm3Start: 1.00,
       sboCm3: 0.68,
       sboLoss: 5.5,
       tbvHaircutB: 3.498,
@@ -283,10 +283,10 @@ window.LU_DATA = {
       sboGs: [-0.35, -0.25, -0.10, 0.00, 0.03],
       sboTakes: [0.138, 0.135, 0.130, 0.128, 0.128],
       sboOpexs: [0.060, 0.042, 0.036, 0.033, 0.033],
-      sboLosses: [0.075, 0.070, 0.060, 0.055, 0.055],
-      pacfRoas: [0.0190, 0.0220, 0.0245, 0.0245, 0.0245],
+      sboLosses: [0.085, 0.072, 0.060, 0.055, 0.055],
+      pacfRoas: [0.0170, 0.0215, 0.0245, 0.0245, 0.0245],
       corpDrags: [-200.0, -160.0, -90.0, -50.0, -20.0],
-      note: "Bull Case (15% wt): $524M asset mark (100% past-due FVTPL), $82M severance, SBO C-M3 0.92%→0.68% (7.5%→5.5% loss), 19% PACF growth at 2.45% RoAL (1.1% NPL), 0.50x exit."
+      note: "Bull Case (15% wt): $524M asset mark (100% past-due FVTPL), $82M severance, SBO C-M3 1.00%→0.68% (8.5%→5.5% loss), 19% PACF growth at 2.45% RoAL (1.1% NPL), 0.50x exit."
     }
   },
 

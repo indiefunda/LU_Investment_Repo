@@ -250,18 +250,18 @@ function solveScenario(params) {
   const sboLosses = (params.sboLosses && params.sboLosses.length === 5)
     ? params.sboLosses
     : [
-        Math.min(0.160, sboLossEnd + 0.030),
-        Math.min(0.150, sboLossEnd + 0.020),
+        Math.min(0.160, sboLossEnd + 0.047),
+        Math.min(0.150, sboLossEnd + 0.023),
         Math.min(0.140, sboLossEnd + 0.010),
         sboLossEnd + 0.003,
         sboLossEnd
       ];
-  // PACF 100% Standalone Post-Tax ROA path (reflecting Q3 2026 16.4% APR & Day-1 Stage 1 ECL growth drag in 2027E-2028E)
+  // PACF 100% Standalone Post-Tax ROA path (reflecting Q3/Q4 2026 stress & Day-1 Stage 1 ECL growth drag in 2027E-2028E)
   const pacfRoas = (params.pacfRoas && params.pacfRoas.length === 5)
     ? params.pacfRoas
     : [
-        Math.max(0.0100, pacfRoa - 0.0045),
-        Math.max(0.0115, pacfRoa - 0.0020),
+        Math.max(0.0100, pacfRoa - 0.0070),
+        Math.max(0.0115, pacfRoa - 0.0025),
         pacfRoa,
         pacfRoa,
         pacfRoa
@@ -822,7 +822,7 @@ function initCharts() {
         labels: [
           ["Distressed", `(${Math.round(w.downside * 100)}%)`],
           ["Bear", `(${Math.round(w.bear * 100)}%)`],
-          ["Expected", "(Weighted)"],
+          ["Scenario-", "Weighted"],
           ["Base", `(${Math.round(w.base * 100)}%)`],
           ["Bull", `(${Math.round(w.bull * 100)}%)`]
         ],
@@ -1138,7 +1138,7 @@ function initValuationSandbox() {
     };
 
     const activeSboLosses = useSboLosses ? ref.sboLosses : shiftedSboLosses;
-    const loss27Pct = activeSboLosses ? activeSboLosses[0] * 100 : Math.min(18.0, sboLossVal + 3.0);
+    const loss27Pct = activeSboLosses ? activeSboLosses[0] * 100 : Math.min(18.0, sboLossVal + 4.7);
     document.getElementById("valSboCm3").textContent = `${sboCm3Val.toFixed(2)}% (27E ${loss27Pct.toFixed(1)}% → 31E ${sboLossVal.toFixed(1)}%)`;
     document.getElementById("valPacfCagr").textContent = `${params.pacfCagr.toFixed(1)}%`;
     document.getElementById("valPacfRoa").textContent = `${params.pacfRoa.toFixed(2)}%`;
@@ -1170,8 +1170,8 @@ function initValuationSandbox() {
     document.getElementById("outCar").textContent = `${res.y5PacfCar.toFixed(1)}% (min 10.5%)`;
 
     const expEl = document.getElementById("outExpIrr");
-    expEl.textContent = `${res.expIrr >= 0 ? "+" : ""}${(res.expIrr * 100).toFixed(1)}% (${res.expMoic.toFixed(2)}x)`;
-    expEl.style.color = res.expIrr >= 0 ? "#047857" : "#B91C1C";
+    expEl.textContent = `${res.expMoic.toFixed(2)}x ($${Math.round(res.expMoic * 10000).toLocaleString()})`;
+    expEl.style.color = res.expMoic >= 1 ? "#047857" : "#B91C1C";
   }
 
   Object.values(sl).forEach(el => {
