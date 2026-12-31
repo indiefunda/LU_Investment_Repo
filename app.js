@@ -4,7 +4,7 @@
    - 32-Entry China CFC, Loan Facilitation, Guarantee & Collection Regulatory Explorer
    - Competitor Q3 2026 & Licensed CFC Tabs (Full WAI-ARIA Tab Pattern)
    - 8 Chart.js Visualizations (Dual-Engine Crossover, Quarterly P&L, TBV Ladder, IFRS 9, Peer P/TBV, Q3 Funding Divergence, 4-Col Take Rate, Payoffs)
-   - Live 2031 Dual-Engine & TBV Stress-Test Valuation Sandbox (7 Sliders incl. C-M3 Delinquency Flow Rate + Exact Preset Vectors + Recurring Cash Dividend Gate)
+   - Live 2031 Dual-Engine & TBV Stress-Test Valuation Sandbox (7 Sliders incl. terminal SBO C-M3 & CFC 90+ NPL + Exact Preset Vectors + Recurring Cash Dividend Gate)
    - Separate Unweighted Normalized Check (Normalized Credit-Cycle / Full-DTA Sensitivity / Difference tabs; excluded from state weights)
    ========================================================================== */
 
@@ -217,6 +217,35 @@ function computeIrr(cfs) {
     else hi = mid;
   }
   return (lo + hi) / 2;
+}
+
+/* Analyst-visible PACF terminal-NPL -> mature-RoAL curve.
+   Anchors are the four existing scenario endpoints; slopes extrapolate at the ends. */
+function pacfRoaFromNpl(nplPct) {
+  const curve = window.LU_DATA.pacfDqRoaCurve;
+  if (!Array.isArray(curve) || curve.length < 2) return null;
+  let i = 0;
+  while (i < curve.length - 2 && nplPct > curve[i + 1].nplPct) i++;
+  const a = curve[i], b = curve[i + 1];
+  const roa = a.roaPct + ((nplPct - a.nplPct) * (b.roaPct - a.roaPct)) / (b.nplPct - a.nplPct);
+  return Math.max(0.20, roa);
+}
+
+/* Hold the 2027 exit-year peak and move a terminal change along the scenario's
+   existing recovery path. A flat base path falls back to the supplied smooth
+   weights so a change still phases in rather than arriving in one year. */
+function blendTerminalPath(baseValues, targetTerminal, weights) {
+  if (!Array.isArray(baseValues) || baseValues.length === 0) return baseValues;
+  const first = baseValues[0];
+  const currentTerminal = baseValues[baseValues.length - 1];
+  const span = currentTerminal - first;
+  const fallback = Array.isArray(weights) && weights.length === baseValues.length
+    ? weights
+    : baseValues.map((_, i) => i / Math.max(1, baseValues.length - 1));
+  return baseValues.map((v, i) => {
+    const progress = Math.abs(span) > 1e-12 ? (v - first) / span : fallback[i];
+    return first + (targetTerminal - first) * progress;
+  });
 }
 
 function solveScenario(params) {
@@ -1043,13 +1072,13 @@ function initValuationSandbox() {
   const sl = {
     sboCm3: document.getElementById("slSboCm3"),
     pacfCagr: document.getElementById("slPacfCagr"),
-    pacfRoa: document.getElementById("slPacfRoa"),
+    pacfNpl: document.getElementById("slPacfNpl"),
     tbvHaircutUsdB: document.getElementById("slHaircut"),
     payout: document.getElementById("slPayout"),
     exitPtbv: document.getElementById("slMult"),
     downsideProb: document.getElementById("slDownside")
   };
-  if (!sl.pacfCagr || !sl.sboCm3 || !window.LU_DATA) return;
+  if (!sl.pacfCagr || !sl.sboCm3 || !sl.pacfNpl || !window.LU_DATA) return;
 
   const fx = window.LU_DATA.meta.fxUsdCny;
   const cm3Mult = window.LU_DATA.meta.cm3ToSboLossMult || 8.125;
@@ -1068,7 +1097,7 @@ function initValuationSandbox() {
     currentPresetKey = key;
     sl.sboCm3.value = p.sboCm3.toFixed(2);
     sl.pacfCagr.value = p.pacfCagr;
-    sl.pacfRoa.value = p.pacfRoa;
+    sl.pacfNpl.value = p.pacfNplPct.toFixed(2);
     sl.tbvHaircutUsdB.value = (p.tbvHaircutB / fx).toFixed(2);
     sl.payout.value = p.payout;
     sl.exitPtbv.value = p.exitPtbv;
@@ -1081,20 +1110,26 @@ function initValuationSandbox() {
   function recalc() {
     const sboCm3Val = parseFloat(sl.sboCm3.value);
     const pacfCagrVal = parseFloat(sl.pacfCagr.value);
-    const pacfRoaVal = parseFloat(sl.pacfRoa.value);
+    const pacfNplVal = parseFloat(sl.pacfNpl.value);
     const haircutUsdVal = parseFloat(sl.tbvHaircutUsdB.value);
     const payoutVal = parseFloat(sl.payout.value);
     const multVal = parseFloat(sl.exitPtbv.value);
     const downVal = parseFloat(sl.downsideProb.value);
 
     const ref = window.LU_DATA.presets[currentPresetKey];
+    const smoothingWeights = window.LU_DATA.terminalSmoothingWeights ||
+      [0, 0.15625, 0.5, 0.84375, 1];
     const usePacfGs = ref && closeEq(pacfCagrVal, ref.pacfCagr);
-    const usePacfRoas = ref && closeEq(pacfRoaVal, ref.pacfRoa);
+    const usePacfRoas = ref && closeEq(pacfNplVal, ref.pacfNplPct);
     const useSboLosses = ref && closeEq(sboCm3Val, ref.sboCm3);
     const deltaLossPct = ref ? (sboCm3Val - ref.sboCm3) * cm3Mult : 0;
     const sboLossVal = useSboLosses
       ? ref.sboLoss
       : Math.min(18.0, Math.max(3.0, (ref ? ref.sboLoss : 6.5) + deltaLossPct));
+    const mappedPacfRoaPct = pacfRoaFromNpl(pacfNplVal);
+    const pacfRoaVal = Number.isFinite(mappedPacfRoaPct)
+      ? mappedPacfRoaPct
+      : (ref ? ref.pacfRoas[4] * 100 : 2.0);
     // The preset is shown at 2 decimals, so allow only the resulting rounding gap.
     // A wider tolerance makes adjacent $0.01B slider steps silently snap back to the preset.
     const useExactHaircut = ref && closeEq(haircutUsdVal, ref.tbvHaircutB / fx, 0.005);
@@ -1113,10 +1148,12 @@ function initValuationSandbox() {
       ? ref.pacfGs.map(v => Math.max(0, v + (pacfCagrVal - ref.pacfCagr) / 100))
       : null;
     const shiftedPacfRoas = ref && ref.pacfRoas
-      ? ref.pacfRoas.map(v => Math.max(0.0080, v + (pacfRoaVal - ref.pacfRoa) / 100))
+      ? blendTerminalPath(ref.pacfRoas, pacfRoaVal / 100, smoothingWeights)
+        .map(v => Math.max(0.0020, v))
       : null;
     const shiftedSboLosses = ref && ref.sboLosses
-      ? ref.sboLosses.map(v => Math.min(0.180, Math.max(0.030, v + deltaLossPct / 100)))
+      ? blendTerminalPath(ref.sboLosses, (ref.sboLoss + deltaLossPct) / 100, smoothingWeights)
+        .map(v => Math.min(0.180, Math.max(0.030, v)))
       : null;
 
     const params = {
@@ -1139,9 +1176,19 @@ function initValuationSandbox() {
 
     const activeSboLosses = useSboLosses ? ref.sboLosses : shiftedSboLosses;
     const loss27Pct = activeSboLosses ? activeSboLosses[0] * 100 : Math.min(18.0, sboLossVal + 4.7);
-    document.getElementById("valSboCm3").textContent = `${sboCm3Val.toFixed(2)}% (27E ${loss27Pct.toFixed(1)}% → 31E ${sboLossVal.toFixed(1)}%)`;
+    const loss31Pct = activeSboLosses ? activeSboLosses[4] * 100 : sboLossVal;
+    const sboPeakCm3 = ref ? ref.sboCm3Start : sboCm3Val;
+    document.getElementById("valSboCm3").textContent =
+      `${sboCm3Val.toFixed(2)}% (27E peak ${sboPeakCm3.toFixed(2)}% → 31E ${sboCm3Val.toFixed(2)}%; loss ${loss27Pct.toFixed(1)}% → ${loss31Pct.toFixed(1)}%)`;
     document.getElementById("valPacfCagr").textContent = `${params.pacfCagr.toFixed(1)}%`;
-    document.getElementById("valPacfRoa").textContent = `${params.pacfRoa.toFixed(2)}%`;
+    const pacfNplStart = window.LU_DATA.meta.pacfNplStartPct || 1.30;
+    const refPacfSpan = ref && Array.isArray(ref.pacfRoas) ? ref.pacfRoas[4] - ref.pacfRoas[0] : 0;
+    const pacfNplProgress = ref && Array.isArray(ref.pacfRoas) && Math.abs(refPacfSpan) > 1e-12
+      ? ref.pacfRoas.map(v => (v - ref.pacfRoas[0]) / refPacfSpan)
+      : smoothingWeights;
+    const pacfNplPath = pacfNplProgress.map(g => pacfNplStart + (pacfNplVal - pacfNplStart) * g);
+    document.getElementById("valPacfNpl").textContent =
+      `${pacfNplVal.toFixed(2)}% (27E ${pacfNplPath[0].toFixed(2)}% → 31E ${pacfNplPath[4].toFixed(2)}%; implied RoAL ${pacfRoaVal.toFixed(2)}%)`;
     document.getElementById("valHaircut").textContent = `$${haircutUsdVal.toFixed(2)}B`;
     document.getElementById("valPayout").textContent = `${params.payout.toFixed(0)}%`;
     document.getElementById("valMult").textContent = `${params.exitPtbv.toFixed(2)}x`;
@@ -1229,7 +1276,7 @@ const GLOSSARY_SKIP_SELECTOR = [
   ".brand", ".nav-links", ".person-avatar", ".scen-card",
   ".chart-canvas-wrap", ".glossary-term", ".glossary-popover",
   "#sandboxPresetNote", "#outPrice", "#outIrr", "#outDivs",
-  "#outMoic", "#outTbv", "#outNi27", "#outNi", "#outPe", "#outCar", "#outExpIrr", "#valSboCm3", "#triDiffGap"
+  "#outMoic", "#outTbv", "#outNi27", "#outNi", "#outPe", "#outCar", "#outExpIrr", "#valSboCm3", "#valPacfNpl", "#triDiffGap"
 ].join(",");
 
 function annotateGlossary(rootEl) {

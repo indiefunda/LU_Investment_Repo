@@ -56,10 +56,25 @@ window.LU_DATA = {
     adrFee: 0.05,
     paohCpnUsd: 507.988,
     paohCpnWhtRmb: 338.8, // $50.8M (10% of $508.0M CPN at 6.67 FX)
-    cm3ToSboLossMult: 8.125 // 12 months * ~67.7% net-of-recovery flow-through (0.80% C-M3 -> 6.50% loss)
+    cm3ToSboLossMult: 8.125, // 12 months * ~67.7% net-of-recovery flow-through (0.80% C-M3 -> 6.50% loss)
+    pacfNplStartPct: 1.30 // Q3 2026 PACF reported NPL starting point
   },
 
   stateWeights: { downside: 0.25, bear: 0.25, base: 0.35, bull: 0.15 },
+
+  /* Fallback smoothing profile when a scenario's own base path is flat. Non-flat
+     paths use their existing recovery shape; 2027 holds the exit-year peak. */
+  terminalSmoothingWeights: [0, 0.15625, 0.5, 0.84375, 1],
+
+  /* Analyst mapping from terminal PACF 90+ NPL to mature standalone RoAL.
+     Anchors match the four existing scenario endpoints; slope extrapolates at the ends.
+     This is a judgement curve, not a company-disclosed NPL-to-ROA model. */
+  pacfDqRoaCurve: [
+    { nplPct: 1.10, roaPct: 2.45 },
+    { nplPct: 1.30, roaPct: 2.00 },
+    { nplPct: 1.50, roaPct: 1.60 },
+    { nplPct: 1.80, roaPct: 1.00 }
+  ],
 
   layerSources: {
     cfc2024: {
@@ -204,6 +219,7 @@ window.LU_DATA = {
       label: "Distressed Lowball",
       pacfCagr: 0.0,
       pacfRoa: 1.00,
+      pacfNplPct: 1.80,
       pacfNpl: "1.8%+",
       sboCm3Start: 1.35,
       sboCm3: 1.60,
@@ -226,6 +242,7 @@ window.LU_DATA = {
       label: "Bear Case",
       pacfCagr: 10.0,
       pacfRoa: 1.60,
+      pacfNplPct: 1.50,
       pacfNpl: "1.5%",
       sboCm3Start: 1.28,
       sboCm3: 1.05,
@@ -248,6 +265,7 @@ window.LU_DATA = {
       label: "Base Case",
       pacfCagr: 16.0,
       pacfRoa: 2.00,
+      pacfNplPct: 1.30,
       pacfNpl: "1.3%",
       sboCm3Start: 1.20,
       sboCm3: 0.80,
@@ -270,6 +288,7 @@ window.LU_DATA = {
       label: "Bull Case",
       pacfCagr: 19.0,
       pacfRoa: 2.45,
+      pacfNplPct: 1.10,
       pacfNpl: "1.1%",
       sboCm3Start: 1.00,
       sboCm3: 0.68,

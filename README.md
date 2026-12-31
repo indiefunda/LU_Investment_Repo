@@ -11,7 +11,7 @@ Concise equity research site and downloadable dossier examining **Lufax Holding 
 - **IFRS 9 Reserves Cushion Runoff:** Consolidated Jun 30 reserves were $2.56B (47% Stage 2/3); backing out an assumed ~$500M PACF allowance implies an est. **$1.84B (13.5%)** YE26E SBO reserve. Holding coverage **flat at 13.5%** as SBO shrinks 35% frees **$643M** (11.2% P&L charge vs. 16.9% implied net charge-offs).
 - **Modeled OpEx & H2 2027 Breakeven:** Payroll ($970M in FY25, vs. $44M total rent across 404 offices) drives over 90% of cost savings. Headcount fell by 4,027 in H1 2026 (Q2 Core OpEx hit $296M/qtr); analyst-estimated regional exits (~10k–12k staff; est. $105M severance, 4–5 month payback) lower clean OpEx toward **~$255M/qtr** — breakeven once impairments drop below **~$485M/qtr** (vs. $676M Q3).
 - **Licensed CFC Funding Edge:** In Q3 2026, Lufax was the only company among the four charted funding-cost measures reporting falling costs (SBO 3.6%, PACF est. 2.4% debt cost), while QFIN (+15 bps) and FINV China (+60 bps to 4.3%) paid up.
-- **Cheaper Than Every Peer on P/TBV (Dec 28 Closes @ 6.67 FX):** Post-reset Lufax (**0.069x**) trades below **LX (0.092x)**, **JFIN (0.096x)**, **XYF (0.176x)**, **QFIN (0.219x)**, and **FINV (0.274x)**. The interactive sandbox models SBO **C-M3 delinquency flow rates** directly against 2027E & 2031E Owner Net Income.
+- **Cheaper Than Every Peer on P/TBV (Dec 28 Closes @ 6.67 FX):** Post-reset Lufax (**0.069x**) trades below **LX (0.092x)**, **JFIN (0.096x)**, **XYF (0.176x)**, **QFIN (0.219x)**, and **FINV (0.274x)**. The sandbox accepts terminal SBO **C-M3** and CFC **90+ NPL**, phasing changes through 2028–31.
 
 ## 2031 Valuation Summary ($7.22 Entry, Ordinary 10% WHT)
 

@@ -137,6 +137,19 @@ Accounting identity (`Implied Net CO = Open ECL + P&L Charge − End ECL`), cond
 
 In FY25, Lufax tightened Stage 2 classification from 30+ DPD to **1+ DPD** (if all YE25 Stage 2 balances were reclassified back to Stage 1, combined ECL would fall by $613M). Off-BS guarantees pay banks in cash at 80 DPD (Sep 30 guarantee liabilities: $746M). H1 2026 on-BS provisions ($765M) ran 115.5% of net write-offs ($663M). Q3 SBO C-M3 moved from 1.0% to 1.2% (~14.4% ann. gross inflow before recoveries) while 30+ DPD improved to 5.5% and 90+ DPD to 3.2%.
 
+#### Reported delinquencies: Rongyi SBO vs CFC
+
+| Period | Rongyi SBO C-M3 (flow) | PACF NPL (91+ stock) |
+| :--- | ---: | ---: |
+| FY23 | 1.1% | 1.5% |
+| FY24 | 0.9% | 1.2% |
+| FY25 | 1.1% | 1.2% |
+| Q1 2026 | 1.2% | 1.4% |
+| Q2 2026 | 1.0% | 1.3% |
+| **Q3 2026** | **1.2%** | **1.3%** |
+
+*Rongyi SBO C-M3 covers general-unsecured and secured core-retail loans; CFC is reported separately on a 91+ NPL basis, not C-M3. FY23–26 was hit by property, microborrower and broader economic stress, so this is context, not a through-cycle target. QFIN’s good-period 90+ rate was [2.09% (Q4 2024)](https://ir.qfin.com/node/9376/html#1) and [2.02% (Q1 2025)](https://www.sec.gov/Archives/edgar/data/1741530/000110465925050564/tm2515368d1_ex99-1.htm)—a higher-APR platform and a stock ratio, not a CFC bull input.*
+
 ---
 
 ## Part 4: The Licensed CFC Moat
@@ -215,7 +228,7 @@ China's regulators dramatically tightened rules on unlicensed loan facilitators 
 | **Base (35%)** | **1.20% → 0.80%** | **11.2% → 6.5%** | **1.3% / 2.00%** | **$105M** | **-$439M / +$492M** | **0.35x** |
 | Bull (15%) | 1.00% → 0.68% | 8.5% → 5.5% | 1.1% / 2.45% | $82M | -$15M / +$712M | 0.50x |
 
-*Base 2027E keeps SBO P&L loss elevated at 11.2% and starts PACF RoAL at 1.30% (recovering to 2.00% by 2029E). In steady state, every +0.10% in monthly SBO C-M3 adds ~+0.81% to annual SBO credit loss (12 months × ~68% net-of-recovery flow-through; 0.80% mature C-M3 = 6.5% loss).*
+*Base 2027E keeps SBO P&L loss elevated at 11.2% and starts PACF RoAL at 1.30% (recovering to 2.00% by 2029E). The sandbox accepts terminal SBO C-M3 and CFC 90+ NPL; 2027 holds the exit peak and a terminal change follows the scenario's base recovery path. Mature PACF RoAL is mapped from terminal NPL through the visible scenario anchors (1.10%→2.45%, 1.30%→2.00%, 1.50%→1.60%, 1.80%→1.00%) — an analyst judgement, not a disclosed company model. In steady state, every +0.10% in monthly SBO C-M3 adds ~+0.81% to annual SBO credit loss (12 months × ~68% net-of-recovery flow-through; 0.80% mature C-M3 = 6.5% loss).*
 
 ### Base Case Annual Path (USD Millions; Balances $B)
 
@@ -247,7 +260,7 @@ China's regulators dramatically tightened rules on unlicensed loan facilitators 
 
 **Method note:** All three rows apply the same Gordon formula (ROTCE − 1%) / (14% − 1%) for an apples-to-apples comparison (headline Base uses a 0.35× exit = $37.02). These stress cases are unweighted and do not enter the 4-state weighted result.
 
-**Key Assumptions:** 6.67 CNY/USD spot FX; 86.67M basic ADSs (0.56% YE25 options/PSUs excluded); Day-1 TBV haircuts mark illiquid non-operating assets only (past-due FVTPL and Level 3 figures use the latest detailed disclosure: Jun 30, 2026): Bull, Base, and Bear mark $524M (100% past-due FVTPL); Distressed marks $785M (100% all L3 FVTPL). All four scenarios retain the $316M consolidated residual DTA remaining after Q4's guided write-down; full DTA elimination is tested separately in the unweighted Zero-DTA stress case; capital allocation 14% × 70% of PACF loans + 22% of SBO loans; 65% of remaining equity earns 1.8% post-tax treasury yield; PACF Tier-2 capital add-on flat at +1.8% of loans; PAOH $508M CPN extension fee ($29.4M) booked Q4 2026 with unchanged 0.7375% coupon.
+**Key Assumptions:** 6.67 CNY/USD spot FX; 86.67M basic ADSs (0.56% YE25 options/PSUs excluded); Day-1 TBV haircuts mark illiquid non-operating assets only (past-due FVTPL and Level 3 figures use the latest detailed disclosure: Jun 30, 2026): Bull, Base, and Bear mark $524M (100% past-due FVTPL); Distressed marks $785M (100% all L3 FVTPL). All four scenarios retain the $316M consolidated residual DTA remaining after Q4's guided write-down; full DTA elimination is tested separately in the unweighted Zero-DTA stress case; capital allocation 14% × 70% of PACF loans + 22% of SBO loans; 65% of remaining equity earns 1.8% post-tax treasury yield; PACF Tier-2 capital add-on flat at +1.8% of loans; PAOH $508M CPN extension fee ($29.4M) booked Q4 2026 with unchanged 0.7375% coupon. Scenarios project net PACF and SBO loan balances, not gross origination volume; credit paths are annual and do not resolve H1 2027.
 
 ---
 

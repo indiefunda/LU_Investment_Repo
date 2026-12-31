@@ -218,13 +218,23 @@ assert.ok(html.includes("$58M–$67M/yr") && dossier.includes("$58M–$67M/yr") 
 assert.ok(dataCode.includes("platforms outside the published list") && !dataCode.includes("unlisted platforms"), "Doc 9 Art. 4 must refer to platforms outside the list, not unlisted companies");
 assert.ok(dataCode.includes("Gem Alliance") && dataCode.includes("PRC operating subsidiary of Gem Alliance"), "Glossary must not say Lufax acquired Puhui directly");
 assert.ok(appCode.includes("closeEq(haircutUsdVal, ref.tbvHaircutB / fx, 0.005)"), "Haircut slider tolerance must not swallow adjacent $0.01B steps");
-assert.ok(appCode.includes("27E ${loss27Pct.toFixed(1)}% → 31E ${sboLossVal.toFixed(1)}%"), "C-M3 slider readout must display both 27E and 31E SBO loss rates");
+assert.ok(appCode.includes("27E peak ${sboPeakCm3.toFixed(2)}% → 31E ${sboCm3Val.toFixed(2)}%; loss ${loss27Pct.toFixed(1)}% → ${loss31Pct.toFixed(1)}%"), "C-M3 slider readout must display the 2027 peak, terminal C-M3 and both endpoint SBO loss rates");
 assert.ok(html.includes("qualitative regional exits and cost-efficiency measures") && dossier.includes("qualitative regional exits and cost-efficiency measures"), "Part 03 must disclose that staff/severance/OpEx/breakeven figures are analyst estimates");
 assert.ok(html.includes('"basic_shares_m":86.669') && !html.includes('"diluted_shares_m"'), "Summary JSON share-count key must say basic, not diluted");
 assert.ok(html.includes("0.56% YE25 options/PSUs excluded") && dossier.includes("0.56% YE25 options/PSUs excluded"), "Basic-share dilution exclusion must remain disclosed");
 assert.ok(html.includes("All three rows apply the same Gordon formula") && dossier.includes("All three rows apply the same Gordon formula"), "Stress table must disclose same-Gordon apples-to-apples methodology");
 assert.ok(html.includes("These stress cases are unweighted") && dossier.includes("These stress cases are unweighted"), "Stress cases must be labelled outside the four-state weighted result");
-assert.ok(html.includes("Terminal (2031E) SBO Delinquency Flow Rate (C-M3)") && html.includes("2027E also reflects runoff reserve accounting"), "C-M3 slider must be labelled terminal and explain why 2027 loss is not the terminal map");
+assert.ok(html.includes("Terminal (2031E) SBO Delinquency Flow Rate (C-M3)") && html.includes("Holds the 2027 exit-year peak, then moves a terminal change along the scenario&rsquo;s base loss path"), "C-M3 slider must be labelled terminal and explain the path-shaped transition");
+assert.ok(html.includes('id="slPacfNpl"') && html.includes('id="valPacfNpl"') && html.includes("Terminal (2031E) CFC 90+ NPL Ratio") && !html.includes('id="slPacfRoa"'), "The old PACF ROA slider must be replaced by a CFC terminal-NPL control");
+assert.ok(appCode.includes("blendTerminalPath(ref.pacfRoas") && appCode.includes("blendTerminalPath(ref.sboLosses"), "Both terminal controls must use path-shaped smoothing");
+for (const [name, text] of [["index.html", html], ["dossier.md", dossier]]) {
+  assert.ok(text.includes("Reported delinquencies: Rongyi SBO vs CFC"), `${name} must include the SBO/CFC historical delinquency context table`);
+  assert.ok(text.includes("Rongyi SBO C-M3 covers general-unsecured and secured core-retail loans"), `${name} must scope the C-M3 history to Rongyi/SBO, not CFC`);
+  assert.ok(text.includes("QFIN’s good-period 90+ rate was") && text.includes("2.09% (Q4 2024)") && text.includes("2.02% (Q1 2025)"), `${name} must include the QFIN good-period context`);
+  assert.ok(text.includes("not a CFC bull input"), `${name} must state that QFIN's different-metric 90+ rate is not a CFC bull calibration`);
+  assert.ok(text.includes("not gross origination volume"), `${name} must disclose that the engine projects net balances, not gross originations`);
+  assert.ok(text.includes("do not resolve H1 2027"), `${name} must disclose that annual credit paths do not resolve the H1 2027 peak`);
+}
 const baseGordonPtbv = (base.y5Roe / 100 - 0.01) / (0.14 - 0.01);
 const baseGordon = solveScenario({ ...LU.presets.base, exitPtbv: baseGordonPtbv });
 approx(baseGordon.tvUsd, 35.52, 0.03, "Same-Gordon Base reference matches solver");
@@ -308,14 +318,14 @@ assert.ok(gitattributes.includes("eol=lf"), ".gitattributes must enforce LF");
 assert.ok(html.includes('integrity="sha384-JUh163oCRItcbPme8pYnROHQMC6fNKTBWtRG3I3I0erJkzNgL7uxKlNwcrcFKeqF"'), "Chart.js SRI required");
 assert.ok(html.includes("0cff25d78a764c1798922cf1e3013d28"), "Dedicated Lufax Cloudflare token required");
 assert.ok(!html.includes("e15e107ba81c4c93921c1ec0ed02f362"), "Yuanbao token must not be reused");
-assert.ok(html.includes("styles.css?v=8.5") && html.includes("data.js?v=9.0") && html.includes("app.js?v=8.8"), "Changed scripts must be cache-busted to data.js?v=9.0 and app.js?v=8.8");
+assert.ok(html.includes("styles.css?v=8.5") && html.includes("data.js?v=9.1") && html.includes("app.js?v=8.9"), "Changed scripts must be cache-busted to data.js?v=9.1 and app.js?v=8.9");
 assert.ok(css.includes("margin-block: 1.5rem;") && css.includes(".wide-wrap.three-col"), "styles.css must preserve horizontal auto-centering on multi-column .wide-wrap grids");
 assert.ok(html.includes('id="slHaircut"') && html.includes('max="3.00"'), "Haircut slider must be in USD Billions ($0-$3B)");
 for (const sel of [
   'id="regList"', 'class="pill-btn', 'class="tab-bar"', 'class="scenario-grid"',
   'class="sandbox-box"', 'class="sandbox-output"', 'id="pingan"', 'id="qfin"',
   'id="finv"', 'id="lx"', 'id="ant"', 'id="peerPtbvChart"',
-  'id="slSboCm3"', 'id="valSboCm3"', 'id="outNi27"'
+  'id="slSboCm3"', 'id="valSboCm3"', 'id="slPacfNpl"', 'id="valPacfNpl"', 'id="outNi27"'
 ]) {
   assert.ok(html.includes(sel), `index.html must include styles.css/app.js selector: ${sel}`);
 }
@@ -342,8 +352,40 @@ for (const k of ["bull", "base", "bear", "downside"]) {
   const p = LU.presets[k];
   assert.equal(typeof p.sboCm3Start, "number", `${k} must define numeric sboCm3Start`);
   assert.equal(typeof p.sboCm3, "number", `${k} must define numeric sboCm3`);
+  assert.equal(typeof p.pacfNplPct, "number", `${k} must define numeric pacfNplPct`);
   assert.equal(typeof p.pacfNpl, "string", `${k} must define pacfNpl`);
 }
+assert.equal(LU.presets.base.pacfNplPct, 1.30, "Base terminal CFC NPL must be 1.30%");
+assert.equal(LU.presets.bull.pacfNplPct, 1.10, "Bull terminal CFC NPL must be 1.10%");
+assert.equal(LU.meta.pacfNplStartPct, 1.30, "PACF NPL starting point must be 1.30%");
+assert.equal(LU.terminalSmoothingWeights.join(","), "0,0.15625,0.5,0.84375,1", "Terminal smoothing weights must hold 2027 and reach terminal in 2031");
+assert.equal(typeof sandbox.pacfRoaFromNpl, "function", "pacfRoaFromNpl must be defined");
+assert.equal(typeof sandbox.blendTerminalPath, "function", "blendTerminalPath must be defined");
+for (const anchor of LU.pacfDqRoaCurve) {
+  approx(sandbox.pacfRoaFromNpl(anchor.nplPct), anchor.roaPct, 1e-9, `PACF NPL->RoAL anchor ${anchor.nplPct}`);
+}
+approx(sandbox.pacfRoaFromNpl(1.80), 1.00, 1e-9, "PACF NPL mapping at 1.80%");
+assert.ok(sandbox.pacfRoaFromNpl(1.10) > sandbox.pacfRoaFromNpl(1.30) && sandbox.pacfRoaFromNpl(1.30) > sandbox.pacfRoaFromNpl(1.50) && sandbox.pacfRoaFromNpl(1.50) > sandbox.pacfRoaFromNpl(1.80), "PACF RoAL must fall as terminal NPL rises");
+const smoothTest = sandbox.blendTerminalPath([0.10, 0.10, 0.10, 0.10, 0.10], 0.05, LU.terminalSmoothingWeights);
+approx(smoothTest[0], 0.10, 1e-12, "Smooth terminal path must hold 2027 unchanged");
+approx(smoothTest[4], 0.05, 1e-12, "Smooth terminal path must reach the new terminal in 2031");
+assert.ok(smoothTest[4] < smoothTest[3] && smoothTest[3] < smoothTest[2] && smoothTest[2] < smoothTest[1] && smoothTest[1] < smoothTest[0], "Terminal changes must phase in monotonically over 2028-31");
+const defaultShapeRestored = sandbox.blendTerminalPath(LU.presets.base.sboLosses, LU.presets.base.sboLosses[4], LU.terminalSmoothingWeights);
+for (let i = 0; i < defaultShapeRestored.length; i++) {
+  approx(defaultShapeRestored[i], LU.presets.base.sboLosses[i], 1e-12, `Default SBO path shape must be preserved at year ${i}`);
+}
+const worseSboPath = sandbox.blendTerminalPath(
+  LU.presets.base.sboLosses,
+  (LU.presets.base.sboLoss + (1.20 - LU.presets.base.sboCm3) * LU.meta.cm3ToSboLossMult) / 100,
+  LU.terminalSmoothingWeights
+);
+approx(worseSboPath[0], LU.presets.base.sboLosses[0], 1e-12, "A worse terminal SBO path must hold 2027 unchanged");
+approx(worseSboPath[4], 0.0975, 1e-12, "A 1.20% Base terminal C-M3 must map to a 9.75% terminal SBO loss");
+assert.ok(worseSboPath[0] > worseSboPath[1] && worseSboPath[1] > worseSboPath[2] && worseSboPath[2] > worseSboPath[3] && worseSboPath[3] > worseSboPath[4], "A worse SBO terminal must not produce a temporary improvement before deteriorating");
+const worseCfcPath = sandbox.blendTerminalPath(LU.presets.base.pacfRoas, sandbox.pacfRoaFromNpl(1.50) / 100, LU.terminalSmoothingWeights);
+approx(worseCfcPath[0], LU.presets.base.pacfRoas[0], 1e-12, "A worse terminal CFC path must hold 2027 unchanged");
+approx(worseCfcPath[4], 0.016, 1e-12, "A 1.50% terminal CFC NPL must map to a 1.60% mature PACF RoAL");
+assert.ok(worseCfcPath[0] < worseCfcPath[1] && worseCfcPath[1] < worseCfcPath[2] && worseCfcPath[2] <= worseCfcPath[3] && worseCfcPath[3] <= worseCfcPath[4], "A worse CFC terminal must not produce a temporary improvement before deteriorating");
 assert.ok(
   LU.presets.bull.sboCm3 < LU.presets.base.sboCm3 &&
   LU.presets.base.sboCm3 < LU.presets.bear.sboCm3 &&
@@ -382,7 +424,7 @@ for (const g of LU.glossary) {
 }
 assert.ok(css.includes(".glossary-term") && css.includes(".glossary-popover"), "styles.css must define glossary classes");
 assert.ok(appCode.includes("initGlossaryTooltips") && appCode.includes("annotateGlossary"), "app.js must define glossary functions");
-assert.ok(appCode.includes('"#outNi27"') && appCode.includes('"#valSboCm3"'), "GLOSSARY_SKIP_SELECTOR must exclude #outNi27 and #valSboCm3");
+assert.ok(appCode.includes('"#outNi27"') && appCode.includes('"#valSboCm3"') && appCode.includes('"#valPacfNpl"'), "GLOSSARY_SKIP_SELECTOR must exclude #outNi27, #valSboCm3 and #valPacfNpl");
 assert.ok(!appCode.includes("In Lufax:"), "app.js must NOT render 'In Lufax:' commentary in glossary pop-ups");
 
 const visibleHtml = html
@@ -407,7 +449,8 @@ const forbiddenMeta = [
   "Outside Probability Weights", "Outside Weights", "now lets you",
   "Author Assessment", "(Pure USD)", "not a guaranteed liquidation",
   "not an enforceable liquidation", "not inside Doc 9 itself", "4-Column",
-  "adding ~$613M", "vs. 11.8% in H1 2026", "Weighted Cash-Flow IRR", "690 bps gap"
+  "adding ~$613M", "vs. 11.8% in H1 2026", "Weighted Cash-Flow IRR", "690 bps gap",
+  "PACF Mature Return on Loans", "Shifts every year's SBO P&L loss rate"
 ];
 for (const [name, text] of [["index.html", visibleHtml], ["dossier.md", dossier], ["README.md", readme], ["regulations", regText], ["app.js", appCode]]) {
   for (const bad of forbiddenMeta) {

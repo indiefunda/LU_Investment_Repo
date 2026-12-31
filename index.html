@@ -18,8 +18,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=8.5" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" integrity="sha384-JUh163oCRItcbPme8pYnROHQMC6fNKTBWtRG3I3I0erJkzNgL7uxKlNwcrcFKeqF" crossorigin="anonymous" defer></script>
-  <script src="data.js?v=9.0" defer></script>
-  <script src="app.js?v=8.8" defer></script>
+  <script src="data.js?v=9.1" defer></script>
+  <script src="app.js?v=8.9" defer></script>
 </head>
 <body>
 
@@ -426,6 +426,30 @@
         <p style="font-size:0.78rem; color:var(--ink-muted); margin-top:0.55rem;">
           In FY25 Lufax tightened Stage 2 classification from 30+ DPD to <strong>1+ DPD</strong> (if all YE25 Stage 2 balances were reclassified back to Stage 1, combined ECL would fall by $613M). Off-BS guarantees pay banks in cash at 80 DPD (explaining zero Stage 3); Sep 30 guarantee liabilities stood at $746M. H1 2026 on-BS provisions ($765M) ran 115.5% of net write-offs ($663M). Q3 SBO C-M3 ticked from 1.0% to 1.2% (~14.4% ann. gross inflow before recoveries) while 30+ DPD improved to 5.5% and 90+ DPD to 3.2%.
         </p>
+
+        <h4 class="subhead" style="margin:1rem 0 0.45rem;">Reported delinquencies: Rongyi SBO vs CFC</h4>
+        <div class="table-container" tabindex="0">
+          <div class="table-header-bar">
+            <span>Observed period-end rates — different metrics</span>
+            <span class="badge badge-neu">Context, not a normal baseline</span>
+          </div>
+          <table class="compact-table">
+            <thead>
+              <tr><th>Period</th><th class="num">Rongyi SBO C-M3 (flow)</th><th class="num">PACF NPL (91+ stock)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>FY23</td><td class="num">1.1%</td><td class="num">1.5%</td></tr>
+              <tr><td>FY24</td><td class="num">0.9%</td><td class="num">1.2%</td></tr>
+              <tr><td>FY25</td><td class="num">1.1%</td><td class="num">1.2%</td></tr>
+              <tr><td>Q1 2026</td><td class="num">1.2%</td><td class="num">1.4%</td></tr>
+              <tr><td>Q2 2026</td><td class="num">1.0%</td><td class="num">1.3%</td></tr>
+              <tr class="row-highlight"><td><strong>Q3 2026</strong></td><td class="num"><strong>1.2%</strong></td><td class="num"><strong>1.3%</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:0.78rem; color:var(--ink-muted); margin-top:0.45rem;">
+          Rongyi SBO C-M3 covers general-unsecured and secured core-retail loans; CFC is reported separately on a 91+ NPL basis, not C-M3. FY23–26 was hit by property, microborrower and broader economic stress, so this is context, not a through-cycle target. QFIN’s good-period 90+ rate was <a href="https://ir.qfin.com/node/9376/html#1" target="_blank" rel="noopener noreferrer" style="color:var(--accent-blue);">2.09% (Q4 2024)</a> and <a href="https://www.sec.gov/Archives/edgar/data/1741530/000110465925050564/tm2515368d1_ex99-1.htm" target="_blank" rel="noopener noreferrer" style="color:var(--accent-blue);">2.02% (Q1 2025)</a>—a higher-APR platform and a stock ratio, not a CFC bull input.
+        </p>
       </div>
     </section>
 
@@ -786,17 +810,18 @@
           <div class="sandbox-layout">
             <div>
               <div class="slider-group">
-                <div class="slider-head"><label for="slSboCm3">1. Terminal (2031E) SBO Delinquency Flow Rate (C-M3)</label><span id="valSboCm3">0.80% (27E 11.2% &rarr; 31E 6.5%)</span></div>
+                <div class="slider-head"><label for="slSboCm3">1. Terminal (2031E) SBO Delinquency Flow Rate (C-M3)</label><span id="valSboCm3">0.80% (27E peak 1.20% &rarr; 31E 0.80%; loss 11.2% &rarr; 6.5%)</span></div>
                 <input type="range" id="slSboCm3" min="0.50" max="1.60" step="0.01" value="0.80" />
-                <div style="font-size:0.74rem;color:var(--ink-muted);margin-top:0.25rem;">Shifts every year's SBO P&amp;L loss rate from the selected scenario by the same delta. 2027E also reflects runoff reserve accounting, so its loss is above the terminal C-M3 &times; 8.125 map.</div>
+                <div style="font-size:0.74rem;color:var(--ink-muted);margin-top:0.25rem;">Holds the 2027 exit-year peak, then moves a terminal change along the scenario&rsquo;s base loss path rather than shifting every year equally. The 2027 P&amp;L loss reflects the runoff-reserve adjustment, not just C-M3 &times; 8.125.</div>
               </div>
               <div class="slider-group">
                 <div class="slider-head"><label for="slPacfCagr">2. PACF 5-Year Loan CAGR</label><span id="valPacfCagr">16.0%</span></div>
                 <input type="range" id="slPacfCagr" min="0" max="28" step="0.5" value="16" />
               </div>
               <div class="slider-group">
-                <div class="slider-head"><label for="slPacfRoa">3. PACF Mature Return on Loans</label><span id="valPacfRoa">2.00%</span></div>
-                <input type="range" id="slPacfRoa" min="1.00" max="3.20" step="0.05" value="2.00" />
+                <div class="slider-head"><label for="slPacfNpl">3. Terminal (2031E) CFC 90+ NPL Ratio</label><span id="valPacfNpl">1.30% (27E 1.30% &rarr; 31E 1.30%; implied RoAL 2.00%)</span></div>
+                <input type="range" id="slPacfNpl" min="0.90" max="2.10" step="0.01" value="1.30" />
+                <div style="font-size:0.74rem;color:var(--ink-muted);margin-top:0.25rem;">Mature PACF RoAL is mapped from terminal NPL through the visible scenario curve; the 2027 stress start is held and a terminal change follows the scenario&rsquo;s base recovery path.</div>
               </div>
               <div class="slider-group">
                 <div class="slider-head"><label for="slHaircut">4. Extra Day-1 TBV Haircut ($B USD)</label><span id="valHaircut">$0.52B</span></div>
@@ -892,7 +917,7 @@
         <details style="margin-top:0.85rem; background:#fff; border:1px solid var(--border-hairline); border-radius:10px; padding:0.75rem 1rem;">
           <summary style="cursor:pointer; font-weight:600; font-size:0.86rem; color:var(--ink-primary);">Key Model Assumptions</summary>
           <p style="font-size:0.82rem; color:var(--ink-secondary); margin:0.55rem 0 0; line-height:1.6;">
-            Figures convert from reported filings at <strong>6.67 CNY/USD</strong> (Dec 30, 2026 spot) using 86.67M basic ADSs (0.56% YE25 options/PSUs excluded). Day-1 TBV haircuts mark illiquid non-operating assets only (past-due FVTPL and Level 3 figures use the latest detailed disclosure: Jun 30, 2026): Bull, Base, and Bear mark $524M (100% past-due FVTPL); Distressed marks $785M (100% all L3 FVTPL). All four scenarios retain the $316M consolidated residual DTA remaining after Q4's guided write-down; full DTA elimination is tested separately in the unweighted Zero-DTA stress case. Capital allocation retains 14% &times; 70% of average PACF loans and 22% of SBO loans; 65% of remaining equity earns 1.8% post-tax treasury yield. PACF Tier-2 capital add-on stays flat at +1.8% of loans. Shareholder cash dividends reflect ordinary 10% PRC withholding tax, a $0.05/ADS annual ADR fee, and recurring cash flow limits. Oct 2027 PAOH $508M CPN redemption carries an estimated $50.8M withholding tax ($29.4M extension fee booked Q4 2026; 0.7375% coupon unchanged).
+            Figures convert from reported filings at <strong>6.67 CNY/USD</strong> (Dec 30, 2026 spot) using 86.67M basic ADSs (0.56% YE25 options/PSUs excluded). Day-1 TBV haircuts mark illiquid non-operating assets only (past-due FVTPL and Level 3 figures use the latest detailed disclosure: Jun 30, 2026): Bull, Base, and Bear mark $524M (100% past-due FVTPL); Distressed marks $785M (100% all L3 FVTPL). All four scenarios retain the $316M consolidated residual DTA remaining after Q4's guided write-down; full DTA elimination is tested separately in the unweighted Zero-DTA stress case. Capital allocation retains 14% &times; 70% of average PACF loans and 22% of SBO loans; 65% of remaining equity earns 1.8% post-tax treasury yield. PACF Tier-2 capital add-on stays flat at +1.8% of loans. Shareholder cash dividends reflect ordinary 10% PRC withholding tax, a $0.05/ADS annual ADR fee, and recurring cash flow limits. Oct 2027 PAOH $508M CPN redemption carries an estimated $50.8M withholding tax ($29.4M extension fee booked Q4 2026; 0.7375% coupon unchanged). Scenarios project net PACF and SBO loan balances, not gross origination volume; the credit paths are annual and do not resolve H1 2027.
           </p>
         </details>
       </div>
