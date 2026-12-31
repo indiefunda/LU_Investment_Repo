@@ -58,8 +58,7 @@ window.LU_DATA = {
     adrFee: 0.05,
     paohCpnUsd: 507.988,
     paohCpnWhtRmb: 338.8, // $50.8M (10% of $508.0M CPN at 6.67 FX)
-    cm3ToSboLossMult: 8.125, // 12 months * ~67.7% net-of-recovery flow-through (0.80% C-M3 -> 6.50% loss)
-    pacfNplStartPct: 1.30 // Q3 2026 PACF reported NPL starting point
+    cm3ToSboLossMult: 8.125 // 12 months * ~67.7% net-of-recovery flow-through (0.80% C-M3 -> 6.50% loss)
   },
 
   stateWeights: { downside: 0.25, bear: 0.25, base: 0.35, bull: 0.15 },

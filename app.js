@@ -1103,14 +1103,11 @@ function initValuationSandbox() {
     document.getElementById("valSboCm3").textContent =
       `${sboCm3Val.toFixed(2)}% (27E start ${sboStartCm3.toFixed(2)}% → 31E ${sboCm3Val.toFixed(2)}%; loss ${loss27Pct.toFixed(1)}% → ${loss31Pct.toFixed(1)}%)`;
     document.getElementById("valPacfCagr").textContent = `${params.pacfCagr.toFixed(1)}%`;
-    const pacfNplStart = window.LU_DATA.meta.pacfNplStartPct || 1.30;
-    const refPacfSpan = ref && Array.isArray(ref.pacfRoas) ? ref.pacfRoas[4] - ref.pacfRoas[0] : 0;
-    const pacfNplProgress = ref && Array.isArray(ref.pacfRoas) && Math.abs(refPacfSpan) > 1e-12
-      ? ref.pacfRoas.map(v => (v - ref.pacfRoas[0]) / refPacfSpan)
-      : smoothingWeights;
-    const pacfNplPath = pacfNplProgress.map(g => pacfNplStart + (pacfNplVal - pacfNplStart) * g);
+    const activePacfRoas = usePacfRoas ? ref.pacfRoas : shiftedPacfRoas;
+    const roal27Pct = activePacfRoas ? activePacfRoas[0] * 100 : pacfRoaVal;
+    const roal31Pct = activePacfRoas ? activePacfRoas[4] * 100 : pacfRoaVal;
     document.getElementById("valPacfNpl").textContent =
-      `${pacfNplVal.toFixed(2)}% (27E ${pacfNplPath[0].toFixed(2)}% → 31E ${pacfNplPath[4].toFixed(2)}%; implied RoAL ${pacfRoaVal.toFixed(2)}%)`;
+      `${pacfNplVal.toFixed(2)}% terminal NPL (27E RoAL ${roal27Pct.toFixed(2)}% → 31E ${roal31Pct.toFixed(2)}%)`;
     document.getElementById("valHaircut").textContent = `$${haircutUsdVal.toFixed(2)}B`;
     document.getElementById("valPayout").textContent = `${params.payout.toFixed(0)}%`;
     document.getElementById("valMult").textContent = `${params.exitPtbv.toFixed(2)}x`;

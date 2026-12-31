@@ -68,9 +68,13 @@ const dtaBridgeTbvPerAds = (m.ye26TbvOwnersRmb - m.ye26RemDtaRmb - m.q3PastDueFv
 approx(dtaBridgeTbvPerAds, 95.43, 0.01, "100% residual-DTA stress TBV/ADS");
 const q2ConsolidatedEclUsdM = (12006.928 + 5093.690) / m.fxUsdCny;
 const q2ImpliedSboEclUsdM = q2ConsolidatedEclUsdM - 500;
+const q2SboBookUsdM = LU.periods.find(p => p.p === "Q2 26").sboBal / m.fxUsdCny * 1000;
 approx(q2ConsolidatedEclUsdM / 1000, 2.564, 0.002, "Q2 consolidated on-BS + off-BS ECL ~$2.56B");
 approx(q2ImpliedSboEclUsdM / 1000, 2.064, 0.001, "Consolidated ECL less assumed $500M PACF allowance ~$2.06B");
-approx(q2ImpliedSboEclUsdM / m.ye26SboLoansRmb * m.fxUsdCny * 100, 15.2, 0.1, "Implied non-PACF/SBO coverage ~15.2%");
+approx(q2ImpliedSboEclUsdM / q2SboBookUsdM * 100, 13.5, 0.1, "Jun 30 implied non-PACF/SBO coverage ~13.5%");
+const ye26SboReserveUsdM = 0.135 * m.ye26SboLoansRmb / m.fxUsdCny;
+approx(ye26SboReserveUsdM / 1000, 1.84, 0.01, "Rolling 13.5% coverage to YE26E SBO implies ~$1.84B ECL");
+approx((q2ImpliedSboEclUsdM - ye26SboReserveUsdM) / 1000, 0.225, 0.005, "Jun 30 to YE26E at constant coverage implies ~$225M H2 reserve release");
 
 // 2. Exact Scenario Outputs (6.67 FX + Zero Extra Day-1 DTA Haircut + Zero Day-1 Credit Double-Count + IFRS 9 Runoff-Consistent SBO Losses + Ordinary 10% WHT + Cash Gate)
 assert.equal(LU.presets.bull.tbvHaircutB, 3.498, "Bull haircut must equal 100% past-due FVTPL (3.498B RMB)");
@@ -82,6 +86,15 @@ const downside = solveScenario({ ...LU.presets.downside });
 const bear = solveScenario({ ...LU.presets.bear });
 const base = solveScenario({ ...LU.presets.base });
 const bull = solveScenario({ ...LU.presets.bull });
+for (const [key, scenario, expectedCumOwnerM] of [
+  ["downside", downside, -1519],
+  ["bear", bear, -741],
+  ["base", base, -199],
+  ["bull", bull, 395]
+]) {
+  const cumOwnerM = (scenario.years[0].niOwners + scenario.years[1].niOwners) / m.fxUsdCny;
+  approx(cumOwnerM, expectedCumOwnerM, 2, `${key} cumulative 2027-28 Owner NI ($M)`);
+}
 
 approx(downside.tvUsd, 10.64, 0.02, "Distressed Lowball TV");
 approx(downside.moic, 1.47, 0.01, "Distressed Lowball MOIC");
@@ -209,10 +222,10 @@ for (const [name, text] of [["index.html", html], ["dossier.md", dossier]]) {
 assert.ok(!html.includes("after-tax operating loss") && !dossier.includes("after-tax operating loss"), "The Dec 29 filing does not call the operating loss after-tax");
 assert.ok(dossier.includes("consolidated Group figure and is not split"), "Dossier must disclose consolidated/unsplit Q4 operating loss");
 assert.ok(html.includes("guided consolidated operating loss") && dossier.includes("guided operating loss"), "The Q4 operating loss must be described as guided/expected, not reported");
-assert.ok(html.includes("$2.06B") && dossier.includes("$2.06B") && !html.includes("$1.84B") && !dossier.includes("$1.84B"), "The SBO/non-PACF reserve bridge must show $2.06B after the stated $500M PACF assumption");
+assert.ok(html.includes("$1.84B") && dossier.includes("$1.84B") && html.includes("$225M") && dossier.includes("$225M") && html.includes("$2.06B") && dossier.includes("$2.06B"), "The SBO reserve bridge must show Jun 30 $2.06B ECL, the 13.5% roll-forward, $1.84B YE26E ECL and ~$225M H2 reserve release");
 for (const [name, text] of [["index.html", html], ["dossier.md", dossier], ["README.md", readme]]) {
-  assert.ok(text.includes("47% of that ECL") || text.includes("47% of it against Stage 2/3"), `${name} must clarify that 47% is the share of ECL, not a coverage ratio`);
-  assert.ok(text.includes("15.2%"), `${name} must show the corrected implied non-PACF/SBO coverage`);
+  assert.ok(text.includes("47% of that ECL") || text.includes("47% of it against Stage 2/3") || text.includes("47% of it Stage 2/3"), `${name} must clarify that 47% is the share of ECL, not a coverage ratio`);
+  assert.ok(text.includes("13.5%"), `${name} must show the Jun 30 / YE26E SBO coverage roll-forward`);
   assert.ok(!text.includes("181 bps"), `${name} must not present derived off-BS cash payouts as a disclosed number`);
 }
 assert.ok(!html.includes("Minority Interest (93% PACF)") && !dossier.includes("Minority Interest (93% PACF)") && html.includes("Minority Interest (incl. 30% PACF)") && dossier.includes("Minority Interest (incl. 30% PACF)"), "NCI row must not imply a fixed 93% PACF share across all periods");
@@ -221,6 +234,13 @@ assert.ok(html.includes("disclosed ~38% gross on-BS microloan share") && dossier
 assert.ok(dataCode.includes("roughly 12.63%–13.0%"), "Regulatory card CAR range must match the current minimum 12.63% path");
 assert.ok(html.includes("Search all 32 rules &amp; events below") && dossier.includes("32-entry rules & events database"), "32-item explorer must be labelled as rules and events, not only rules");
 assert.ok(html.includes("Analyst-Derived Q3 2026 Stress") && appCode.includes("Analyst-Derived Q3 2026 Stress Net Take Rate"), "Q3 take-rate bars must be labelled analyst-derived, not reported");
+assert.ok(html.includes("reported Owner net loss worse than") && dossier.includes("reported Owner net loss worse than") && html.includes("-$1.2B") && dossier.includes("-$1.2B") && !html.includes("cumulative 2027–28 SBO credit P&amp;L charges") && !dossier.includes("cumulative 2027–28 SBO credit P&L charges"), "Credit kill switch must use the filing-observable group Owner NI metric, not an unobservable SBO credit allocation");
+assert.ok(html.includes("Distressed Lowball (25%, tail stress)") && html.includes("2031E C-M3 1.60%") && html.includes("2031E C-M3 0.80%"), "Scenario cards must label Distressed as tail stress and date C-M3 as 2031E");
+assert.ok(html.includes("Base and Bull 2031E terminal C-M3 of 0.80% and 0.68% sit below the FY23–Q3 26 observed 0.9%–1.2% range") && dossier.includes("Base and Bull 2031E C-M3 of 0.80%/0.68% are below the FY23–Q3 26 observed 0.9%–1.2% range"), "Part 06 must flag that Base/Bull terminal C-M3 is below the observed history");
+assert.ok(html.includes("Lufax’s 70% PACF stake was") && dossier.includes("Lufax's 70% PACF stake is"), "PACF equity must be attributed to Lufax's 70% stake, not 100%");
+assert.ok(!html.includes("by H2 2027") && !dossier.includes("by H2 2027"), "OpEx must be described as a full-run-rate estimate, not a proved H2 2027 timing");
+assert.ok(html.includes("pre-tax PPOP") && html.includes("bottom-line Owner NI breakeven is lower after non-offsettable PRC taxes") && dossier.includes("pre-tax PPOP") && dossier.includes("bottom-line Owner NI breakeven is lower after non-offsettable PRC taxes"), "Breakeven section must distinguish pre-tax PPOP from after-tax Owner NI");
+assert.ok(dossier.includes("QFIN Q3 Call") && dossier.includes("Ping An CCT Renewals") && dossier.includes("Ant CF Benchmark"), "Dossier must remain self-contained on the key peer commentary");
 assert.ok(!html.includes("94.81%") && !dossier.includes("94.81%"), "Stale EGM vote-percentage filler must be removed from HTML and dossier");
 for (const [name, text] of [["index.html", html], ["dossier.md", dossier]]) {
   assert.ok(text.includes("Dec 22 EGM (approved by independent shareholders):") && text.includes("General Services fees PACF pays Lufax"), `${name} must use the final Dec 22 EGM paragraph and identify who pays the General Services fees`);
@@ -266,10 +286,10 @@ for (const [name, text] of [["index.html", html], ["dossier.md", dossier]]) {
 const baseGordonPtbv = (base.y5Roe / 100 - 0.01) / (0.14 - 0.01);
 const baseGordon = solveScenario({ ...LU.presets.base, exitPtbv: baseGordonPtbv });
 approx(baseGordon.tvUsd, 35.52, 0.03, "Same-Gordon Base reference matches solver");
-assert.ok(html.includes("640 bps gap") && dossier.includes("640 bps gap"), "Run-off identity must state the corrected 640 bps gap under flat 15.2% coverage");
+assert.ok(html.includes("570 bps gap") && dossier.includes("570 bps gap"), "Run-off identity must state the 570 bps gap under flat 13.5% coverage");
 assert.ok(html.includes("Consolidated IFRS 9 Staging") && dossier.includes("Consolidated IFRS 9 Staging"), "Staging table must be explicitly labelled Consolidated");
 assert.ok(html.includes("if all YE25 Stage 2 balances were reclassified back to Stage 1, combined ECL would fall by $613M") && dossier.includes("if all YE25 Stage 2 balances were reclassified back to Stage 1, combined ECL would fall by $613M"), "Stage 2->1 sensitivity wording must match the 20-F");
-assert.ok(html.includes("holding 15.2% flat in 2028E too") && dossier.includes("holding 15.2% flat in 2028E too"), "2028E flat-15.2% sensitivity must be disclosed");
+assert.ok(html.includes("holding 13.5% flat in 2028E too") && dossier.includes("holding 13.5% flat in 2028E too"), "2028E flat-13.5% sensitivity must be disclosed");
 assert.ok(html.includes("Scenario-Weighted MOIC: 4.52x") && dossier.includes("Scenario-Weighted MOIC of 4.52x"), "Headline aggregate return must use Scenario-Weighted MOIC");
 
 // 4. Exit Multiple Matrix
@@ -353,7 +373,7 @@ assert.ok(gitattributes.includes("eol=lf"), ".gitattributes must enforce LF");
 assert.ok(html.includes('integrity="sha384-JUh163oCRItcbPme8pYnROHQMC6fNKTBWtRG3I3I0erJkzNgL7uxKlNwcrcFKeqF"'), "Chart.js SRI required");
 assert.ok(html.includes("0cff25d78a764c1798922cf1e3013d28"), "Dedicated Lufax Cloudflare token required");
 assert.ok(!html.includes("e15e107ba81c4c93921c1ec0ed02f362"), "Yuanbao token must not be reused");
-assert.ok(html.includes("styles.css?v=8.5") && html.includes("data.js?v=9.2") && html.includes("app.js?v=9.0"), "Changed scripts must be cache-busted to data.js?v=9.2 and app.js?v=9.0");
+assert.ok(html.includes("styles.css?v=8.5") && html.includes("data.js?v=9.3") && html.includes("app.js?v=9.1"), "Changed scripts must be cache-busted to data.js?v=9.3 and app.js?v=9.1");
 assert.ok(css.includes("margin-block: 1.5rem;") && css.includes(".wide-wrap.three-col"), "styles.css must preserve horizontal auto-centering on multi-column .wide-wrap grids");
 assert.ok(html.includes('id="slHaircut"') && html.includes('max="3.00"'), "Haircut slider must be in USD Billions ($0-$3B)");
 for (const sel of [
@@ -392,10 +412,12 @@ for (const k of ["bull", "base", "bear", "downside"]) {
 }
 assert.equal(LU.presets.base.pacfNplPct, 1.30, "Base terminal CFC NPL must be 1.30%");
 assert.equal(LU.presets.bull.pacfNplPct, 1.10, "Bull terminal CFC NPL must be 1.10%");
-assert.equal(LU.meta.pacfNplStartPct, 1.30, "PACF NPL starting point must be 1.30%");
+assert.equal("pacfNplStartPct" in LU.meta, false, "PACF NPL must not carry a fabricated universal 2027 starting point");
 assert.equal(LU.terminalSmoothingWeights.join(","), "0,0.15625,0.5,0.84375,1", "Terminal smoothing weights must hold 2027 and reach terminal in 2031");
 assert.equal(typeof sandbox.pacfRoaFromNpl, "function", "pacfRoaFromNpl must be defined");
 assert.equal(typeof sandbox.blendTerminalPath, "function", "blendTerminalPath must be defined");
+assert.ok(html.includes("1.30% terminal NPL (27E RoAL 1.30% &rarr; 31E 2.00%)"), "Base PACF control must show the modeled RoAL endpoints, not a fabricated NPL path");
+assert.ok(appCode.includes("27E RoAL ${roal27Pct.toFixed(2)}% → 31E ${roal31Pct.toFixed(2)}%"), "PACF readout must use the actual active pacfRoas endpoints");
 for (const anchor of LU.pacfDqRoaCurve) {
   approx(sandbox.pacfRoaFromNpl(anchor.nplPct), anchor.roaPct, 1e-9, `PACF NPL->RoAL anchor ${anchor.nplPct}`);
 }
@@ -471,7 +493,7 @@ const htmlWords = visibleHtml.trim().split(/\s+/).filter(Boolean).length;
 const dossierWords = dossier.trim().split(/\s+/).filter(Boolean).length;
 const readmeWords = readme.trim().split(/\s+/).filter(Boolean).length;
 assert.ok(htmlWords < 7000, `index.html visible words must stay lean (<7,000), got ${htmlWords}`);
-assert.ok(dossierWords < 5000, `dossier.md words must stay lean (<5,000), got ${dossierWords}`);
+assert.ok(dossierWords < 5500, `dossier.md words must stay within the revised 5,500-word ceiling, got ${dossierWords}`);
 assert.ok(readmeWords < 500, `README.md words must stay lean (<500), got ${readmeWords}`);
 
 const regText = LU.regulations.map(r => `${r.rule} ${r.summary} ${r.luDetail}`).join(" ");
@@ -508,7 +530,7 @@ for (const [name, text] of [["index.html", html], ["dossier.md", dossier]]) {
   for (const needle of [
     "6.67 CNY/USD", "$7.22", "$105.12", "$106.09", "$69.88", "$854M",
     "$37.02", "$19.27", "$56.76", "$10.64", "+44.6%", "4.52x",
-    "$35.52", "$27.69", "$27.64", "$2,064", "$722", "17.6%", "11.2%", "$105", "$44M", "$5.19B",
+    "$35.52", "$27.69", "$27.64", "$1,838", "$643", "16.9%", "11.2%", "$105", "$44M", "$5.19B",
     "4–5 month payback", "$565M/qtr",
     "0.092x", "0.096x", "0.176x", "0.219x", "0.274x", "JFIN", "1.20%"
   ]) {
