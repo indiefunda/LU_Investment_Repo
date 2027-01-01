@@ -306,3 +306,21 @@ Added a three-tab section `#triangulation` with **Normalized Credit-Cycle**, **N
   - **Combined public prose:** `10,953` → **`9,395`** (**−1,558 words**, −14.2%)
 - **Model & QA guards:** Zero valuation or formula changes (`$10.64 / $19.27 / $37.02 / $56.76 / 4.52x / +32.6% / $35.52 / $27.69 / $27.64`). Updated `review/verify_site.mjs` cache-buster to `app.js?v=9.2`, aligned brittle verbatim string checks to compacted factual anchors, and added defensive auditor-talk phrases to `forbiddenMeta`. Full `node review/verify_site.mjs` suite passes.
 
+---
+
+## 22. PAObank profitability inflection & five precision updates (`data.js?v=9.4`, `app.js?v=9.2`)
+
+- **PAObank (Ping An Digital Bank) modeling:** H1 2026 Note 27 shows segment loss narrowed −69% YoY to **−$4.6M** on **$2.04B** assets (total income +74% YoY to $19.3M; credit impairments −50% to −$2.3M). Updated **Base `corpDrags`** (`[-200, -80, 20, 80, 120]` RMB M, flipping from −$81M incl. $50.8M CPN WHT in 2027E to **+$18M by 2031E**) and **Bull `corpDrags`** (`[-150, 0, 100, 160, 220]` RMB M, flipping from −$73M incl. WHT in 2027E to **+$33M by 2031E**). **Distressed (`0.15x` / `$10.64`) and Bear (`0.20x` / `$19.27`) are unchanged.**
+- **Recomputed outputs (6.67 FX, $7.22 entry):**
+  - Base (35%): **`$37.23`** (+45.5% IRR, 5.95x MOIC, $59,457 / $10k, +$5.70 cum. divs; 2027E −$433M, 2028E +$259M / +$0.86* gated div, 2031E +$516M, TBV $106.36, 5.6% ROTCE, 6.2x P/E, 2027–28 cum. NI −$174M, two-state blend 4.83x / $48,277).
+  - Bull (15%): **`$57.19`** (+62.2% IRR, 9.46x MOIC, +$11.14 divs; 2027E −$8M, 2027–28 +$427M, 2031E +$749M, TBV $114.37, 6.6x P/E).
+  - Scenario-Weighted (25/25/35/15): **`4.57x` MOIC** (`$45,709` / `$10k`) | Weighted avg scenario IRR **`+33.0%`**.
+  - Same-Gordon stress (14% CoE / 1% g, unweighted): Base **`$37.64`** (0.35×) → +60 bps **`$29.81`** (0.29×, −$7.83 / −20.8%) → +100% DTA write-off **`$29.76`** (0.30×, −$7.88 / −20.9% cum., −$0.05 incr.).
+- **Five tight prose/label updates:**
+  1. Part 02 Card 1 adds PAObank H1 2026 (−$4.6M), $154M (2025–26) HKMA Basel III growth capital, Q4 offshore outlays (~$562M), and Oct 2027 CPN onshore upstreaming; TBV ladder note clarifies `$180M Op/NCI = $172M op loss + ~$8M PACF NCI`.
+  2. Part 03 & Part 07 fix pre-tax PPOP breakeven from `~$565M/qtr` to **`~$470M–$480M/qtr`** (matching 2027E modeled ~$735M/qtr rev and ~$263M/qtr OpEx ex-sev.), add runoff-collection attrition risk during sales exits, add the 6.5%–7.5% PACF ECL sensitivity (12.0%–12.6% Jun 30 SBO / $1.63B–$1.72B YE26E), and clarify `12 monthly Current→M3 cohorts/yr`.
+  3. Part 05 adds `-100 bps PACF APR ≈ -71 bps standalone / -50 bps owner RoAL`.
+  4. Part 06 renames `PACF NI` → **`PACF Owner NI`**, notes pre-slump Q4 2021 C-M3 `0.5%`, and caveats flat `0.07x` TBV (+14.6% IRR with divs vs. **`+1.8%` IRR if divs stay $0**).
+  5. Word counts: HTML **4,602**, Dossier **4,679**, README **414**. Full `node review/verify_site.mjs` passes.
+
+
