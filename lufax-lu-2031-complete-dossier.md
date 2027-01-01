@@ -58,9 +58,9 @@ Headline consolidated losses obscure the split between Lufax's shrinking legacy 
 | Loans / Originations | $7.51B / $14.32B | **$8.94B / $17.95B** | **$10.57B (+20% YoY) / $5.95B Q3 (+25%)** |
 | NPL / CAR | 1.2% | **1.2%** | **1.3% NPL (Q3) / 14.1% CAR (Jun 26)** |
 
-Q3 total NCI fell to $6M (~0.8% ann. RoAL proxy vs. FY25 2.18% and H1 26 ~2.15%), reflecting Day-1 ECL on +25% growth and Zhongshi Credit's separate NCI (PACF was 93.1% of FY25 NCI profit, 99.4% of NCI equity). Base models PACF RoAL recovering from 1.30% (2027E) to 2.00% (2029E).
+PACF does not report standalone quarterly profit. Using Lufax's Minority Interest line (mostly Ping An's 30% cut of PACF), Q3 implied return on loans dipped to ~0.8% (vs. 2.18% FY25 / ~2.15% H1 26), dragged down by upfront Day-1 reserves on +25% loan growth. Base models a conservative 1.30% in 2027E, recovering to 2.00% by 2029E.
 
-**Governance & Workforce:** Six directors — five independent (83%), chaired by Dicky Peter Yip, no current Ping An employees (three INEDs retain historical/affiliate ties). CEO Xiang Ji (ex-McKinsey), CFO Jia Liu, and CRO Jianbo Cheng (ex-Ant/JD/FICO) lead **29,136 staff** (Jun 30, 2026; -25% vs. YE23's 38,725; 20,829 sales, 4,056 collections).
+**Governance & Workforce:** Six directors — five independent (83%), chaired by Dicky Peter Yip, no current Ping An employees (three INEDs retain historical/affiliate ties). CEO Xiang Ji (ex-McKinsey), CFO Jia Liu (ex-CFO CITIC aiBank & Yiren Digital; ex-PwC), and CRO Jianbo Cheng (ex-Ant/JD/FICO) lead **29,136 staff** (Jun 30, 2026; -25% vs. YE23's 38,725; 20,829 sales, 4,056 collections).
 
 ---
 
@@ -71,7 +71,7 @@ Q3 total NCI fell to $6M (~0.8% ann. RoAL proxy vs. FY25 2.18% and H1 26 ~2.15%)
 3. **Dec 29 Reset:** Preliminary Q4 write-down (unaudited and subject to adjustment): **$1.42B** goodwill/intangibles (zero TBV hit) and **$825M** retail-credit DTA, leaving ~**$84M** combined goodwill/intangibles and ~**$316M** consolidated residual DTA (**$241M–$391M** range; no SBO/PACF split). Weighted scenarios retain $316M; a separate stress writes it off.
 4. **Illiquid L3:** Of **$6.28B** investments (+$3.19B cash, $2.38B restricted), **$785M** are Level 3 FVTPL — **$524M** on **$1.17B** past-due trusts/debt (latest detailed disclosure: Jun 30, 2026). Another **$570M** secures repos.
 5. **Audit:** PwC's FY22–23 opinions could no longer be relied upon. HKEX halted trading 20 months (resumed Sep 2026); EY issued an **adverse ICFR opinion** (YE25).
-6. **Control:** Ping An owns **66.85%**; Tun Kung **6.87%**. Rule 2.10 requires **2.63% ($16.5M)** to block a scheme if Tun Kung is ruled in concert, or **3.315% ($20.7M)** if not; does not block delisting or zero dividends.
+6. **Control:** Ping An owns **66.85%** and controls the board, dividends, and NYSE listing. Under Hong Kong's **SFC Rule 2.10**, minority holders owning **2.6%–3.3% ($16.5M–$20.7M**, depending on whether 6.87% employee vehicle Tun Kung counts as independent) can veto a forced lowball buyout.
 
 ### Post-Dec-29 Tangible Book Value Stress Ladder (USD)
 
@@ -97,13 +97,13 @@ Q3 total NCI fell to $6M (~0.8% ann. RoAL proxy vs. FY25 2.18% and H1 26 ~2.15%)
 | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
 | FY24 Actual | $33.37B | $1,780 | 5.3% | $176 | — | 35,875 staff; $53M total leases |
 | FY25 Actual | $21.83B | $1,306 | 6.0% | $222 | — | 33,163 staff; $970M payroll (60% OpEx); $44M leases |
-| Q3 26 (Ann.) | $14.87B | $997 | 6.7% | $275 | in S&M | 29,136 staff (-4,027 cut in H1 26) |
+| Q3 26 (Ann.) | $14.87B | $997 | 6.7% | $275 | Undisclosed | 29,136 staff (-4,027 cut in H1 26) |
 | **2027E Base** | $11.23B | $730 | 6.5% | $324 | **$105** | Sticky exit-year lag + Q1–H1 regional layoffs |
-| **2028E Base** | $7.53B | $339 | 4.5% | $379 | $0 | Full-year savings land; GAAP profit returns |
+| **2028E Base** | $7.53B | $339 | 4.5% | $379 | $0 | Full-year H1 27 cuts, lower sales commissions & PACF reallocation; profit returns |
 | **2029E Base** | $5.58B | $212 | 3.8% | $441 | $0 | Core SBO profitable; payout normalizes after the 2028 cash gate |
 | **2031E Base** | **$4.45B** | **$156** | **3.5%** | **$586** | **$0** | **-$574M/yr lower SBO OpEx vs. 2027E** |
 
-**Cost Structure & Breakeven (Est.):** Payroll (**$970M** FY25 vs. **$44M** rent across 404 offices) drives >90% of savings; headcount fell 4,027 in H1 2026 (-39.7% wages YoY) and Q2 Core OpEx hit **$296M/qtr** (vs. $339M Q3). Exiting unprofitable SBO regions (est. ~10k–12k staff, mostly sales vs. 4,056 collectors — watch runoff-collection attrition; **$105M** severance, **4–5 month payback**; Dec 29 6-K sets no numeric exit budget) targets ~**$255M/qtr** run-rate OpEx. On 2027E's shrinking base (~$735M/qtr rev, ~$263M/qtr OpEx ex-sev.), pre-tax PPOP breakeven sits near ~**$470M–$480M/qtr** (bottom-line Owner NI breakeven sits lower after PRC subsidiary taxes). Base turns full-year profitable in **2028E (+$253M** vs. -$433M in 2027E).
+**Cost Structure & Breakeven (Est.):** Payroll (**$970M** FY25 vs. **$44M** rent) drives >90% of savings; H1 2026 cut 4,027 staff (**-24.6%** total payroll YoY) and Q2 OpEx hit **$296M/qtr** before Q3 rebounded to $339M on higher G&A. Regional SBO exits (~10k–12k staff, mostly sales vs. 4,056 collectors — watch collection attrition; **$105M** severance, **4–5 month payback**; Dec 29 6-K sets no numeric exit budget) target ~**$255M/qtr** OpEx, putting 2027E lending pre-tax PPOP breakeven near ~**$470M–$480M/qtr** (after-tax Owner NI breakeven sits lower). Base turns profitable in **2028E (+$253M** vs. -$433M in 2027E).
 
 ### 3.2 Why Shrinking SBO Buffers 2027 Provisions (IFRS 9)
 
@@ -121,7 +121,7 @@ Consolidated Jun 30 ECL totaled **$2.56B** (**47% of ECL** against Stage 2/3; St
 | **2030E** | $4.96B → $4.46B | $496 | 6.8% ($320) | 8.8% ($414) | $94 | $401 (9.0%) |
 | **2031E** | $4.46B → $4.46B | $401 | 6.5% ($290) | 6.5% ($290) | $0 | $401 (9.0%) |
 
-Accounting identity (`Implied Net CO = Open ECL + P&L Charge − End ECL`). Holding 13.5% flat in 2028E trims 2028E reserve draw from $482M to $358M (13.6% implied net CO). PACF credit cost sits inside standalone RoAL. Scenario P&L loss paths: **Bull** `8.5% → 5.5%`, **Base** `11.2% → 6.5%`, **Bear** `12.5% → 8.5%`, **Distressed** `14.5% → 16.0%`.
+Accounting identity (`Implied Net CO = Open ECL + P&L Charge − End ECL`). Holding 13.5% flat in 2028E trims 2028E reserve draw from $482M to $358M (13.6% implied net CO). PACF credit cost sits inside standalone RoAL. Runoff adverse selection (+100 bps ending coverage on $8.85B) would trim 2027E release by $89M. Scenario P&L loss paths: **Bull** `8.5% → 5.5%`, **Base** `11.2% → 6.5%`, **Bear** `12.5% → 8.5%`, **Distressed** `14.5% → 16.0%`.
 
 ### 3.3 Jun 30, 2026 Consolidated IFRS 9 Staging ($M USD)
 
@@ -221,7 +221,7 @@ China's regulators dramatically tightened rules on unlicensed loan facilitators 
 
 ### Scenario Credit & Delinquency Assumptions (Q3 2026 Actual SBO C-M3: 1.20%)
 
-| Scenario (Wt) | SBO C-M3 (27E→31E) | SBO P&L Loss | PACF NPL / RoAL | 2027E Sev. | 2027E / 2031E NI | Exit |
+| Scenario (Wt) | SBO C-M3 (27E→31E) | SBO Credit Loss (27E→31E) | PACF NPL / RoAL | 2027E Sev. | 2027E / 2031E NI | Exit |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Distressed (25%) | 1.35% → 1.60% | 14.5% → 16.0% | 1.8%+ / 1.00% | $210M | -$1,048M / -$160M | 0.15x |
 | Bear (25%) | 1.28% → 1.05% | 12.5% → 8.5% | 1.5% / 1.60% | $165M | -$708M / +$266M | 0.20x |

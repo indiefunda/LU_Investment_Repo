@@ -239,7 +239,7 @@ assert.ok(html.includes("Distressed Lowball (25%, tail stress)") && html.include
 assert.ok(html.includes("0.80%") && html.includes("0.68%") && html.includes("0.9%–1.2%") && html.includes("below history") && dossier.includes("0.80%") && dossier.includes("0.68%") && dossier.includes("0.9%–1.2%") && dossier.includes("below history"), "Part 06 must flag that Base/Bull terminal C-M3 is below the observed history");
 assert.ok(html.includes("Lufax’s 70% PACF stake was") && dossier.includes("Lufax's 70% PACF stake is"), "PACF equity must be attributed to Lufax's 70% stake, not 100%");
 assert.ok(!html.includes("by H2 2027") && !dossier.includes("by H2 2027"), "OpEx must be described as a full-run-rate estimate, not a proved H2 2027 timing");
-assert.ok(html.includes("pre-tax PPOP") && html.includes("bottom-line Owner NI breakeven") && dossier.includes("pre-tax PPOP") && dossier.includes("Owner NI breakeven"), "Breakeven section must distinguish pre-tax PPOP from after-tax Owner NI");
+assert.ok(html.includes("pre-tax PPOP") && html.includes("after-tax Owner NI breakeven") && dossier.includes("pre-tax PPOP") && dossier.includes("after-tax Owner NI breakeven"), "Breakeven section must distinguish pre-tax PPOP from after-tax Owner NI");
 assert.ok(dossier.includes("QFIN Q3 Call") && dossier.includes("Ping An CCT Renewals") && dossier.includes("Ant CF Benchmark"), "Dossier must remain self-contained on the key peer commentary");
 assert.ok(!html.includes("94.81%") && !dossier.includes("94.81%"), "Stale EGM vote-percentage filler must be removed from HTML and dossier");
 for (const [name, text] of [["index.html", html], ["dossier.md", dossier]]) {
@@ -512,7 +512,7 @@ const forbiddenMeta = [
   "recurring cash flow limits", "only major peer", "93% PACF",
   "half Ant CF", "all adjustable", "outExpIrr", "Modeled Cost Structure",
   "this is an analyst", "This is an accounting identity conditional",
-  "not a company figure", "not a disclosed reserve path", "not the annual model’s output"
+  "not a company figure", "not a disclosed reserve path", "not the annual model’s output", "-39.7% wages YoY"
 ];
 for (const [name, text] of [["index.html", visibleHtml], ["dossier.md", dossier], ["README.md", readme], ["regulations", regText], ["app.js", appCode]]) {
   for (const bad of forbiddenMeta) {
@@ -531,7 +531,7 @@ for (const [name, text] of [["index.html", html], ["dossier.md", dossier]]) {
     "6.67 CNY/USD", "$7.22", "$105.12", "$106.09", "$69.88", "$854M",
     "$37.11", "$19.27", "$56.97", "$10.64", "+45.1%", "4.54x",
     "$36.05", "$28.22", "$28.17", "$1,838", "$643", "16.9%", "11.2%", "$105", "$44M",
-    "4–5 month payback", "$470M–$480M/qtr", "PACF Owner NI", "PAObank", "-$4.6M", "71 bps", "Q4 2021", "incl. retained cash",
+    "4–5 month payback", "$470M–$480M/qtr", "PACF Owner NI", "PAObank", "-$4.6M", "71 bps", "Q4 2021", "incl. retained cash", "-24.6%", "CITIC aiBank", "Yiren Digital", "SBO Credit Loss",
     "0.092x", "0.096x", "0.176x", "0.219x", "0.274x", "JFIN", "1.20%"
   ]) {
     assert.ok(text.includes(needle), `${name} must contain verified USD anchor: ${needle}`);
