@@ -27,7 +27,7 @@ Lufax is exiting unprofitable small-business (SBO) regions and reallocating capi
 
 Headline consolidated losses obscure the split between Lufax's shrinking legacy small-business lender (**SBO / Ping An Rongyi**) and its growing, profitable, licensed consumer finance arm (**PACF**), which already supplies 68% of new originations.
 
-- **Dec 22 EGM (approved by independent shareholders):** The cap on General Services fees PACF pays Lufax for labor, credit-information and technology services rises from $0.62B in 2026 to $0.83B in 2027 and $1.05B in 2028. The guarantee cap—the maximum monthly-average principal Lufax's guarantee unit may guarantee for PACF borrowers—rises from $4.21B to $4.65B and $5.45B. Lufax may place up to $1.50B on deposit with PACF at an expected 2.5% interest rate, unchanged from 2026. The cap on Lufax's own money invested in Ping An wealth-management products is cut 66% from $622M to $210M. The 2027-only cap on fees Ping An P&C pays Lufax for managing Ping An P&C's credit-guarantee insurance customers' accounts is cut 46% from $129M to $70M. The combined cap on ordinary and interbank deposits Lufax can place with Ping An Bank falls from $5.48B to $5.19B; it is a cash-management limit, not funding for PACF.
+- **Dec 22 EGM (approved by independent shareholders):** The cap on General Services fees PACF pays Lufax for labor, credit-information and technology services rises from $0.62B in 2026 to $0.83B in 2027 and $1.05B in 2028. The guarantee cap—the maximum monthly-average principal Lufax's guarantee unit may guarantee for PACF borrowers—rises from $4.21B to $4.65B and $5.45B. Lufax may place up to $1.50B on deposit with PACF at an expected 2.5% interest rate, unchanged from 2026.
 - **Dec 29, 2026 Profit Warning & Pivot (6-K):** Guided **$2.42B Q4 net loss** midpoint: **$1.42B** non-cash goodwill/intangibles, **$825M** non-cash DTA write-down, and **$172M** guided operating loss (consolidated Group figure, not split by segment), driven by higher credit impairments. Board approved exiting unprofitable SBO regions, cutting overhead, and reallocating capital to PACF.
 
 ### Consolidated P&L & Loan Balances ($M USD; Balances $B)
@@ -85,7 +85,7 @@ Q3 total NCI fell to $6M (~0.8% ann. RoAL proxy vs. FY25 2.18% and H1 26 ~2.15%)
 | Less: Extra -10% SBO Shock ($1.36B) + $180M Severance | ($1.54B) | $6.73B | $77.64 | 10.8x (0.093x) |
 | **Less: 10% Tax / Repatriation Overlay *(Severe Stress TBV)*** | **($0.67B)** | **$6.06B** | **$69.88** | **9.7x (0.103x)** |
 
-*Standard TBV and Base Start retain the $316M residual DTA; from the 100% DTA write-off row onward, haircuts compound cumulatively. $180M Op/NCI = $172M consolidated op loss + ~$8M positive PACF NCI. Past-due FVTPL ($524M) and Level 3 marks use Jun 30 disclosures on the Sep 30 equity base. Distributions remain constrained by subsidiary capital rules, guarantee liquidity floors, and $261M of non-past-due Level 3 assets.*
+*Standard TBV and Base Start retain the $316M residual DTA; from the 100% DTA write-off row onward, haircuts compound cumulatively. $180M Op/NCI (higher Q4 provisions: $172M guided op loss + ~$8M PACF NCI) is already deducted from real TBV ($105.12). Past-due FVTPL ($524M) and Level 3 marks use Jun 30 disclosures on the Sep 30 equity base. Distributions remain constrained by subsidiary capital rules, guarantee liquidity floors, and $261M of non-past-due Level 3 assets.*
 
 ---
 
@@ -109,7 +109,7 @@ Q3 total NCI fell to $6M (~0.8% ann. RoAL proxy vs. FY25 2.18% and H1 26 ~2.15%)
 
 Under IFRS 9: **`P&L Credit Impairment = Net Charge-Offs + Ending ECL − Opening ECL`**.
 
-Consolidated Jun 30 ECL totaled **$2.56B** (**47% of ECL** against Stage 2/3; Stage 1 coverage **5.2%–6.7%**). Less an assumed ~**$500M (~5%)** PACF allowance leaves ~**$2.06B** on Jun 30 SBO (**$15.28B**, **13.5%** coverage); rolling 13.5% across H2's -10.9% contraction onto YE26E SBO ($13.61B) implies ~**$1.84B** YE26E ECL (~**$225M** H2 release; at 6.5%–7.5% PACF ECL, Jun 30 SBO coverage is 12.0%–12.6%, trimming YE26E SBO ECL to $1.63B–$1.72B). Holding **13.5%** flat through 2027E's **35%** contraction frees **$643M** purely from lower volume — a **570 bps gap** between the 11.2% P&L charge and 16.9% implied net charge-offs (lagged write-offs from larger 2025–2026 cohorts over a shrinking $11.23B average book).
+Consolidated Jun 30 ECL totaled **$2.56B** (**47% of ECL** against Stage 2/3; Stage 1 coverage **5.2%–6.7%**). Less an assumed ~**$500M (~5%)** PACF allowance leaves ~**$2.06B** on Jun 30 SBO (**$15.28B**, **13.5%** coverage); rolling 13.5% across H2's -10.9% contraction onto YE26E SBO ($13.61B) implies ~**$1.84B** YE26E ECL (~**$225M** H2 release; at 6.5%–7.5% PACF ECL, Jun 30 SBO coverage is 12.0%–12.6%, trimming YE26E SBO ECL to $1.63B–$1.72B). Holding **13.5%** flat through 2027E's **35%** contraction frees **$643M** purely from lower volume — a **570 bps gap** between the 11.2% P&L charge and 16.9% implied net charge-offs (lagged write-offs from larger 2025–2026 cohorts plus early-2027 delinquency friction in smaller exiting regions over a shrinking $11.23B average book).
 
 #### Base Case IFRS 9 SBO Reserve Identity ($M USD; Est. Opening $13.61B @ 13.5%)
 
@@ -180,7 +180,7 @@ China's regulators dramatically tightened rules on unlicensed loan facilitators 
 
 - **Originations vs. Earnings:** Unlicensed peers cut Q3 originations **-41% to -87% YoY** (QFIN guided Q4 profit -67% to -77%); Lufax grew **+2.5% total (PACF +25.2%)**, absorbing Day-1 IFRS 9 provisions now so performing cohorts pay off as credit normalizes.
 - **QFIN Q3 Call:** CFO Alex Xu stated verbatim: *"we believe it is impossible to maintain a 3% take rate going forward"* — QFIN's on-BS microloan book ($4.89B net, 35% of balance / 57% of revenue) must reprice toward **4x LPR (12%)** by end-2027.
-- **Ping An CCT Renewals:** Approved caps summarized in Part 1 (PACF deposits $1.50B at ~2.5%; guarantee cap $4.65B/$5.45B; General Services $0.83B/$1.05B vs. $249M FY25; WM -66% to $210M; P&C -46% to $70M; Ping An Bank deposit limit $5.19B).
+- **Ping An CCT Renewals:** Approved caps summarized in Part 1 (PACF deposits $1.50B at ~2.5%; guarantee cap $4.65B/$5.45B; General Services $0.83B/$1.05B vs. $249M FY25).
 - **Ant CF Benchmark:** $46.8B total assets (not loan balance), $3.23B FY25 revenue, $466M net profit (10.9% ROE).
 
 ### Mature Unit Economics Comparison (% of Avg. Loan Balance, Annualized)

@@ -247,9 +247,7 @@ for (const [name, text] of [["index.html", html], ["dossier.md", dossier]]) {
   assert.ok(text.includes("rises from $0.62B in 2026 to $0.83B in 2027 and $1.05B in 2028"), `${name} must show the General Services cap direction from 2026`);
   assert.ok(text.includes("rises from $4.21B to $4.65B and $5.45B"), `${name} must show the guarantee cap direction from 2026`);
   assert.ok(text.includes("$1.50B") && text.includes("unchanged from 2026"), `${name} must show the shareholder-deposit cap is unchanged`);
-  assert.ok(text.includes("cut 66% from $622M to $210M"), `${name} must show the wealth-management cap cut from 2026`);
-  assert.ok(text.includes("cut 46% from $129M to $70M"), `${name} must show the 2027-only P&C fee cap cut from 2026`);
-  assert.ok(text.includes("falls from $5.48B to $5.19B") && text.includes("cash-management limit, not funding for PACF"), `${name} must show the Ping An Bank deposit cap decline and distinguish it from PACF funding`);
+  assert.ok(!text.includes("$622M to $210M") && !text.includes("$129M to $70M") && !text.includes("$5.48B to $5.19B"), `${name} must not retain the removed non-core CCT cap sentences`);
   assert.ok(!text.includes("86.67M ADSs confirmed") && !text.includes("relocating HQ to Zhangjiang"), `${name} must not carry the removed ADS-confirmation/HQ parenthetical`);
   assert.ok(!text.includes("Cap details (2027 / 2028):") && !text.includes("ceilings, not new money") && !text.includes("not evidence of stronger demand") && !text.includes("They add no new cash to Lufax"), `${name} must not retain the removed takeaway/commentary or separate cap-details paragraph`);
   assert.ok((text.includes("General Services fee cap paid by PACF to Lufax") || text.includes("General Services fees PACF pays Lufax")) && !text.includes("wealth-management exposure"), `${name} must state the fee direction and treat the wealth-management cut as a cap, not actual exposure`);
@@ -532,7 +530,7 @@ for (const [name, text] of [["index.html", html], ["dossier.md", dossier]]) {
   for (const needle of [
     "6.67 CNY/USD", "$7.22", "$105.12", "$106.09", "$69.88", "$854M",
     "$37.11", "$19.27", "$56.97", "$10.64", "+45.1%", "4.54x",
-    "$36.05", "$28.22", "$28.17", "$1,838", "$643", "16.9%", "11.2%", "$105", "$44M", "$5.19B",
+    "$36.05", "$28.22", "$28.17", "$1,838", "$643", "16.9%", "11.2%", "$105", "$44M",
     "4–5 month payback", "$470M–$480M/qtr", "PACF Owner NI", "PAObank", "-$4.6M", "71 bps", "Q4 2021", "incl. retained cash",
     "0.092x", "0.096x", "0.176x", "0.219x", "0.274x", "JFIN", "1.20%"
   ]) {
