@@ -17,9 +17,9 @@ Lufax is exiting unprofitable small-business (SBO) regions and reallocating capi
 | **YE26E Reported Book / Tangible Book** | **$106.09 / $105.12** | $9.19B / $9.11B after Dec 29 Q4 reset (**0.069x P/TBV**) |
 | **PACF Stake (70% Equity, Sep 30)** | **$854M** | **1.36x** entire market cap (17.8% FY25 ROE, 1.3% NPL) |
 | **SBO ECL Reserve (YE26E)** | **$1.84B** | Est. 13.5% of YE26E non-PACF/SBO ($13.61B) |
-| **Base 2031 Target (35%)** | **$37.23 (+$5.70 divs)** | **+45.5% IRR** / **5.95x MOIC** at 0.35x TBV (6.2x P/E) |
-| **Scenario-Weighted Result (25/25/35/15)** | **4.57x MOIC** | $45,709 per $10k invested (weighted avg. scenario IRR: +33.0%) |
-| **+60 bps Credit / 100% Residual-DTA Write-Off** | **$29.81 / $29.76** | Same Gordon basis (Base $37.64; 14% CoE / 1% g) |
+| **Base 2031 Target (35%)** | **$37.11 (+$5.47 divs)** | **+45.1% IRR** / **5.90x MOIC** at 0.35x TBV (6.5x P/E) |
+| **Scenario-Weighted Result (25/25/35/15)** | **4.54x MOIC** | $45,431 per $10k invested (weighted avg. scenario IRR: +32.8%) |
+| **+60 bps Credit / 100% Residual-DTA Write-Off** | **$28.22 / $28.17** | Same Gordon basis (Base $36.05; 14% CoE / 1% g) |
 
 ---
 
@@ -103,7 +103,7 @@ Q3 total NCI fell to $6M (~0.8% ann. RoAL proxy vs. FY25 2.18% and H1 26 ~2.15%)
 | **2029E Base** | $5.58B | $212 | 3.8% | $441 | $0 | Core SBO profitable; payout normalizes after the 2028 cash gate |
 | **2031E Base** | **$4.45B** | **$156** | **3.5%** | **$586** | **$0** | **-$574M/yr lower SBO OpEx vs. 2027E** |
 
-**Cost Structure & Breakeven (Est.):** Payroll (**$970M** FY25 vs. **$44M** rent across 404 offices) drives >90% of savings; headcount fell 4,027 in H1 2026 (-39.7% wages YoY) and Q2 Core OpEx hit **$296M/qtr** (vs. $339M Q3). Exiting unprofitable SBO regions (est. ~10k–12k staff, mostly sales vs. 4,056 collectors — watch runoff-collection attrition; **$105M** severance, **4–5 month payback**; Dec 29 6-K sets no numeric exit budget) targets ~**$255M/qtr** run-rate OpEx. On 2027E's shrinking base (~$735M/qtr rev, ~$263M/qtr OpEx ex-sev.), pre-tax PPOP breakeven sits near ~**$470M–$480M/qtr** (bottom-line Owner NI breakeven sits lower after PRC subsidiary taxes). Base turns full-year profitable in **2028E (+$259M** vs. -$433M in 2027E).
+**Cost Structure & Breakeven (Est.):** Payroll (**$970M** FY25 vs. **$44M** rent across 404 offices) drives >90% of savings; headcount fell 4,027 in H1 2026 (-39.7% wages YoY) and Q2 Core OpEx hit **$296M/qtr** (vs. $339M Q3). Exiting unprofitable SBO regions (est. ~10k–12k staff, mostly sales vs. 4,056 collectors — watch runoff-collection attrition; **$105M** severance, **4–5 month payback**; Dec 29 6-K sets no numeric exit budget) targets ~**$255M/qtr** run-rate OpEx. On 2027E's shrinking base (~$735M/qtr rev, ~$263M/qtr OpEx ex-sev.), pre-tax PPOP breakeven sits near ~**$470M–$480M/qtr** (bottom-line Owner NI breakeven sits lower after PRC subsidiary taxes). Base turns full-year profitable in **2028E (+$253M** vs. -$433M in 2027E).
 
 ### 3.2 Why Shrinking SBO Buffers 2027 Provisions (IFRS 9)
 
@@ -205,7 +205,7 @@ China's regulators dramatically tightened rules on unlicensed loan facilitators 
 
 ## Part 6: 2031 Valuation Model
 
-*Base ($37.23, +45.5% IRR) assumes 16% PACF CAGR, 2.00% mature RoAL, 0.35x exit P/TBV, and judgmental weights.*
+*Base ($37.11, +45.1% IRR) assumes 16% PACF CAGR, 2.00% mature RoAL, 0.35x exit P/TBV, and judgmental weights.*
 
 ### Scenario-Weighted 2031 Summary
 
@@ -213,11 +213,11 @@ China's regulators dramatically tightened rules on unlicensed loan facilitators 
 | :--- | ---: | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
 | **Distressed Lowball (tail stress)** | 25% | $785M asset mark, $210M sev., SBO loss 14.5%→16.0%, 0% PACF growth | $70.93 | 0.15x | **$10.64** | $0.00 | 1.47x | **+8.1%** |
 | **Bear Case** | 25% | $524M asset mark, $165M sev., SBO loss 12.5%→8.5%, 10% PACF CAGR | $96.37 | 0.20x | **$19.27** | +$1.00 | 2.81x | **+23.1%** |
-| **Base Case** | 35% | $524M asset mark, $105M sev., SBO loss 11.2%→6.5%, 16% PACF CAGR | $106.36 | 0.35x | **$37.23** | +$5.70 | 5.95x | **+45.5%** |
-| **Bull Case** | 15% | $524M asset mark, $82M sev., SBO loss 8.5%→5.5%, 19% PACF CAGR | $114.37 | 0.50x | **$57.19** | +$11.14 | 9.46x | **+62.2%** |
-| **Scenario-Weighted Result** | **100%** | **25% Tail Stress / 25% Bear / 35% Base / 15% Bull** | — | — | — | — | **4.57x** | —\* |
+| **Base Case** | 35% | $524M asset mark, $105M sev., SBO loss 11.2%→6.5%, 16% PACF CAGR | $106.02 | 0.35x | **$37.11** | +$5.47 | 5.90x | **+45.1%** |
+| **Bull Case** | 15% | $524M asset mark, $82M sev., SBO loss 8.5%→5.5%, 19% PACF CAGR | $113.94 | 0.50x | **$56.97** | +$10.82 | 9.39x | **+61.8%** |
+| **Scenario-Weighted Result** | **100%** | **25% Tail Stress / 25% Bear / 35% Base / 15% Bull** | — | — | — | — | **4.54x** | —\* |
 
-*\*4.57x MOIC = $45,709 per $10k invested. Weighted avg scenario IRR: +33.0% (judgmental weights).*
+*\*4.54x MOIC = $45,431 per $10k invested. Weighted avg scenario IRR: +32.8% (judgmental weights).*
 
 ### Scenario Credit & Delinquency Assumptions (Q3 2026 Actual SBO C-M3: 1.20%)
 
@@ -225,8 +225,8 @@ China's regulators dramatically tightened rules on unlicensed loan facilitators 
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Distressed (25%) | 1.35% → 1.60% | 14.5% → 16.0% | 1.8%+ / 1.00% | $210M | -$1,048M / -$160M | 0.15x |
 | Bear (25%) | 1.28% → 1.05% | 12.5% → 8.5% | 1.5% / 1.60% | $165M | -$708M / +$266M | 0.20x |
-| **Base (35%)** | **1.20% → 0.80%** | **11.2% → 6.5%** | **1.3% / 2.00%** | **$105M** | **-$433M / +$516M** | **0.35x** |
-| Bull (15%) | 1.00% → 0.68% | 8.5% → 5.5% | 1.1% / 2.45% | $82M | -$8M / +$749M | 0.50x |
+| **Base (35%)** | **1.20% → 0.80%** | **11.2% → 6.5%** | **1.3% / 2.00%** | **$105M** | **-$433M / +$498M** | **0.35x** |
+| Bull (15%) | 1.00% → 0.68% | 8.5% → 5.5% | 1.1% / 2.45% | $82M | -$8M / +$725M | 0.50x |
 
 *Observed SBO C-M3 ranged 0.9%–1.2% (FY23–Q3 26; pre-slump Q4 2021 was 0.5%); Base (0.80%) and Bull (0.68%) 2031E C-M3 assume post-exit recovery below history. Base starts 2027E at 11.2% SBO loss and 1.30% PACF RoAL (2.00% by 2029E). Sandbox holds 2027E fixed and reshapes 2028E–31E (+0.10% C-M3 ≈ +0.81% loss, 8.125× incremental scale; presets individually calibrated). PACF NPL anchors: `1.10%→2.45%`, `1.30%→2.00%`, `1.50%→1.60%`, `1.80%→1.00%` (readout shows actual 27E→31E RoAL).*
 
@@ -235,32 +235,32 @@ China's regulators dramatically tightened rules on unlicensed loan facilitators 
 | Year | PACF ($B) | SBO ($B) | PACF Mix | PACF Owner NI | SBO NI | Owner NI | TBV / ADS | ROTCE / CAR | Net Div |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 2027E | $12.9B | $8.8B | 59% | +$133 | ($543) | **($433)** | $94.07 | -5.3% / 12.6% | $0.00 |
-| 2028E | $15.1B | $6.2B | 71% | +$200 | +$11 | **+$259** | $96.06 | 3.1% / 12.7% | +$0.86* |
-| 2029E | $17.5B | $5.0B | 78% | +$261 | +$71 | **+$400** | $99.05 | 4.7% / 13.0% | +$1.40 |
-| 2030E | $20.2B | $4.5B | 82% | +$302 | +$78 | **+$458** | $102.49 | 5.2% / 13.0% | +$1.62 |
-| **2031E** | **$23.2B** | **$4.5B** | **84%** | **+$347** | **+$84** | **+$516** | **$106.36** | **5.6% / 13.0%** | **+$1.83** |
+| 2028E | $15.1B | $6.2B | 71% | +$200 | +$11 | **+$253** | $96.06 | 3.0% / 12.7% | +$0.79* |
+| 2029E | $17.5B | $5.0B | 78% | +$261 | +$71 | **+$388** | $98.97 | 4.5% / 13.0% | +$1.36 |
+| 2030E | $20.2B | $4.5B | 82% | +$302 | +$78 | **+$443** | $102.29 | 5.0% / 13.0% | +$1.56 |
+| **2031E** | **$23.2B** | **$4.5B** | **84%** | **+$347** | **+$84** | **+$498** | **$106.02** | **5.4% / 13.0%** | **+$1.76** |
 
-*\*Net of 10% PRC WHT and $0.05/ADS ADR fee, capped by recurring owner-distributable sources (2028E capped at $0.86; 2029–31 coverage 1.26x–1.57x). Owner NI includes ~$58M–$68M/yr treasury interest plus corporate/PAObank (-$81M in 2027E incl. $50.8M CPN WHT, swinging to +$18M by 2031E as PAObank turns profitable).*
+*\*Net of 10% PRC WHT and $0.05/ADS ADR fee, capped by recurring owner-distributable sources (2028E capped at $0.79; 2029–31 coverage 1.21x–1.53x). Owner NI includes ~$58M–$67M/yr treasury interest plus corporate/PAObank (-$81M in 2027E incl. $50.8M CPN WHT, reaching $0 breakeven by 2031E as PAObank profit [~$22M] offsets Note 51 parent G&A [~$22M]).*
 
 ### Exit Multiple Matrix (2031 Price & IRR @ $7.22 Entry)
 
 | Scenario | 0.00x (Div-Only) | 0.07x (Flat) | 0.20x | 0.35x | 0.50x |
 | :--- | ---: | ---: | ---: | ---: | ---: |
 | Bear (+$1.00 div) | $0.00 (-35.6%) | $6.75 (+1.4%) | **$19.27 (+23.1%)** | $33.73 (+37.1%) | $48.18 (+47.0%) |
-| Base (+$5.70 div) | $0.00 (-6.0%) | **$7.45 (+14.6%)** | $21.27 (+32.7%) | **$37.23 (+45.5%)** | $53.18 (+54.7%) |
-| Bull (+$11.14 div) | $0.00 (+12.6%) | $8.01 (+26.7%) | $22.87 (+42.0%) | $40.03 (+53.5%) | **$57.19 (+62.2%)** |
+| Base (+$5.47 div) | $0.00 (-7.0%) | **$7.42 (+14.0%)** | $21.20 (+32.3%) | **$37.11 (+45.1%)** | $53.01 (+54.4%) |
+| Bull (+$10.82 div) | $0.00 (+11.7%) | $7.98 (+26.1%) | $22.79 (+41.5%) | $39.88 (+53.1%) | **$56.97 (+61.8%)** |
 
-*At 0.07x TBV ($7.45), Base returns +14.6% IRR with dividends (+1.8% IRR if dividends stay $0); 0.35x = 6.2x P/E.*
+*At 0.07x TBV ($7.42), Base returns +14.0% IRR with dividends (+1.7% IRR at $0 divs, incl. retained cash); 0.35x = 6.5x P/E.*
 
 ### Credit & 100% Residual-DTA Write-Off Stress Check (Same Gordon Formula: 14% CoE / 1% Growth)
 
 | Sensitivity Case | 2031 Value | vs. Base | IRR | 2031 NI | ROTCE | End TBV |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Base Case *(Gordon 0.35×)* | **$37.64** | — | +45.7% | $516M | 5.6% | $106.36 |
-| **+60 bps Credit Stress** *(Gordon 0.29×)* | **$29.81** | −$7.83 (-20.8%) | +38.2% | $425M | 4.8% | $102.75 |
-| **Plus 100% Residual DTA Write-Off** *(After +60 bps credit stress; $316M midpoint; Gordon 0.30×)* | **$29.76** | −$7.88 (-20.9%) | +38.0% | $421M | 4.9% | $98.98 |
+| Base Case *(Gordon 0.34×)* | **$36.05** | — | +44.4% | $498M | 5.4% | $106.02 |
+| **+60 bps Credit Stress** *(Gordon 0.28×)* | **$28.22** | −$7.83 (-21.7%) | +36.5% | $407M | 4.6% | $102.41 |
+| **Plus 100% Residual DTA Write-Off** *(After +60 bps credit stress; $316M midpoint; Gordon 0.29×)* | **$28.17** | −$7.88 (-21.9%) | +36.4% | $403M | 4.7% | $98.64 |
 
-**Method note:** Same Gordon formula, `(ROTCE − 1%) / (14% − 1%)` (headline Base uses `0.35× = $37.23`). *vs. Base* is cumulative; incremental DTA impact is `−$0.05` vs. +60 bps credit stress (`-$3.64/ADS` opening TBV cut offset by higher ROTCE/multiple). Unweighted.
+**Method note:** Same Gordon formula, `(ROTCE − 1%) / (14% − 1%)` (headline Base uses `0.35× = $37.11`). *vs. Base* is cumulative; incremental DTA impact is `−$0.05` vs. +60 bps credit stress (`-$3.64/ADS` opening TBV cut offset by higher ROTCE/multiple). Unweighted.
 
 **Key Assumptions:** `6.67 CNY/USD` (Dec 30 spot); 86.67M basic ADSs (0.56% YE25 options/PSUs excluded). Day-1 haircuts (Jun 30 disclosures): `$524M` past-due FVTPL (Bull/Base/Bear); `$785M` all Level 3 FVTPL (Distressed). Weighted scenarios retain the `$316M` consolidated residual DTA midpoint (`$241M–$391M` range; no SBO/PACF split); full write-off sits in the unweighted stress table. Capital retains `14% × 70%` PACF loans + `22%` SBO loans; 65% of excess equity earns 1.8% post-tax. PACF Tier-2 add-on: `+1.8%`. PAOH `$508M` CPN extension fee (`$29.4M`) booked Q4 2026 (`0.7375%` coupon). Annual net-balance model (no gross originations or intra-year H1 2027 peak).
 
@@ -274,7 +274,7 @@ China's regulators dramatically tightened rules on unlicensed loan facilitators 
 - **Oct 8, 2027 ($508M PAOH CPN Redemption):** Retires the last parent convertible note (converts at $46.40/ADS), clearing the path for 2028–2029 dividends (20%–40% policy, board-discretionary).
 
 **Four Kill Switches**
-1. **Credit Blowout:** PACF NPL (91+) >1.8% or cumulative 2027–28 reported Owner net loss worse than **-$1.2B** (Base -$0.17B; Bear -$0.74B; Distressed -$1.52B).
+1. **Credit Blowout:** PACF NPL (91+) >1.8% or cumulative 2027–28 reported Owner net loss worse than **-$1.2B** (Base -$0.18B; Bear -$0.74B; Distressed -$1.52B).
 2. **Lowball Take-Private:** Ping An bid <0.15x TBV (see Rule 2.10 blocking thresholds in Part 2).
 3. **Governance Relapse:** Repeat adverse ICFR opinion or new related-party cash leakage.
 4. **CFC Rate Cap:** Regulators extending 4x LPR (12%) microloan pricing guidance onto licensed CFCs.

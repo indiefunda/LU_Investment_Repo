@@ -278,7 +278,7 @@ window.LU_DATA = {
       sboOpexs: [0.065, 0.045, 0.038, 0.035, 0.035],
       sboLosses: [0.112, 0.088, 0.075, 0.068, 0.065],
       pacfRoas: [0.0130, 0.0175, 0.0200, 0.0200, 0.0200],
-      corpDrags: [-200.0, -80.0, 20.0, 80.0, 120.0],
+      corpDrags: [-200.0, -120.0, -60.0, -20.0, 0.0],
       note: "Base Case (35% wt): $524M asset mark (100% past-due FVTPL), $105M severance, SBO C-M3 1.20%→0.80% (11.2%→6.5% loss), 16% PACF growth at 2.0% RoAL (1.3% NPL), 0.35x exit."
     },
     bull: {
@@ -301,7 +301,7 @@ window.LU_DATA = {
       sboOpexs: [0.060, 0.042, 0.036, 0.033, 0.033],
       sboLosses: [0.085, 0.072, 0.060, 0.055, 0.055],
       pacfRoas: [0.0170, 0.0215, 0.0245, 0.0245, 0.0245],
-      corpDrags: [-150.0, 0.0, 100.0, 160.0, 220.0],
+      corpDrags: [-150.0, -60.0, 0.0, 30.0, 60.0],
       note: "Bull Case (15% wt): $524M asset mark (100% past-due FVTPL), $82M severance, SBO C-M3 1.00%→0.68% (8.5%→5.5% loss), 19% PACF growth at 2.45% RoAL (1.1% NPL), 0.50x exit."
     }
   },

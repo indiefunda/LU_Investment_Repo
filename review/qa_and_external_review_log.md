@@ -323,4 +323,12 @@ Added a three-tab section `#triangulation` with **Normalized Credit-Cycle**, **N
   4. Part 06 renames `PACF NI` → **`PACF Owner NI`**, notes pre-slump Q4 2021 C-M3 `0.5%`, and caveats flat `0.07x` TBV (+14.6% IRR with divs vs. **`+1.8%` IRR if divs stay $0**).
   5. Word counts: HTML **4,602**, Dossier **4,679**, README **414**. Full `node review/verify_site.mjs` passes.
 
+---
+
+## 23. Note 51 parent G&A cap on Base/Bull corp/PAObank & retained-cash IRR label (`data.js?v=9.5`, `app.js?v=9.2`)
+
+- **Corp/PAObank cap:** Per FY25 Form 20-F Note 51, parent-only G&A was RMB 147M–156M (~$22M–$23M/yr) in FY23–24 (RMB 272M in FY25). Capped **Base `corpDrags`** at `[-200, -120, -60, -20, 0]` RMB M (`-$81M` incl. $50.8M CPN WHT in 2027E → **`$0M` breakeven by 2031E**) and **Bull `corpDrags`** at `[-150, -60, 0, 30, 60]` RMB M (`-$73M` incl. WHT in 2027E → **`+$9M` by 2031E**). **Distressed (`0.15x` / `$10.64`) and Bear (`0.20x` / `$19.27`) remain unchanged.**
+- **Recomputed outputs:** Base **`$37.11`** (+45.1% IRR, 5.90x / $58,978, +$5.47 divs, 2027E −$433M, 2028E +$253M / +$0.79* gated div, 2031E +$498M, TBV $106.02, 5.4% ROTCE, 6.5x P/E, 2027–28 cum. NI −$180M, blend 4.79x / $47,918); Bull **`$56.97`** (+61.8%, 9.39x, +$10.82 divs, 2031E +$725M, TBV $113.94, 6.8x P/E); Weighted **`4.54x` MOIC** ($45,431 / $10k) & **`+32.8%`** weighted avg scenario IRR; Same-Gordon **`$36.05 / $28.22 / $28.17`** (−$7.83 / −21.7% credit, −$7.88 / −21.9% cum. DTA, −$0.05 incr.).
+- **Clarity tweak:** Updated `0.07x` `$0`-dividend parenthetical to `(+1.7% IRR at $0 divs, incl. retained cash)`.
+
 
